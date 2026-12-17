@@ -8,7 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_switch_row.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screen: قواعد التوزيع — how each source's leads are handed out.
 class SettingsRoutingScreen extends StatefulWidget {
@@ -43,10 +43,13 @@ class _SettingsRoutingScreenState extends State<SettingsRoutingScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.settingsRouting,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.settingsBarTitle,
+            eyebrow: AppStrings.settingsEyebrow,
+            headline: AppStrings.settingsRouting,
+            description: AppStrings.settingsRoutingBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -59,11 +62,6 @@ class _SettingsRoutingScreenState extends State<SettingsRoutingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.settingsRoutingBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     for (final (String, String, String, String, String) source
                         in _sources)
                       Padding(

@@ -7,7 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../data/mock_console_data.dart';
 import '../domain/subscriber.dart';
 
@@ -24,10 +24,13 @@ class ConsolePlansScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.consolePlansTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.consoleBarTitle,
+            eyebrow: AppStrings.consoleEyebrow,
+            headline: AppStrings.consolePlansTitle,
+            description: AppStrings.consolePlansBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -40,11 +43,6 @@ class ConsolePlansScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.consolePlansBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     for (final Plan plan in MockConsoleData.plans) ...<Widget>[
                       AppCard(
                         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

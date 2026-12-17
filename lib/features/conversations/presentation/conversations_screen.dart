@@ -6,7 +6,7 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/conversation.dart';
 import 'chat_screen.dart';
 import 'widgets/conversation_filters.dart';
@@ -44,7 +44,11 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       backgroundColor: AppColors.background,
       body: Column(
         children: <Widget>[
-          const AppTopBar(title: AppStrings.conversationsTitle),
+          const AppPageHeader(
+            barTitle: AppStrings.conversationsBarTitle,
+            eyebrow: AppStrings.conversationsEyebrow,
+            headline: AppStrings.conversationsTitle,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.page,

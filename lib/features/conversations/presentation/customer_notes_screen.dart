@@ -10,7 +10,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_empty_state.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// One internal note about a customer.
 class CustomerNote {
@@ -86,10 +86,13 @@ class _CustomerNotesScreenState extends State<CustomerNotesScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: '${AppStrings.notesTitle} · ${widget.customerName}',
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.conversationsBarTitle,
+            eyebrow: AppStrings.conversationsEyebrow,
+            headline: '${AppStrings.notesTitle} · ${widget.customerName}',
+            description: AppStrings.notesBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -102,11 +105,6 @@ class _CustomerNotesScreenState extends State<CustomerNotesScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.notesBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     if (_notes.isEmpty)
                       const AppEmptyState(
                         icon: Icons.sticky_note_2_outlined,

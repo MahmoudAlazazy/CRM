@@ -8,7 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_info_panel.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../data/mock_ai_data.dart';
 import '../domain/ai_models.dart';
 
@@ -25,10 +25,13 @@ class AiUsageScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.aiUsageTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.aiBarTitle,
+            eyebrow: AppStrings.aiEyebrow,
+            headline: AppStrings.aiUsageTitle,
+            description: AppStrings.aiUsageBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -41,11 +44,6 @@ class AiUsageScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.aiUsageBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: <Widget>[
                         Expanded(

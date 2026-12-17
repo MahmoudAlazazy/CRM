@@ -11,7 +11,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_info_panel.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_switch_row.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../data/mock_ai_data.dart';
 
 /// Guide screen: الرد الآلي — when it answers, what it asks, and a live trial.
@@ -40,10 +40,13 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.aiAgentTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.aiBarTitle,
+            eyebrow: AppStrings.aiEyebrow,
+            headline: AppStrings.aiAgentTitle,
+            description: AppStrings.aiAgentBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -56,11 +59,6 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.aiAgentBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     AppCard(
                       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       child: AppSwitchRow(

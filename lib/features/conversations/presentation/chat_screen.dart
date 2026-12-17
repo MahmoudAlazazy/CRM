@@ -11,7 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_option_sheet.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/conversation.dart';
 import 'widgets/chat_action_bar.dart';
 import 'widgets/chat_composer.dart';
@@ -236,12 +236,14 @@ class _ChatScreenState extends State<ChatScreen> {
         backgroundColor: AppColors.background,
         body: Column(
           children: <Widget>[
-            AppTopBar(
-              title: widget.conversation.leadName,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
-              trailingIcon: Icons.phone_in_talk_outlined,
-              onTrailing: () {},
+            AppPageHeader(
+            barTitle: AppStrings.conversationsBarTitle,
+            eyebrow: AppStrings.conversationsEyebrow,
+            headline: widget.conversation.leadName,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
+            trailingIcon: Icons.phone_in_talk_outlined,
+            onTrailing: () {},
             ),
             ChatActionBar(
               stageLabel: _stage,

@@ -14,7 +14,7 @@ import '../../../core/widgets/app_status_chip.dart';
 import '../../leads/domain/lead.dart';
 import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_picker_field.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/project.dart';
 
 /// Guide screen: مطابقة الوحدات مع عميل.
@@ -83,10 +83,13 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.matchTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.projectsBarTitle,
+            eyebrow: AppStrings.projectsEyebrow,
+            headline: AppStrings.matchTitle,
+            description: AppStrings.matchSubtitle,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -99,11 +102,6 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.matchSubtitle,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     AppPickerField(
                       label: AppStrings.matchCustomer,
                       value: _customer,

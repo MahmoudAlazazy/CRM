@@ -12,7 +12,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_picker_field.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/appointment.dart';
 import 'widgets/appointment_tile.dart';
 
@@ -109,10 +109,12 @@ class _AddAppointmentScreenState extends State<AddAppointmentScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.appointmentNew,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.agendaBarTitle,
+            eyebrow: AppStrings.agendaEyebrow,
+            headline: AppStrings.appointmentNew,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(

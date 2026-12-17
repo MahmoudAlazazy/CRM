@@ -9,7 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../../staff/presentation/employee_profile_screen.dart';
 
 /// Guide screen: الموظفين — every user, their role, team and state.
@@ -35,10 +35,13 @@ class SettingsStaffScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.settingsStaff,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.settingsBarTitle,
+            eyebrow: AppStrings.settingsEyebrow,
+            headline: AppStrings.settingsStaff,
+            description: AppStrings.settingsStaffBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -51,11 +54,6 @@ class SettingsStaffScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.settingsStaffBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: <Widget>[
                         Expanded(

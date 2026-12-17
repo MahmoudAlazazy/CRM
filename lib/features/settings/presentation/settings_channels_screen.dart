@@ -9,7 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screen: القنوات — every connected WhatsApp number and its state.
 class SettingsChannelsScreen extends StatelessWidget {
@@ -38,10 +38,13 @@ class SettingsChannelsScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.settingsChannels,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.settingsBarTitle,
+            eyebrow: AppStrings.settingsEyebrow,
+            headline: AppStrings.settingsChannels,
+            description: AppStrings.settingsChannelsBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -54,11 +57,6 @@ class SettingsChannelsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.settingsChannelsBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     AppCard(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,

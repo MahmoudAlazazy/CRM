@@ -10,7 +10,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_switch_row.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../data/mock_workflow_data.dart';
 import '../domain/workflow.dart';
 
@@ -40,10 +40,13 @@ class _AutomationScreenState extends State<AutomationScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.automationTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.automationBarTitle,
+            eyebrow: AppStrings.automationEyebrow,
+            headline: AppStrings.automationTitle,
+            description: AppStrings.automationBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -56,11 +59,6 @@ class _AutomationScreenState extends State<AutomationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.automationBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     Text(
                       AppStrings.automationRules,
                       style: AppTypography.sectionTitle.copyWith(fontSize: 14),

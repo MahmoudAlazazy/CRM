@@ -9,7 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../data/mock_console_data.dart';
 import '../domain/subscriber.dart';
 
@@ -35,10 +35,13 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.consoleTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.consoleBarTitle,
+            eyebrow: AppStrings.consoleEyebrow,
+            headline: AppStrings.consoleTitle,
+            description: AppStrings.consoleBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -51,11 +54,6 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.consoleBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: <Widget>[
                         Expanded(

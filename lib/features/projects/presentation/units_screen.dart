@@ -9,7 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/project.dart';
 
 /// Guide screen: الوحدات — the unit table of one project.
@@ -41,10 +41,12 @@ class _UnitsScreenState extends State<UnitsScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: '${AppStrings.unitsTitle} · ${widget.project.name}',
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.projectsBarTitle,
+            eyebrow: AppStrings.projectsEyebrow,
+            headline: '${AppStrings.unitsTitle} · ${widget.project.name}',
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: FutureBuilder<List<Unit>>(

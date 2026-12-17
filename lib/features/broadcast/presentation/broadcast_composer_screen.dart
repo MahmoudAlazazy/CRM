@@ -12,7 +12,7 @@ import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_picker_field.dart';
 import '../../../core/widgets/app_segmented_tabs.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screens 36-39: the four steps of a new bulk message.
 class BroadcastComposerScreen extends StatefulWidget {
@@ -69,10 +69,12 @@ class _BroadcastComposerScreenState extends State<BroadcastComposerScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.broadcastComposeTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.broadcastBarTitle,
+            eyebrow: AppStrings.broadcastEyebrow,
+            headline: AppStrings.broadcastComposeTitle,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(

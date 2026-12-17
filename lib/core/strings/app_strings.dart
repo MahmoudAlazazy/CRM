@@ -1060,4 +1060,22 @@ abstract final class AppStrings {
   static const String customerHistorySince = 'من 12 نوفمبر';
   static const String customerHistoryName = 'سارة عبد الله';
   static const String customerHistoryExport = 'تصدير السجل';
+
+  // Page header modules.
+  static const String settingsBarTitle = 'الإعدادات';
+  static const String settingsEyebrow = 'ضبط الحساب والفريق';
+  static const String consoleBarTitle = 'لوحة صاحب السيستم';
+  static const String consoleEyebrow = 'إدارة المنصة';
+  static const String aiBarTitle = 'الذكاء الاصطناعي';
+  static const String aiEyebrow = 'المساعد الذكي';
+  static const String conversationsBarTitle = 'صندوق الرسايل';
+  static const String conversationsEyebrow = 'التواصل مع العملاء';
+  static const String broadcastBarTitle = 'الرسائل';
+  static const String broadcastEyebrow = 'حملات الواتساب';
+  static const String leadsBarTitle = 'العملاء';
+  static const String projectsBarTitle = 'المشاريع';
+  static const String agendaBarTitle = 'الأجندة';
+  static const String automationBarTitle = 'الشغل التلقائي';
+  static const String automationEyebrow = 'قواعد بتشتغل لوحدها';
+  static const String settingsCompanyHeadline = 'بيانات الشركة';
 }

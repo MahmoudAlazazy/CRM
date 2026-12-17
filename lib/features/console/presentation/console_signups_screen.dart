@@ -8,7 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_info_panel.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screen: التسجيلات — where new companies stop on the way to paying.
 class ConsoleSignupsScreen extends StatelessWidget {
@@ -31,10 +31,13 @@ class ConsoleSignupsScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.consoleSignupsTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.consoleBarTitle,
+            eyebrow: AppStrings.consoleEyebrow,
+            headline: AppStrings.consoleSignupsTitle,
+            description: AppStrings.consoleSignupsBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -47,11 +50,6 @@ class ConsoleSignupsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.consoleSignupsBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     AppCard(
                       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       child: Column(

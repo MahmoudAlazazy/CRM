@@ -8,7 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screen: الردود الجاهزة والمهام — the `/` replies and every tag.
 class SettingsRepliesScreen extends StatelessWidget {
@@ -49,10 +49,13 @@ class SettingsRepliesScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.settingsReplies,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.settingsBarTitle,
+            eyebrow: AppStrings.settingsEyebrow,
+            headline: AppStrings.settingsReplies,
+            description: AppStrings.settingsRepliesBody,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -65,11 +68,6 @@ class SettingsRepliesScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(
-                      AppStrings.settingsRepliesBody,
-                      style: AppTypography.caption.copyWith(fontSize: 11),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     for (final (String, String, int) reply in _replies)
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.xs),

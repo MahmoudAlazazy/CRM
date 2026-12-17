@@ -11,7 +11,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_picker_field.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../../agenda/domain/appointment.dart';
 import '../../agenda/presentation/widgets/appointment_tile.dart';
 
@@ -75,10 +75,12 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            AppTopBar(
-              title: '${AppStrings.bookingTitle} · ${widget.customerName}',
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.conversationsBarTitle,
+            eyebrow: AppStrings.conversationsEyebrow,
+            headline: '${AppStrings.bookingTitle} · ${widget.customerName}',
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(

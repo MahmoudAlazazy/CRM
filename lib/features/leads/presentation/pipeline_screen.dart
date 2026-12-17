@@ -7,7 +7,7 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_option_sheet.dart';
-import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/app_page_header.dart';
 import '../domain/lead.dart';
 import '../domain/pipeline.dart';
 import 'widgets/pipeline_column_view.dart';
@@ -126,12 +126,14 @@ class _PipelineScreenState extends State<PipelineScreen> {
         backgroundColor: AppColors.background,
         body: Column(
           children: <Widget>[
-            AppTopBar(
-              title: AppStrings.pipelineTitle,
-              leadingIcon: Icons.chevron_left_rounded,
-              onLeading: () => Navigator.of(context).maybePop(),
-              trailingIcon: Icons.view_list_rounded,
-              onTrailing: () => Navigator.of(context).maybePop(),
+            AppPageHeader(
+            barTitle: AppStrings.leadsBarTitle,
+            eyebrow: AppStrings.leadsEyebrow,
+            headline: AppStrings.pipelineTitle,
+            leadingIcon: Icons.chevron_left_rounded,
+            onLeading: () => Navigator.of(context).maybePop(),
+            trailingIcon: Icons.view_list_rounded,
+            onTrailing: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: FutureBuilder<List<PipelineColumn>>(
