@@ -15,19 +15,26 @@ class ThemeSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppThemeController controller = AppThemeScope.of(context);
 
-    return Row(
-      children: <Widget>[
-        for (int i = 0; i < AppPalette.all.length; i++) ...<Widget>[
-          if (i > 0) const SizedBox(width: 8),
-          Expanded(
-            child: _ThemeCard(
-              palette: AppPalette.all[i],
-              isActive: AppPalette.all[i].id == controller.current,
-              onTap: () => controller.select(AppPalette.all[i].id),
-            ),
-          ),
-        ],
-      ],
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double cardWidth = (constraints.maxWidth - 8) / 2;
+
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: <Widget>[
+            for (final AppPalette palette in AppPalette.all)
+              SizedBox(
+                width: cardWidth,
+                child: _ThemeCard(
+                  palette: palette,
+                  isActive: palette.id == controller.current,
+                  onTap: () => controller.select(palette.id),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

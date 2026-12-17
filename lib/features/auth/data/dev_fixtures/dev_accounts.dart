@@ -22,8 +22,8 @@ abstract final class DemoAccounts {
       role: AppRole.companyOwner,
       company: 'سكنا للتسويق العقاري',
       status: 'متاح',
-      lastSeen: 'النهارده ٩:٠٥ ص',
-      phone: '٠١٠ ٠١٢٣ ٤٥٦٧',
+      lastSeen: 'النهارده 9:05 ص',
+      phone: '010 0123 4567',
     ),
     DemoAccount(
       email: 'manager@company.com',
@@ -32,8 +32,8 @@ abstract final class DemoAccounts {
       role: AppRole.teamManager,
       company: 'سكنا للتسويق العقاري',
       status: 'مشغول',
-      lastSeen: 'النهارده ٨:٥٠ ص',
-      phone: '٠١١ ٢٣٤٥ ٦٧٨٩',
+      lastSeen: 'النهارده 8:50 ص',
+      phone: '011 2345 6789',
     ),
     DemoAccount(
       email: 'sales@company.com',
@@ -42,8 +42,8 @@ abstract final class DemoAccounts {
       role: AppRole.sales,
       company: 'سكنا للتسويق العقاري',
       status: 'متاح',
-      lastSeen: 'النهارده ٨:٤٥ ص',
-      phone: '٠١٠ ٢٣٤٥ ٦٧٨٩',
+      lastSeen: 'النهارده 8:45 ص',
+      phone: '010 2345 6789',
     ),
     DemoAccount(
       email: 'assistant@company.com',
@@ -52,8 +52,8 @@ abstract final class DemoAccounts {
       role: AppRole.assistant,
       company: 'سكنا للتسويق العقاري',
       status: 'بريك',
-      lastSeen: 'النهارده ٩:١٠ ص',
-      phone: '٠١٢ ٣٤٥٦ ٧٨٩٠',
+      lastSeen: 'النهارده 9:10 ص',
+      phone: '012 3456 7890',
     ),
     DemoAccount(
       email: 'system@instinct.com',
@@ -62,8 +62,8 @@ abstract final class DemoAccounts {
       role: AppRole.systemOwner,
       company: 'Instinct',
       status: 'متاح',
-      lastSeen: 'النهارده ٩:١٥ ص',
-      phone: '٠١٠ ٩٨٧٦ ٥٤٣٢',
+      lastSeen: 'النهارده 9:15 ص',
+      phone: '010 9876 5432',
     ),
   ];
 

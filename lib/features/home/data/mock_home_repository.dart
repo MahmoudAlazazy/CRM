@@ -9,18 +9,18 @@ class MockHomeRepository implements HomeRepository {
   @override
   Future<HomeOverview> fetchOverview() async {
     return const HomeOverview(
-      dateLabel: 'الخميس، ١٧ ديسمبر',
+      dateLabel: 'الخميس، 17 ديسمبر',
       greeting: 'صباح الخير يا عمر',
-      agendaNote: 'عندك معاينة النهارده الساعة ١٢:٣٠ م.',
+      agendaNote: 'عندك معاينة النهارده الساعة 12:30 م.',
       stats: <HomeStat>[
-        HomeStat(value: '٨', label: 'عملاء جدد', kind: HomeStatKind.newLeads),
+        HomeStat(value: '8', label: 'عملاء جدد', kind: HomeStatKind.newLeads),
         HomeStat(
-          value: '٣',
+          value: '3',
           label: 'مهام مستحقة',
           kind: HomeStatKind.pendingTasks,
         ),
         HomeStat(
-          value: '١',
+          value: '1',
           label: 'معاينة اليوم',
           kind: HomeStatKind.todayViewing,
         ),
@@ -28,13 +28,13 @@ class MockHomeRepository implements HomeRepository {
       goal: MonthlyGoal(
         title: 'هدف الشهر',
         subtitle: 'معاينة نسبة الإنجاز',
-        percentLabel: '٪٦٨',
+        percentLabel: '٪68',
         progress: 0.68,
       ),
       activities: <ActivityItem>[
         ActivityItem(
           title: 'تم التواصل مع ${MockLeadsData.mariamName}',
-          meta: 'عمر حسن · من ٣٠ دقيقة',
+          meta: 'عمر حسن · من 30 دقيقة',
           kind: ActivityKind.call,
         ),
         ActivityItem(

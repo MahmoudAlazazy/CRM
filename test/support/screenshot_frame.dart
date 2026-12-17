@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:sakna_crm/core/theme/app_colors.dart';
+
 /// Draws the phone chrome (status bar + home indicator) around a screen so the
 /// exported screenshots line up with the approved designs.
 ///
@@ -18,9 +20,12 @@ class ScreenshotFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color foreground = darkStatusBar
-        ? const Color(0xFF0B3122)
-        : Colors.white;
+    // The chrome follows the look: dark glyphs only when the header is light.
+    final Color foreground =
+        ThemeData.estimateBrightnessForColor(AppColors.primary) ==
+            Brightness.dark
+        ? Colors.white
+        : const Color(0xFF0B3122);
 
     return Stack(
       children: <Widget>[
@@ -76,7 +81,7 @@ class ScreenshotFrame extends StatelessWidget {
                 height: 5,
                 width: 134,
                 decoration: BoxDecoration(
-                  color: Colors.black,
+                  color: AppColors.textPrimary,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

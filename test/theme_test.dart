@@ -143,6 +143,14 @@ void main() {
     );
   });
 
+  testWidgets('golden green', (WidgetTester tester) async {
+    await pumpWithTheme(tester, AppThemeId.green, const TodayWorkScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/33-theme-green.png'),
+    );
+  });
+
   testWidgets('golden sky', (WidgetTester tester) async {
     await pumpWithTheme(tester, AppThemeId.sky, const TodayWorkScreen());
     await expectLater(

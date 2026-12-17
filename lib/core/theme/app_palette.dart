@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// The three looks the app ships with.
-enum AppThemeId { burgundy, graphite, sky }
+enum AppThemeId { burgundy, graphite, sky, green }
 
 /// A complete colour set for one look.
 ///
@@ -209,10 +209,51 @@ class AppPalette extends ThemeExtension<AppPalette> {
     dangerTint: Color(0xFFFCE9E7),
   );
 
+  /// The original Sakna green the app shipped with before the theme layer.
+  static const AppPalette green = AppPalette(
+    id: AppThemeId.green,
+    label: 'أخضر',
+    primary: Color(0xFF0B3122),
+    secondary: Color(0xFF105A4B),
+    accent: Color(0xFF105A4B),
+    mint: Color(0xFFEFFFFC),
+    gold: Color(0xFFF1CC79),
+    surface: Color(0xFFFFFFFF),
+    background: Color(0xFFF2F3F5),
+    border: Color(0xFFDCE4DF),
+    divider: Color(0xFFEFF1F0),
+    infoRow: Color(0xFFEDF7F3),
+    textPrimary: Color(0xFF0B3122),
+    textSecondary: Color(0xFF64746E),
+    textMuted: Color(0xFF8A9A94),
+    textOnPrimary: Color(0xFFFFFFFF),
+    textOnPrimaryMuted: Color(0xFFD3E2DC),
+    neutralTint: Color(0xFFEEF0F1),
+    mintTint: Color(0xFFE7F3EE),
+    mintChip: Color(0xFFE7F2EC),
+    sandTint: Color(0xFFFFF3DB),
+    sandChip: Color(0xFFFFF4D9),
+    blueTint: Color(0xFFE5EDF3),
+    purpleTint: Color(0xFFEEE8F1),
+    navPill: Color(0xFFE2F2EB),
+    progressTrack: Color(0xFFD7E8DF),
+    sandText: Color(0xFF8A6A1F),
+    blueText: Color(0xFF3D5C74),
+    purpleText: Color(0xFF5B4B6B),
+    headerChip: Color(0xFF25473A),
+    headerDivider: Color(0xFF2A4B3E),
+    headerSegment: Color(0xFF234638),
+    headerButton: Color(0x1FFFFFFF),
+    illustrationLine: Color(0xFF265443),
+    danger: Color(0xFFB3261E),
+    dangerTint: Color(0xFFFCE9E7),
+  );
+
   static const List<AppPalette> all = <AppPalette>[
     burgundy,
     graphite,
     sky,
+    green,
   ];
 
   static AppPalette byId(AppThemeId id) =>

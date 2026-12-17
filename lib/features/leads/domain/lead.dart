@@ -26,7 +26,7 @@ class Lead {
   /// e.g. "من الموقع · عمر حسن".
   final String sourceAndOwner;
 
-  /// e.g. "٤,٨ مليون ج.م".
+  /// e.g. "4,8 مليون ج.م".
   final String budget;
 
   final LeadStage stage;

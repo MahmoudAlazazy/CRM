@@ -78,8 +78,8 @@ abstract final class AppStrings {
   static const String callResultTitle = 'نتيجة المكالمة';
   static const String callResultHint =
       'سجل اللي حصل وحدد خطوة المتابعة أو ملاحظة';
-  static const String callResultQuestion = '١. إيه نتيجة المكالمة؟';
-  static const String callFollowUpQuestion = '٢. حدد متابعة';
+  static const String callResultQuestion = '1. إيه نتيجة المكالمة؟';
+  static const String callFollowUpQuestion = '2. حدد متابعة';
   static const String optionalLabel = 'اختياري';
   static const String outcomeAnswered = 'ردّت';
   static const String outcomeNoAnswer = 'ما ردّتش';
@@ -92,7 +92,7 @@ abstract final class AppStrings {
 
   // Agenda.
   static const String agendaTitle = 'الأجندة';
-  static const String agendaWeek = '١٧ – ٢٣ ديسمبر';
+  static const String agendaWeek = '17 – 23 ديسمبر';
   static const String myAgenda = 'أجندتي';
   static const String teamAgenda = 'الفريق';
   static const String newAppointment = 'حدث جديد';
@@ -191,7 +191,7 @@ abstract final class AppStrings {
   static const String registerPhoneHint = 'اكتب رقم الموبايل';
   static const String registerPasswordLabel = 'كلمة المرور';
   static const String registerPasswordHint = 'اكتب كلمة مرور';
-  static const String registerTrialPanel = 'تجربة مجانية ١٤ يوم من غير فيزا';
+  static const String registerTrialPanel = 'تجربة مجانية 14 يوم من غير فيزا';
   static const String registerHaveAccount = 'عندك حساب؟ سجل دخول';
   static const String registerAction = 'ابدأ التجربة المجانية';
 
@@ -432,7 +432,7 @@ abstract final class AppStrings {
   static const String todayTaskViewing = 'معاينة';
   static const String todayTaskSystem = 'النظام';
 
-  /// "٢ س ١٥ د" style duration used by the work-time card.
+  /// "2 س 15 د" style duration used by the work-time card.
   static String duration(int minutes) {
     final int hours = minutes ~/ 60;
     final int rest = minutes % 60;
@@ -445,7 +445,7 @@ abstract final class AppStrings {
     return '${ArabicDigits.of(hours)} س ${ArabicDigits.of(rest)} د';
   }
 
-  /// "٢:١٥ د" style reply speed, kept short so cards never clip it.
+  /// "2:15 د" style reply speed, kept short so cards never clip it.
   static String replySpeed(int seconds) {
     final String rest = (seconds % 60).toString().padLeft(2, '0');
     return '${ArabicDigits.of(seconds ~/ 60)}:${ArabicDigits.of(int.parse(rest))} د';

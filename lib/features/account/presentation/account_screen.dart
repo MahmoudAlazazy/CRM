@@ -47,10 +47,12 @@ class _AccountScreenState extends State<AccountScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  const AppPageHero(
+                  AppPageHero(
                     eyebrow: AppStrings.accountEyebrow,
                     title: AppStrings.accountTitle,
-                    subtitle: AppStrings.accountSubtitle,
+                    subtitle: profile == null
+                        ? AppStrings.accountSubtitle
+                        : '${session.role.label} · ${profile.company}',
                   ),
                   if (profile == null)
                     Padding(

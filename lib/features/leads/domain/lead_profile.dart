@@ -33,7 +33,7 @@ class LeadProfile {
 
   final List<LeadFact> facts;
 
-  /// e.g. "٣ نتائج حسب طلب مريم".
+  /// e.g. "3 نتائج حسب طلب مريم".
   final String matchingUnitsSummary;
 
   final List<ContactLogEntry> contactLog;

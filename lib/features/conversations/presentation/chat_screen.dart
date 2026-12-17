@@ -41,7 +41,7 @@ class _ChatScreenState extends State<ChatScreen> {
   static const List<String> _snoozeOptions = <String>[
     'نص ساعة',
     'ساعة',
-    '٣ ساعات',
+    '3 ساعات',
     'آخر النهار',
     'بكرة الصبح',
     'الأسبوع ده',
@@ -133,17 +133,17 @@ class _ChatScreenState extends State<ChatScreen> {
         AppOption(
           value: 'عمر حسن',
           label: 'عمر حسن',
-          subtitle: '٣ محادثات · متاح',
+          subtitle: '3 محادثات · متاح',
         ),
         AppOption(
           value: 'سلمى ناصر',
           label: 'سلمى ناصر',
-          subtitle: '٥ محادثات · مشغول',
+          subtitle: '5 محادثات · مشغول',
         ),
         AppOption(
           value: 'حازم فؤاد',
           label: 'حازم فؤاد',
-          subtitle: '١ محادثة · متاح',
+          subtitle: '1 محادثة · متاح',
         ),
       ],
       selectedValue: isAssistant ? null : _owner,

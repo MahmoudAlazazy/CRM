@@ -6,7 +6,7 @@ abstract final class MockStaffData {
     name: 'عمر حسن',
     role: 'سيلز',
     team: 'فريق المبيعات الأول',
-    lastLogin: 'النهارده ٨:٤٥ ص',
+    lastLogin: 'النهارده 8:45 ص',
     presence: EmployeePresence.available,
     customers: 42,
     replySeconds: 135,
@@ -16,30 +16,30 @@ abstract final class MockStaffData {
     busyMinutes: 95,
     breakMinutes: 35,
     attendance: <AttendanceEntry>[
-      AttendanceEntry(day: 'النهارده', checkIn: '٨:٤٥ ص'),
-      AttendanceEntry(day: 'امبارح', checkIn: '٨:٥٢ ص', checkOut: '٦:١٠ م'),
-      AttendanceEntry(day: 'الأحد', checkIn: '٩:٠٥ ص', checkOut: '٥:٤٨ م'),
+      AttendanceEntry(day: 'النهارده', checkIn: '8:45 ص'),
+      AttendanceEntry(day: 'امبارح', checkIn: '8:52 ص', checkOut: '6:10 م'),
+      AttendanceEntry(day: 'الأحد', checkIn: '9:05 ص', checkOut: '5:48 م'),
     ],
     actions: <EmployeeAction>[
       EmployeeAction(
         title: 'رد على محادثة',
         detail: 'مريم · شقة التجمع الخامس',
-        time: 'قبل ١٢ دقيقة',
+        time: 'قبل 12 دقيقة',
       ),
       EmployeeAction(
         title: 'أضاف معاينة',
-        detail: 'أحمد سامي · برج النيل · بكره ٥:٠٠ م',
+        detail: 'أحمد سامي · برج النيل · بكره 5:00 م',
         time: 'قبل ساعة',
       ),
       EmployeeAction(
         title: 'نقل ليد للمرحلة',
         detail: 'سلمى عادل ← تفاوض',
-        time: 'قبل ٣ ساعات',
+        time: 'قبل 3 ساعات',
       ),
       EmployeeAction(
         title: 'سجّل انصراف',
         detail: 'من الموبايل',
-        time: 'امبارح ٦:١٠ م',
+        time: 'امبارح 6:10 م',
       ),
     ],
   );

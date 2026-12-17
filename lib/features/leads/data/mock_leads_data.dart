@@ -12,7 +12,7 @@ abstract final class MockLeadsData {
     initial: 'م',
     unitSummary: 'شقة · التجمع الخامس',
     sourceAndOwner: 'من الموقع · عمر حسن',
-    budget: '٤,٨ مليون ج.م',
+    budget: '4,8 مليون ج.م',
     stage: LeadStage.contacted,
     pipelineStage: 'تم التواصل',
     budgetValue: 4.8,
@@ -27,7 +27,7 @@ abstract final class MockLeadsData {
       initial: 'أ',
       unitSummary: 'شقة · الشيخ زايد',
       sourceAndOwner: 'من الموقع · سلمى ناصر',
-      budget: '٣,٢ مليون ج.م',
+      budget: '3,2 مليون ج.م',
       stage: LeadStage.newLead,
       pipelineStage: 'جديد',
       budgetValue: 3.2,
@@ -39,7 +39,7 @@ abstract final class MockLeadsData {
       initial: 'ن',
       unitSummary: 'فيلا · طريق السويس',
       sourceAndOwner: 'إحالة · عمر حسن',
-      budget: '٨,٥ مليون ج.م',
+      budget: '8,5 مليون ج.م',
       stage: LeadStage.viewing,
       pipelineStage: 'معاينة',
       budgetValue: 8.5,
@@ -51,7 +51,7 @@ abstract final class MockLeadsData {
       initial: 'ي',
       unitSummary: 'شقة · بيت الوطن',
       sourceAndOwner: 'واتساب · سلمى ناصر',
-      budget: '١,٠ مليون ج.م',
+      budget: '1,0 مليون ج.م',
       stage: LeadStage.negotiating,
       pipelineStage: 'تفاوض',
       budgetValue: 1.0,
@@ -63,7 +63,7 @@ abstract final class MockLeadsData {
       initial: 'ه',
       unitSummary: 'شقة · بيت الوطن',
       sourceAndOwner: 'من الموقع · عمر حسن',
-      budget: '٥,٢ مليون ج.م',
+      budget: '5,2 مليون ج.م',
       stage: LeadStage.viewing,
       pipelineStage: 'تعاقد',
       budgetValue: 5.2,
@@ -75,7 +75,7 @@ abstract final class MockLeadsData {
       initial: 'ط',
       unitSummary: 'فيلا · الشيخ زايد',
       sourceAndOwner: 'إحالة · سلمى ناصر',
-      budget: '٦,٠ مليون ج.م',
+      budget: '6,0 مليون ج.م',
       stage: LeadStage.contacted,
       pipelineStage: 'مؤهل',
       budgetValue: 6.0,
@@ -87,7 +87,7 @@ abstract final class MockLeadsData {
       initial: 'س',
       unitSummary: 'شقة · التجمع الخامس',
       sourceAndOwner: 'واتساب · حازم فؤاد',
-      budget: '٣,٦ مليون ج.م',
+      budget: '3,6 مليون ج.م',
       stage: LeadStage.negotiating,
       pipelineStage: 'حجز',
       budgetValue: 3.6,
@@ -96,23 +96,23 @@ abstract final class MockLeadsData {
   ];
 
   /// Number shown next to "نتائج" in the leads list.
-  static const String resultsCount = '٤';
+  static const String resultsCount = '4';
 
   static const LeadProfile mariamProfile = LeadProfile(
     lead: mariamLead,
     heroSubtitle: 'طلب من الموقع · المسؤول: عمر حسن',
     facts: <LeadFact>[
       LeadFact(label: 'الموقع', value: 'التجمع الخامس'),
-      LeadFact(label: 'الميزانية', value: 'لحد ٤,٨ مليون ج.م'),
-      LeadFact(label: 'المساحة والنوع', value: 'شقة ١٤٠ م² فاخر'),
+      LeadFact(label: 'الميزانية', value: 'لحد 4,8 مليون ج.م'),
+      LeadFact(label: 'المساحة والنوع', value: 'شقة 140 م² فاخر'),
       LeadFact(label: 'الاستلام', value: 'خلال سنة'),
-      LeadFact(label: 'طريقة السداد', value: 'تقسيط · مقدم ٦٠٠ ألف'),
-      LeadFact(label: 'القسط الشهري', value: 'لحد ٣٥ ألف ج.م'),
+      LeadFact(label: 'طريقة السداد', value: 'تقسيط · مقدم 600 ألف'),
+      LeadFact(label: 'القسط الشهري', value: 'لحد 35 ألف ج.م'),
     ],
-    matchingUnitsSummary: '٣ نتائج حسب طلب مريم',
+    matchingUnitsSummary: '3 نتائج حسب طلب مريم',
     contactLog: <ContactLogEntry>[
-      ContactLogEntry(title: 'مكالمة أولى', meta: 'عمر حسن · اليوم، ٩:١٠ ص'),
-      ContactLogEntry(title: 'طلب معاينة من الموقع', meta: 'الأمس، ٤:٣٠ م'),
+      ContactLogEntry(title: 'مكالمة أولى', meta: 'عمر حسن · اليوم، 9:10 ص'),
+      ContactLogEntry(title: 'طلب معاينة من الموقع', meta: 'الأمس، 4:30 م'),
     ],
   );
 }

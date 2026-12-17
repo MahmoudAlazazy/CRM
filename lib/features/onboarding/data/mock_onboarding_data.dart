@@ -14,16 +14,16 @@ abstract final class MockOnboardingData {
   ];
 
   static const List<String> timezones = <String>[
-    'القاهرة · GMT+٢',
-    'الرياض · GMT+٣',
-    'دبي · GMT+٤',
-    'الكويت · GMT+٣',
+    'القاهرة · GMT+2',
+    'الرياض · GMT+3',
+    'دبي · GMT+4',
+    'الكويت · GMT+3',
   ];
 
   static const List<String> teamSizes = <String>[
-    '١ – ٥',
-    '٦ – ٢٠',
-    'أكتر من ٢٠',
+    '1 – 5',
+    '6 – 20',
+    'أكتر من 20',
   ];
 
   /// Where a lead goes when nobody answers it in time.
