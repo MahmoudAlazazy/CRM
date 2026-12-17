@@ -793,4 +793,12 @@ abstract final class AppStrings {
       'الباقات اللي بنبيع بيها، وكل باقة فيها إيه، وكام شركة مشتركة فيها.';
   static String consolePlanCompanies(int count) => '$count شركة';
   static const String consolePlanPrice = 'السعر لسه بيتحدد';
+
+  static const String consoleSignupsTitle = 'التسجيلات';
+  static const String consoleSignupsBody =
+      'رحلة الشركات الجديدة من أول ما بتزور صفحة التسجيل لحد ما بتدفع، وفي أنهي خطوة بيقفوا.';
+  static String consoleDropOff(String percent) =>
+      'بيكمّل $percent من اللي قبله';
+  static const String consoleSignupsHint =
+      'أكبر وقفة عند ربط واتساب: 45% بس بيكمّلوا بعده. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
 }

@@ -45,6 +45,7 @@ enum AppScreen {
   automation,
   consoleCompanies,
   consolePlans,
+  consoleSignups,
   account,
 }
 
@@ -89,7 +90,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.aiUsage => AppPermission.aiManage,
     AppScreen.automation => AppPermission.automationManage,
     AppScreen.consoleCompanies ||
-    AppScreen.consolePlans => AppPermission.systemConsoleView,
+    AppScreen.consolePlans ||
+    AppScreen.consoleSignups => AppPermission.systemConsoleView,
   };
 
   String get label => switch (this) {
@@ -133,6 +135,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.automation => 'الأوتوميشن',
     AppScreen.consoleCompanies => 'الشركات المشتركة',
     AppScreen.consolePlans => 'الباقات',
+    AppScreen.consoleSignups => 'التسجيلات',
     AppScreen.account => 'حسابي',
   };
 }
