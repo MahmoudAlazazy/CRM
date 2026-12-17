@@ -29,6 +29,8 @@ import 'package:sakna_crm/features/console/presentation/console_companies_screen
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_roles_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_staff_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
@@ -391,6 +393,22 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/52-settings-company.png'),
+    );
+  });
+
+  testWidgets('53 settings staff', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsStaffScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/53-settings-staff.png'),
+    );
+  });
+
+  testWidgets('54 settings roles', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsRolesScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/54-settings-roles.png'),
     );
   });
 }

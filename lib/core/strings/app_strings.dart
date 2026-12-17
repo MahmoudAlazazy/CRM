@@ -800,8 +800,7 @@ abstract final class AppStrings {
   static const String consoleSignupsTitle = 'التسجيلات';
   static const String consoleSignupsBody =
       'رحلة الشركات الجديدة من أول ما بتزور صفحة التسجيل لحد ما بتدفع، وفي أنهي خطوة بيقفوا.';
-  static String consoleDropOff(String percent) =>
-      'بيسيب $percent من اللي قبله';
+  static String consoleDropOff(String percent) => 'بيسيب $percent من اللي قبله';
   static const String consoleSignupsHint =
       'أكبر وقفة عند ربط واتساب: 45% بيسيبوا عندها. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
 
@@ -825,4 +824,12 @@ abstract final class AppStrings {
   static const String settingsNotifications = 'الإشعارات';
   static const String settingsAudit = 'سجل المراجعة';
   static const String settingsBilling = 'الاشتراك';
+
+  static const String settingsStaffBody =
+      'كل المستخدمين: الدور، والفريق، والحالة، وآخر ظهور.';
+  static const String settingsInviteStaff = 'دعوة موظف';
+  static const String settingsTeams = 'الفرق';
+  static const String settingsRolesBody =
+      'كل دور يقدر يعمل إيه. اضغط على أي مربع عشان تدّي الصلاحية أو تشيلها.';
+  static const String settingsNewRole = 'دور جديد';
 }

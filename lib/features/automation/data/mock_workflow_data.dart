@@ -16,7 +16,7 @@ abstract final class MockWorkflowData {
         WorkflowStep(
           kind: 'لو',
           title: 'الرسالة فيها "سعر" أو "بكام"',
-          detail: 'الرسالة فيها كلمة "سعر" أو "بكام"',
+          detail: 'أي كلمة من الاتنين في نص الرسالة',
         ),
         WorkflowStep(
           kind: 'اعمل',
