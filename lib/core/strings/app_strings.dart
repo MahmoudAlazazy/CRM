@@ -844,4 +844,12 @@ abstract final class AppStrings {
   static const String settingsChannelWebForm = 'فورم الموقع';
   static const String settingsChannelOfficial = 'الواتساب الرسمي';
   static const String settingsChannelSoon = 'قريبًا';
+
+  static const String settingsRoutingBody =
+      'لكل مصدر: الليدز بتتوزع بأنهي طريقة، وعلى مين، وتتسحب بعد قد إيه، وتروح لمين.';
+  static const String settingsRoutingHow = 'طريقة التوزيع';
+  static const String settingsRoutingTo = 'على مين';
+  static const String settingsRoutingPull = 'تتسحب بعد';
+  static const String settingsRoutingThen = 'تروح لمين بعد كده';
+  static const String settingsRoutingExtra = 'قواعد إضافية';
 }

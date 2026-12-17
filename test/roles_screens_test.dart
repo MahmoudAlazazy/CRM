@@ -31,6 +31,7 @@ import 'package:sakna_crm/features/console/presentation/console_signups_screen.d
 import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_roles_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_routing_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_staff_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
@@ -422,6 +423,14 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/55-settings-channels.png'),
+    );
+  });
+
+  testWidgets('56 settings routing', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsRoutingScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/56-settings-routing.png'),
     );
   });
 }
