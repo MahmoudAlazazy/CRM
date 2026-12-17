@@ -1,5 +1,14 @@
-import '../domain/app_role.dart';
-import '../domain/demo_account.dart';
+import '../../domain/app_role.dart';
+import '../../domain/demo_account.dart';
+
+// ---------------------------------------------------------------------------
+// DEV FIXTURES ONLY — NOT REAL CREDENTIALS.
+//
+// These accounts exist so the app can be opened without a backend. There is no
+// server: sign-in compares against this list in memory. Nothing here is a real
+// password, token or key, and none of it may be reused for a real deployment.
+// Delete this folder once authentication talks to a real API.
+// ---------------------------------------------------------------------------
 
 /// The demo sign-in list. One password for every account.
 abstract final class DemoAccounts {

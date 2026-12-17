@@ -2,9 +2,9 @@ import '../domain/app_role.dart';
 import '../domain/demo_account.dart';
 import '../domain/session.dart';
 import '../domain/session_repository.dart';
-import 'demo_accounts.dart';
+import 'dev_fixtures/dev_accounts.dart';
 
-/// Demo session: signs in from [DemoAccounts] and keeps the choice in memory.
+/// Demo session: signs in from the dev fixtures and keeps the choice in memory.
 class MockSessionRepository implements SessionRepository {
   DemoAccount? _account;
 
