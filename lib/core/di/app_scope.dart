@@ -1,0 +1,61 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../features/conversations/domain/usecases/get_conversation_thread.dart';
+import '../../features/conversations/domain/usecases/get_conversations.dart';
+import '../../features/home/domain/usecases/get_home_overview.dart';
+import '../../features/leads/domain/usecases/get_lead_profile.dart';
+import '../../features/leads/domain/usecases/get_leads.dart';
+import '../../features/leads/domain/usecases/get_pipeline.dart';
+import '../../features/onboarding/domain/usecases/complete_onboarding.dart';
+import '../../features/onboarding/domain/usecases/get_setup_options.dart';
+import '../../features/staff/domain/usecases/get_employee_profile.dart';
+import '../../features/today/domain/usecases/get_today_work.dart';
+
+/// Use cases available to the presentation layer.
+///
+/// Screens never construct a repository or a data source: they read the use
+/// cases from here, and only the composition root (`main.dart`) wires the
+/// concrete implementations.
+class AppDependencies {
+  const AppDependencies({
+    required this.getHomeOverview,
+    required this.getLeads,
+    required this.getLeadProfile,
+    required this.getConversations,
+    required this.getConversationThread,
+    required this.getPipeline,
+    required this.getSetupOptions,
+    required this.completeOnboarding,
+    required this.getEmployeeProfile,
+    required this.getTodayWork,
+  });
+
+  final GetHomeOverview getHomeOverview;
+  final GetLeads getLeads;
+  final GetLeadProfile getLeadProfile;
+  final GetConversations getConversations;
+  final GetConversationThread getConversationThread;
+  final GetPipeline getPipeline;
+  final GetSetupOptions getSetupOptions;
+  final CompleteOnboarding completeOnboarding;
+  final GetEmployeeProfile getEmployeeProfile;
+  final GetTodayWork getTodayWork;
+}
+
+/// Provides [AppDependencies] down the widget tree.
+class AppScope extends InheritedWidget {
+  const AppScope({required this.dependencies, required super.child, super.key});
+
+  final AppDependencies dependencies;
+
+  static AppDependencies of(BuildContext context) {
+    final AppScope? scope = context
+        .dependOnInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope is missing above this widget');
+    return scope!.dependencies;
+  }
+
+  @override
+  bool updateShouldNotify(AppScope oldWidget) =>
+      oldWidget.dependencies != dependencies;
+}
