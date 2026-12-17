@@ -750,4 +750,16 @@ abstract final class AppStrings {
   static const String aiUsageHanded = 'اتسلّموا لسيلز';
   static const String aiUsageLogged =
       'كل رد بيتسجل عند العميل، والسيلز يقدر يعدّل أي رد قبل ما يتبعت.';
+
+  static const String automationTitle = 'الأوتوميشن';
+  static const String automationBody =
+      'هنا بتعمل قواعد النظام ينفذها لوحده من غير ما حد يتدخل. كل قاعدة شكلها: لما يحصل كذا ← لو كذا ← اعمل كذا.';
+  static const String automationRules = 'القواعد';
+  static String automationRuns(int count) => 'اشتغلت $count مرة';
+  static String automationSelectedRule(String name) => 'خطوات القاعدة: $name';
+  static const String automationAddStep = 'إضافة خطوة';
+  static const String automationTemplates = 'قوالب جاهزة';
+  static const String automationStarts = 'الحاجات اللي ممكن تبدأ قاعدة';
+  static const String automationConditions = 'الشروط';
+  static const String automationActions = 'الأفعال';
 }

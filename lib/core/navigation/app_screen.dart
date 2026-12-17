@@ -42,6 +42,7 @@ enum AppScreen {
   aiKnowledge,
   aiAssistant,
   aiUsage,
+  automation,
   account,
 }
 
@@ -84,6 +85,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.aiKnowledge ||
     AppScreen.aiAssistant ||
     AppScreen.aiUsage => AppPermission.aiManage,
+    AppScreen.automation => AppPermission.automationManage,
   };
 
   String get label => switch (this) {
@@ -124,6 +126,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.aiKnowledge => 'قاعدة المعرفة',
     AppScreen.aiAssistant => 'مساعد السيلز',
     AppScreen.aiUsage => 'استخدام الذكاء الاصطناعي',
+    AppScreen.automation => 'الأوتوميشن',
     AppScreen.account => 'حسابي',
   };
 }

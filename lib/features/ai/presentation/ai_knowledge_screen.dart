@@ -171,11 +171,7 @@ class _FileRow extends StatelessWidget {
               ],
             ),
           ),
-          Icon(
-            Icons.check_circle_rounded,
-            size: 16,
-            color: AppColors.accent,
-          ),
+          Icon(Icons.check_circle_rounded, size: 16, color: AppColors.accent),
         ],
       ),
     );
