@@ -49,7 +49,7 @@ class CustomerHistoryScreen extends StatelessWidget {
     CustomerHistoryEntry(
       date: '13 نوفمبر',
       time: '11:05 ص',
-      text: 'الذكاء الاصطناعي مأل: الميزانية 2 مليون، والتجمع الخامس',
+      text: 'الذكاء الاصطناعي ملأ: الميزانية 2 مليون، والتجمع الخامس',
     ),
     CustomerHistoryEntry(
       date: '15 نوفمبر',

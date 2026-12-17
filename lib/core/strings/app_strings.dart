@@ -893,6 +893,7 @@ abstract final class AppStrings {
     'القناة',
   ];
   static const String reportExport = 'تصدير';
+  static const String reportsEyebrow = 'التقارير';
   static const String reportMonth = 'نوفمبر';
   static const String reportFunnel = 'تقرير المراحل';
   static const String reportFunnelBody =
@@ -1052,7 +1053,7 @@ abstract final class AppStrings {
 
   static const String customerHistory = 'سجل العميل';
   static const String customerHistoryBody =
-      'كل حاجة حصلت مع العميل من أول يوم، بالوقت: جه منين، واتعيّن لمين، واتسحب من مين، ومين غيّر المرحلة، والذكاء الاصطناعي مأل إيه.';
+      'كل حاجة حصلت مع العميل من أول يوم، بالوقت: جه منين، واتعيّن لمين، واتسحب من مين، ومين غيّر المرحلة، والذكاء الاصطناعي ملأ إيه.';
   static const String customerHistoryTimeline = 'اللي حصل';
   static const String customerHistorySince = 'من 12 نوفمبر';
   static const String customerHistoryName = 'سارة عبد الله';
