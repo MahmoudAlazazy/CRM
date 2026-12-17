@@ -417,7 +417,7 @@ class ConsoleOverviewMockup extends StatelessWidget {
 
   static const List<(String, String, String, String)> _log =
       <(String, String, String, String)>[
-        ('عدّلت سعر باقة النمو', 'من 3,000 لـ 3,500 ج', 'اليوم 2:40 م', 'سعر'),
+        ('عدّلت سعر باقة النمو', 'من 3,000 لـ 3,500 ج', 'اليوم 2:40 م', 'باقة'),
         (
           'فعّلت حساب بيسان للعقارات',
           'بعد ما خلصت التجربة',
@@ -600,9 +600,16 @@ class ConsoleOverviewMockup extends StatelessWidget {
                   if (i != 0) Divider(height: 18, color: AppColors.divider),
                   Row(
                     children: <Widget>[
-                      _Tag(label: _log[i].$4),
-                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 58,
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: _Tag(label: _log[i].$4),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
                       Expanded(
+                        flex: 4,
                         child: Text(
                           _log[i].$1,
                           style: AppTypography.captionStrong.copyWith(
@@ -611,6 +618,7 @@ class ConsoleOverviewMockup extends StatelessWidget {
                         ),
                       ),
                       Expanded(
+                        flex: 4,
                         child: Text(
                           _log[i].$2,
                           style: AppTypography.caption.copyWith(
@@ -619,11 +627,15 @@ class ConsoleOverviewMockup extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Text(
-                        _log[i].$3,
-                        style: AppTypography.caption.copyWith(
-                          fontSize: 11,
-                          color: AppColors.textMuted,
+                      SizedBox(
+                        width: 90,
+                        child: Text(
+                          _log[i].$3,
+                          textAlign: TextAlign.left,
+                          style: AppTypography.caption.copyWith(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ),
                     ],
@@ -666,18 +678,31 @@ class _Tag extends StatelessWidget {
 class ConsoleCompaniesMockup extends StatelessWidget {
   const ConsoleCompaniesMockup({super.key});
 
-  static const List<(String, String, String, String, String)> _rows =
-      <(String, String, String, String, String)>[
-        ('سكنا للتطوير العقاري', 'النمو', '24 · 6', 'مفعّلة', '1 ديسمبر'),
-        ('دار مصر للاستثمار', 'الأساسية', '8 · 2', 'تجربة', '—'),
-        ('بيسان للعقارات', 'المؤسسات', '61 · 11', 'مفعّلة', '1 ديسمبر'),
-        ('التحية للتسويق', 'النمو', '15 · 4', 'مفعّلة', '28 نوفمبر'),
-        ('مدينة مصر للتطوير', 'الأساسية', '6 · 1', 'موقوفة', '3 نوفمبر'),
-        ('النخبة للاستثمار', 'النمو', '19 · 5', 'مفعّلة', '1 ديسمبر'),
-        ('رواد البناء', 'الأساسية', '4 · 1', 'تجربة', '—'),
-        ('أرض الخير للتطوير', 'المؤسسات', '58 · 9', 'مفعّلة', '27 نوفمبر'),
-        ('مصر الجديدة للعقارات', 'الأساسية', '7 · 2', 'مفعّلة', '1 ديسمبر'),
+  static const List<(String, String, int, int, String, String)> _rows =
+      <(String, String, int, int, String, String)>[
+        ('سكنا للتطوير العقاري', 'النمو', 24, 6, 'نشطة', '1 ديسمبر'),
+        ('دار مصر للاستثمار', 'الأساسية', 8, 2, 'تجربة', '—'),
+        ('بيسان للعقارات', 'المؤسسات', 61, 11, 'نشطة', '1 ديسمبر'),
+        ('التحية للتسويق', 'النمو', 15, 4, 'نشطة', '28 نوفمبر'),
+        ('مدينة مصر للتطوير', 'الأساسية', 6, 1, 'موقوفة', '3 نوفمبر'),
+        ('النخبة للاستثمار', 'النمو', 19, 5, 'نشطة', '1 ديسمبر'),
+        ('رواد البناء', 'الأساسية', 4, 1, 'تجربة', '—'),
+        ('أرض الخير للتطوير', 'المؤسسات', 58, 9, 'نشطة', '27 نوفمبر'),
+        ('مصر الجديدة للعقارات', 'الأساسية', 7, 2, 'نشطة', '1 ديسمبر'),
       ];
+
+  /// Limits per plan, so the table can flag a company that went over.
+  static const Map<String, (int, int)> _limits = <String, (int, int)>{
+    'الأساسية': (5, 1),
+    'النمو': (40, 8),
+    'المؤسسات': (150, 20),
+  };
+
+  static bool _overUsers((String, String, int, int, String, String) row) =>
+      row.$3 > _limits[row.$2]!.$1;
+
+  static bool _overNumbers((String, String, int, int, String, String) row) =>
+      row.$4 > _limits[row.$2]!.$2;
 
   @override
   Widget build(BuildContext context) {
@@ -701,7 +726,7 @@ class ConsoleCompaniesMockup extends StatelessWidget {
                     children: <Widget>[
                       for (final String filter in const <String>[
                         'كل الشركات',
-                        'مفعّلة',
+                        'نشطة',
                         'تجربة',
                         'موقوفة',
                       ])
@@ -741,7 +766,8 @@ class ConsoleCompaniesMockup extends StatelessWidget {
                     cells: const <String>[
                       'الشركة',
                       'الباقة',
-                      'مستخدمين · أرقام',
+                      'مستخدمين',
+                      'أرقام',
                       'الحالة',
                       'آخر دفعة',
                     ],
@@ -775,26 +801,51 @@ class ConsoleCompaniesMockup extends StatelessWidget {
                             ),
                           ),
                           Expanded(
-                            flex: 3,
+                            flex: 2,
                             child: Text(
-                              _rows[i].$3,
+                              '${_rows[i].$3}',
                               style: AppTypography.caption.copyWith(
                                 fontSize: 11.5,
-                                color: AppColors.textSecondary,
+                                color: _overUsers(_rows[i])
+                                    ? AppColors.sandText
+                                    : AppColors.textSecondary,
                               ),
                             ),
                           ),
                           Expanded(
                             flex: 2,
+                            child: Text(
+                              '${_rows[i].$4}',
+                              style: AppTypography.caption.copyWith(
+                                fontSize: 11.5,
+                                color: _overNumbers(_rows[i])
+                                    ? AppColors.sandText
+                                    : AppColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 3,
                             child: Align(
                               alignment: Alignment.centerRight,
-                              child: _StatusChip(label: _rows[i].$4),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: <Widget>[
+                                  _StatusChip(label: _rows[i].$5),
+                                  if (_overUsers(_rows[i]) ||
+                                      _overNumbers(_rows[i])) ...<Widget>[
+                                    const SizedBox(height: 4),
+                                    const _OverChip(),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
                           Expanded(
                             flex: 2,
                             child: Text(
-                              _rows[i].$5,
+                              _rows[i].$6,
                               style: AppTypography.caption.copyWith(
                                 fontSize: 11,
                                 color: AppColors.textMuted,
@@ -809,7 +860,7 @@ class ConsoleCompaniesMockup extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Text(
-                      '9 من 38 شركة في الصفحة دي · 4 صفحات',
+                      '9 من 38 شركة في الصفحة دي · 5 صفحات',
                       style: AppTypography.caption.copyWith(
                         fontSize: 10.5,
                         color: AppColors.textMuted,
@@ -882,6 +933,29 @@ class ConsoleCompaniesMockup extends StatelessWidget {
   }
 }
 
+class _OverChip extends StatelessWidget {
+  const _OverChip();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: AppColors.sandChip,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppColors.sandText.withValues(alpha: 0.35)),
+      ),
+      child: Text(
+        'عدّت الحد',
+        style: AppTypography.caption.copyWith(
+          fontSize: 9.5,
+          color: AppColors.sandText,
+        ),
+      ),
+    );
+  }
+}
+
 class _TableHead extends StatelessWidget {
   const _TableHead({required this.cells});
 
@@ -889,7 +963,7 @@ class _TableHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const List<int> flex = <int>[4, 2, 3, 2, 2];
+    const List<int> flex = <int>[4, 2, 2, 2, 3, 2];
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -918,7 +992,7 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool active = label == 'مفعّلة';
+    final bool active = label == 'نشطة';
     final bool trial = label == 'تجربة';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -1109,7 +1183,7 @@ class ConsolePlansMockup extends StatelessWidget {
                       'توزيع تلقائي وأهداف',
                       'تقارير كاملة',
                     ],
-                    mutedFeatures: <String>['دخول كذا فرع'],
+                    mutedFeatures: <String>['أكثر من فرع'],
                   ),
                 ),
                 SizedBox(width: 12),
@@ -1123,7 +1197,7 @@ class ConsolePlansMockup extends StatelessWidget {
                     messages: '100,000',
                     features: <String>[
                       'كل حاجة في النمو',
-                      'دخول كذا فرع',
+                      'أكثر من فرع',
                       'صلاحيات مخصصة',
                       'مدير حساب',
                     ],
