@@ -526,7 +526,7 @@ abstract final class AppStrings {
   static const String projectsSubtitle =
       'كل المشاريع اللي الشركة بتبيعها في مكان واحد.';
   static const String projectsEyebrow = 'العقارات';
-  static const String projectsImportExcel = 'استيراد من Excel';
+  static const String projectsImportExcel = 'استيراد وحدات';
   static const String projectsNew = 'مشروع جديد';
   static const String projectsMinPrice = 'أقل سعر';
   static const String projectsAvailable = 'متاح';
