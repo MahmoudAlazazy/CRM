@@ -139,3 +139,72 @@ class ReportRow extends StatelessWidget {
     );
   }
 }
+
+/// Compact table used by the reports that list people with several numbers.
+class ReportTable extends StatelessWidget {
+  const ReportTable({
+    required this.nameHead,
+    required this.heads,
+    required this.rows,
+    super.key,
+  });
+
+  final String nameHead;
+  final List<String> heads;
+  final List<(String, List<String>)> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle headStyle = AppTypography.caption.copyWith(
+      fontSize: 9.5,
+      color: AppColors.textMuted,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(flex: 3, child: Text(nameHead, style: headStyle)),
+            for (final String head in heads)
+              Expanded(
+                flex: 2,
+                child: Text(
+                  head,
+                  textAlign: TextAlign.center,
+                  style: headStyle,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        for (int i = 0; i < rows.length; i++) ...<Widget>[
+          if (i != 0)
+            Container(height: 1, color: AppColors.border.withValues(alpha: 0.6)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    rows[i].$1,
+                    style: AppTypography.captionStrong.copyWith(fontSize: 10.5),
+                  ),
+                ),
+                for (final String value in rows[i].$2)
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      value,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.caption.copyWith(fontSize: 10.5),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

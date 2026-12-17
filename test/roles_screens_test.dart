@@ -32,6 +32,10 @@ import 'package:sakna_crm/features/settings/presentation/settings_channels_scree
 import 'package:sakna_crm/features/reports/presentation/report_conversations_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_funnel_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_response_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_team_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_leaderboard_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_distribution_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_loss_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_sources_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_audit_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_billing_screen.dart';
@@ -529,6 +533,42 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/66-report-response.png'),
+    );
+  });
+
+  testWidgets('67 report team', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportTeamScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/67-report-team.png'),
+    );
+  });
+
+  testWidgets('68 report leaderboard', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportLeaderboardScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/68-report-leaderboard.png'),
+    );
+  });
+
+  testWidgets('69 report distribution', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const ReportDistributionScreen(),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/69-report-distribution.png'),
+    );
+  });
+
+  testWidgets('70 report loss', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportLossScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/70-report-loss.png'),
     );
   });
 }

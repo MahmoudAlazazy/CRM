@@ -935,4 +935,46 @@ abstract final class AppStrings {
   static const String reportCloseTime = 'وقت الإغلاق';
   static const String reportWithin5 = 'اترد في 5 دقايق';
   static const String reportOverHour = 'استنى أكتر من ساعة';
+
+  static const String reportTeam = 'تقرير الفريق';
+  static const String reportTeamBody =
+      'أداء كل موظف: عدد عملائه ومحادثاته وسرعة رده ومعايناته وتعاقداته.';
+  static const String reportTeamTable = 'أداء الفريق';
+  static const String reportEmployee = 'الموظف';
+  static const List<String> reportTeamHeads = <String>[
+    'عملاء',
+    'محادثات',
+    'سرعة الرد',
+    'معاينات',
+    'تعاقدات',
+  ];
+
+  static const String reportLeaderboard = 'تقرير الترتيب';
+  static const String reportLeaderboardBody =
+      'ترتيب فريق السيلز الشهر ده بنقاط محسوبة من التعاقدات والمعاينات وسرعة الرد.';
+  static const String reportLeaderboardList = 'الترتيب';
+  static String reportPoints(int points) => '$points نقطة';
+  static String reportLeaderboardDetail(int deals, int viewings) =>
+      '$deals تعاقد · $viewings معاينة';
+
+  static const String reportDistribution = 'تقرير التوزيع';
+  static const String reportDistributionBody =
+      'كام ليد اتوزع أوتوماتيك، وكام اتسحب، وكام راح للذكاء الاصطناعي.';
+  static const String reportDistributionTotals = 'التوزيع';
+  static const String reportAutoAssigned = 'اتوزع أوتوماتيك';
+  static const String reportWithdrawn = 'اتسحب من الموظفين';
+  static const String reportWentToAi = 'راح للذكاء الاصطناعي';
+  static const String reportDistributionPerEmployee = 'لكل موظف';
+  static const List<String> reportDistributionHeads = <String>[
+    'استلم',
+    'اتسحب منه',
+    'من البنك',
+  ];
+
+  static const String reportLoss = 'تقرير أسباب الخسارة';
+  static const String reportLossBody =
+      'ليه بنخسر العملاء. الأرقام جاية من السبب اللي بيتكتب لما العميل يتعلّم خسارة.';
+  static const String reportLossReasons = 'الأسباب';
+  static const String reportLossTotal = '200 عميل خسرناه';
+  static String reportLossCount(int count) => '$count عميل';
 }
