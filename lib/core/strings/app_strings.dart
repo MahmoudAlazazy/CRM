@@ -1026,4 +1026,35 @@ abstract final class AppStrings {
     'التقييمات',
     'أقل من 3',
   ];
+
+  static const String reportSla = 'تقرير سرعة الاستجابة';
+  static const String reportSlaBody =
+      'نسبة المحادثات اللي اترد عليها في أول 10 دقايق لكل موظف، وكام محادثة اتأخرت.';
+  static const String reportSlaOverall = 'الالتزام بالوقت';
+  static const String reportSlaHeadline = 'من المحادثات اترد عليها في 10 دقايق';
+  static const String reportSlaLate = 'محادثة اتأخرت';
+  static const List<String> reportSlaHeads = <String>[
+    'في الوقت',
+    'اتأخرت',
+    'النسبة',
+  ];
+
+  static const String reportAttendance = 'تقرير الحضور';
+  static const String reportAttendanceBody =
+      'حضور وانصراف كل موظف من الموبايل بالموقع: عدد أيام الحضور، ومتوسط ميعاد الحضور والانصراف، وعدد مرات التأخير.';
+  static const String reportAttendanceTable = 'حضور الفريق';
+  static const List<String> reportAttendanceHeads = <String>[
+    'أيام',
+    'الحضور',
+    'الانصراف',
+    'التأخير',
+  ];
+
+  static const String customerHistory = 'سجل العميل';
+  static const String customerHistoryBody =
+      'كل حاجة حصلت مع العميل من أول يوم، بالوقت: جه منين، واتعيّن لمين، واتسحب من مين، ومين غيّر المرحلة، والذكاء الاصطناعي مأل إيه.';
+  static const String customerHistoryTimeline = 'اللي حصل';
+  static const String customerHistorySince = 'من 12 نوفمبر';
+  static const String customerHistoryName = 'سارة عبد الله';
+  static const String customerHistoryExport = 'تصدير السجل';
 }

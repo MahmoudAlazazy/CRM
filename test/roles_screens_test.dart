@@ -40,6 +40,9 @@ import 'package:sakna_crm/features/reports/presentation/report_viewings_screen.d
 import 'package:sakna_crm/features/reports/presentation/report_followups_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_broadcast_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_csat_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_sla_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_attendance_screen.dart';
+import 'package:sakna_crm/features/conversations/presentation/customer_history_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_sources_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_audit_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_billing_screen.dart';
@@ -605,6 +608,34 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/74-report-csat.png'),
+    );
+  });
+
+  testWidgets('75 report sla', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportSlaScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/75-report-sla.png'),
+    );
+  });
+
+  testWidgets('76 report attendance', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportAttendanceScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/76-report-attendance.png'),
+    );
+  });
+
+  testWidgets('77 customer history', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const CustomerHistoryScreen(customerName: 'سارة عبد الله'),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/77-customer-history.png'),
     );
   });
 }
