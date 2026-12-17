@@ -558,7 +558,15 @@ abstract final class AppStrings {
   static const String matchSent = 'اتبعتت';
   static const String matchCompare = 'قارن الوحدات اللي اتبعتت';
   static const String matchSentToast = 'الوحدة اتبعتت للعميل على واتساب';
-  static const String matchEmpty = 'اختار عميل من فوق عشان نشوف الوحدات اللي تناسبه.';
+  static const String matchEmptyTitle = 'اختار عميل نطابق له الوحدات';
+  static const String matchEmptyBody = 'هنرتب الوحدات المتاحة على حسب ميزانيته والمنطقة ونوع الوحدة.';
+  static const String matchRecent = 'أحدث العملاء';
+  static const String matchLoading = 'بندوّر على وحدات مناسبة...';
+  static const String matchNoResultTitle = 'مفيش وحدة مناسبة';
+  static const String matchNoResultBody = 'مفيش وحدة متاحة جوه ميزانية العميل في المشاريع الحالية.';
+  static const String matchAddCustomer = 'أضف عميل';
+  static const String matchNoCustomersTitle = 'مفيش عملاء لسه';
+  static const String matchNoCustomersBody = 'ضيف عميل الأول وبعدها نقدر نطابق له الوحدات.';
 
   /// "2,450,000 ج" — prices stay Western digits and grouped.
   static String money(int value) {

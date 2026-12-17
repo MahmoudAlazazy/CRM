@@ -9,6 +9,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_empty_state.dart';
+import '../../../core/widgets/app_status_chip.dart';
+import '../../leads/domain/lead.dart';
 import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_picker_field.dart';
 import '../../../core/widgets/app_top_bar.dart';
@@ -26,6 +29,13 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
   String _customer = '';
   List<UnitMatch>? _matches;
   bool _loading = false;
+  Future<List<Lead>>? _leads;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _leads ??= AppScope.of(context).getLeads();
+  }
 
   Future<void> _load(String customer) async {
     setState(() {
@@ -114,18 +124,133 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
                       },
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    if (!_loading && _customer.isEmpty)
-                      AppCard(
-                        child: Text(
-                          AppStrings.matchEmpty,
-                          style: AppTypography.caption.copyWith(fontSize: 11),
-                        ),
-                      ),
                     if (_loading)
-                      Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.secondary,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.xl,
                         ),
+                        child: Column(
+                          children: <Widget>[
+                            CircularProgressIndicator(
+                              color: AppColors.secondary,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Text(
+                              AppStrings.matchLoading,
+                              style: AppTypography.caption.copyWith(
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else if (_customer.isEmpty)
+                      FutureBuilder<List<Lead>>(
+                        future: _leads,
+                        builder:
+                            (
+                              BuildContext context,
+                              AsyncSnapshot<List<Lead>> snap,
+                            ) {
+                              final List<Lead> leads = snap.data ?? <Lead>[];
+                              if (snap.connectionState !=
+                                      ConnectionState.done &&
+                                  snap.data == null) {
+                                return const SizedBox(height: 60);
+                              }
+
+                              if (leads.isEmpty) {
+                                return AppEmptyState(
+                                  icon: Icons.person_add_alt_1_outlined,
+                                  title: AppStrings.matchNoCustomersTitle,
+                                  body: AppStrings.matchNoCustomersBody,
+                                  action: AppPrimaryButton(
+                                    label: AppStrings.matchAddCustomer,
+                                    icon: Icons.add_rounded,
+                                    onPressed: () {},
+                                  ),
+                                );
+                              }
+
+                              final List<Lead> recent = leads.take(5).toList();
+                              return AppEmptyState(
+                                icon: Icons.tune_rounded,
+                                title: AppStrings.matchEmptyTitle,
+                                body: AppStrings.matchEmptyBody,
+                                action: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    Align(
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: Text(
+                                        AppStrings.matchRecent,
+                                        style: AppTypography.captionStrong
+                                            .copyWith(fontSize: 11.5),
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.xs),
+                                    for (final Lead lead in recent)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 6,
+                                        ),
+                                        child: GestureDetector(
+                                          onTap: () => _load(lead.name),
+                                          child: AppCard(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 10,
+                                              vertical: 8,
+                                            ),
+                                            child: Row(
+                                              children: <Widget>[
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: <Widget>[
+                                                      Text(
+                                                        lead.name,
+                                                        style: AppTypography
+                                                            .captionStrong
+                                                            .copyWith(
+                                                              fontSize: 12,
+                                                            ),
+                                                      ),
+                                                      Text(
+                                                        lead.unitSummary,
+                                                        style: AppTypography
+                                                            .caption
+                                                            .copyWith(
+                                                              fontSize: 10,
+                                                            ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                AppStatusChip(
+                                                  label: lead.budget,
+                                                  background:
+                                                      AppColors.mintChip,
+                                                  foreground: AppColors.accent,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                      )
+                    else if (matches.isEmpty)
+                      AppEmptyState(
+                        icon: Icons.search_off_rounded,
+                        title: AppStrings.matchNoResultTitle,
+                        body: AppStrings.matchNoResultBody,
                       )
                     else
                       for (final UnitMatch match in matches)
