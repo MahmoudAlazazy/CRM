@@ -34,12 +34,12 @@ class ReportConversationsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
-            barTitle: AppStrings.reportsBarTitle,
-            eyebrow: AppStrings.reportsEyebrow,
-            headline: AppStrings.reportConversations,
-            description: AppStrings.reportConversationsBody,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+              barTitle: AppStrings.reportsBarTitle,
+              eyebrow: AppStrings.reportsEyebrow,
+              headline: AppStrings.reportConversations,
+              description: AppStrings.reportConversationsBody,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -91,42 +91,45 @@ class ReportConversationsScreen extends StatelessWidget {
                     ),
                     AppCard(
                       padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: <Widget>[
-                          for (final (String, double) hour in _hours)
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 3,
-                                ),
-                                child: Column(
-                                  children: <Widget>[
-                                    Container(
-                                      height: 96 * hour.$2,
-                                      decoration: BoxDecoration(
-                                        color: hour.$2 == 1
-                                            ? AppColors.accent
-                                            : AppColors.mintTint,
-                                        borderRadius:
-                                            const BorderRadius.vertical(
-                                              top: Radius.circular(6),
-                                            ),
+                      child: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: <Widget>[
+                            for (final (String, double) hour in _hours)
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                  ),
+                                  child: Column(
+                                    children: <Widget>[
+                                      Container(
+                                        height: 96 * hour.$2,
+                                        decoration: BoxDecoration(
+                                          color: hour.$2 == 1
+                                              ? AppColors.accent
+                                              : AppColors.mintTint,
+                                          borderRadius:
+                                              const BorderRadius.vertical(
+                                                top: Radius.circular(6),
+                                              ),
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      hour.$1,
-                                      style: AppTypography.caption.copyWith(
-                                        fontSize: 8.5,
-                                        color: AppColors.textMuted,
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        hour.$1,
+                                        style: AppTypography.caption.copyWith(
+                                          fontSize: 8.5,
+                                          color: AppColors.textMuted,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),

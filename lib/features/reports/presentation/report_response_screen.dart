@@ -16,10 +16,10 @@ class ReportResponseScreen extends StatelessWidget {
 
   static const List<(String, String, String, int, int)> _rows =
       <(String, String, String, int, int)>[
-        ('منى إبراهيم', '2 دقيقة', '3.4 يوم', 128, 6),
+        ('منى إبراهيم', 'دقيقتين', '3.4 يوم', 128, 6),
         ('كريم فؤاد', '5 دقايق', '4.1 يوم', 94, 12),
         ('هدى سمير', '18 دقيقة', '5.2 يوم', 41, 28),
-        ('أحمد حسن', '1 دقيقة', '2.8 يوم', 142, 3),
+        ('أحمد حسن', '7 دقايق', '2.8 يوم', 142, 3),
       ];
 
   @override
@@ -32,12 +32,12 @@ class ReportResponseScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
-            barTitle: AppStrings.reportsBarTitle,
-            eyebrow: AppStrings.reportsEyebrow,
-            headline: AppStrings.reportResponse,
-            description: AppStrings.reportResponseBody,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+              barTitle: AppStrings.reportsBarTitle,
+              eyebrow: AppStrings.reportsEyebrow,
+              headline: AppStrings.reportResponse,
+              description: AppStrings.reportResponseBody,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -52,7 +52,10 @@ class ReportResponseScreen extends StatelessWidget {
                   children: <Widget>[
                     const ReportFilters(),
                     const SizedBox(height: AppSpacing.md),
-                    const ReportSection(title: AppStrings.reportPerEmployee),
+                    const ReportSection(
+                      title: AppStrings.reportPerEmployee,
+                      trailing: AppStrings.reportTeamAvg,
+                    ),
                     for (final (String, String, String, int, int) row in _rows)
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.xs),

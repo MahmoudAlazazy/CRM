@@ -461,7 +461,7 @@ abstract final class AppStrings {
   // الأجندة
   // ---------------------------------------------------------------------------
   static const String agendaEyebrow = 'خطة اليوم';
-  static const String agendaHeroTitle = 'المهام والأجندة';
+  static const String agendaHeroTitle = 'مهام اليوم';
   static const String agendaSubtitle = 'معاينات ومكالمات ومهام في مكان واحد.';
   static const String agendaTabAgenda = 'أجندة اليوم';
   static const String agendaTabTasks = 'مهامي';
@@ -522,7 +522,7 @@ abstract final class AppStrings {
   // ---------------------------------------------------------------------------
   // المشاريع والوحدات
   // ---------------------------------------------------------------------------
-  static const String projectsTitle = 'المشاريع والوحدات';
+  static const String projectsTitle = 'المخزون المتاح';
   static const String projectsSubtitle =
       'كل المشاريع اللي الشركة بتبيعها في مكان واحد.';
   static const String projectsEyebrow = 'العقارات';
@@ -922,8 +922,8 @@ abstract final class AppStrings {
   static const String reportConversationsBody =
       'اتفتح كام محادثة واتقفل كام، وأكتر أيام وساعات بتيجي فيها رسايل.';
   static const String reportOpenedClosed = 'المحادثات';
-  static const String reportOpened = 'اتفتح';
-  static const String reportClosed = 'اتقفل';
+  static const String reportOpened = 'محادثات اتفتحت';
+  static const String reportClosed = 'محادثات اتقفلت';
   static const String reportOpenNow = 'مفتوح دلوقتي';
   static const String reportBusiestHours = 'أكتر الساعات';
   static const String reportPeak = 'الذروة 3 م';
@@ -934,6 +934,7 @@ abstract final class AppStrings {
       'متوسط أول رد ووقت الإغلاق لكل موظف، وكام عميل اترد عليه في أول 5 دقايق، وكام عميل استنى أكتر من ساعة.';
   static const String reportPerEmployee = 'لكل موظف';
   static const String reportFirstReply = 'أول رد';
+  static const String reportTeamAvg = 'متوسط الفريق: 8 دقايق';
   static const String reportCloseTime = 'وقت الإغلاق';
   static const String reportWithin5 = 'اترد في 5 دقايق';
   static const String reportOverHour = 'استنى أكتر من ساعة';
@@ -1057,7 +1058,7 @@ abstract final class AppStrings {
   static const String customerHistoryBody =
       'كل حاجة حصلت مع العميل من أول يوم، بالوقت: جه منين، واتعيّن لمين، واتسحب من مين، ومين غيّر المرحلة، والذكاء الاصطناعي ملأ إيه.';
   static const String customerHistoryTimeline = 'اللي حصل';
-  static const String customerHistorySince = 'من 12 نوفمبر';
+  static const String customerHistorySince = '\u200Fمن 12 نوفمبر';
   static const String customerHistoryName = 'سارة عبد الله';
   static const String customerHistoryExport = 'تصدير السجل';
 
@@ -1068,10 +1069,10 @@ abstract final class AppStrings {
   static const String consoleEyebrow = 'إدارة المنصة';
   static const String aiBarTitle = 'الذكاء الاصطناعي';
   static const String aiEyebrow = 'المساعد الذكي';
-  static const String conversationsBarTitle = 'صندوق الرسايل';
+  static const String conversationsBarTitle = 'الرسائل';
   static const String conversationsEyebrow = 'التواصل مع العملاء';
-  static const String broadcastBarTitle = 'الرسائل';
-  static const String broadcastEyebrow = 'حملات الواتساب';
+  static const String broadcastBarTitle = 'الحملات';
+  static const String broadcastEyebrow = 'رسايل الواتساب';
   static const String leadsBarTitle = 'العملاء';
   static const String projectsBarTitle = 'المشاريع';
   static const String agendaBarTitle = 'الأجندة';

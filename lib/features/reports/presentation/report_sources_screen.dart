@@ -24,9 +24,9 @@ class ReportSourcesScreen extends StatelessWidget {
       ];
 
   static const List<(String, int, int)> _campaigns = <(String, int, int)>[
-    ('حملة سكنا 2 — التجمع', 268, 42),
-    ('حملة التقسيط على 8 سنين', 154, 28),
-    ('حملة فيلات الشيخ زايد', 96, 18),
+    ('حملة سكنا 2 — التجمع', 268, 36),
+    ('حملة التقسيط على 8 سنين', 154, 26),
+    ('حملة فيلات الشيخ زايد', 96, 16),
   ];
 
   @override
