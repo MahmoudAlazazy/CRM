@@ -37,7 +37,7 @@ class AppSettingsRow extends StatelessWidget {
                 color: AppColors.mintTint,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, size: 18, color: AppColors.secondary),
+              child: Icon(icon, size: 18, color: AppColors.accent),
             ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(

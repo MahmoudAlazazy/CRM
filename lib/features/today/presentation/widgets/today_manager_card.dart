@@ -40,7 +40,7 @@ class TodayManagerCard extends StatelessWidget {
                 child: Icon(
                   Icons.campaign_outlined,
                   size: 16,
-                  color: AppColors.secondary,
+                  color: AppColors.accent,
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),

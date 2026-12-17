@@ -6,7 +6,7 @@ import 'app_colors.dart';
 abstract final class AppTypography {
   static String fontFamily = 'Cairo';
 
-  static TextStyle display = TextStyle(
+  static TextStyle get display => TextStyle(
     fontFamily: fontFamily,
     fontSize: 30,
     height: 1.2,
@@ -14,7 +14,7 @@ abstract final class AppTypography {
     color: AppColors.textOnPrimary,
   );
 
-  static TextStyle heroTitle = TextStyle(
+  static TextStyle get heroTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 26,
     height: 1.3,
@@ -22,7 +22,7 @@ abstract final class AppTypography {
     color: AppColors.textOnPrimary,
   );
 
-  static TextStyle screenTitle = TextStyle(
+  static TextStyle get screenTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,
     height: 1.3,
@@ -30,7 +30,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle sheetTitle = TextStyle(
+  static TextStyle get sheetTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 20,
     height: 1.3,
@@ -38,7 +38,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle sectionTitle = TextStyle(
+  static TextStyle get sectionTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 17,
     height: 1.2,
@@ -46,7 +46,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle cardTitle = TextStyle(
+  static TextStyle get cardTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 15,
     height: 1.4,
@@ -54,7 +54,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle metric = TextStyle(
+  static TextStyle get metric => TextStyle(
     fontFamily: fontFamily,
     fontSize: 26,
     height: 1.2,
@@ -62,7 +62,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle metricSmall = TextStyle(
+  static TextStyle get metricSmall => TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,
     height: 1.2,
@@ -70,7 +70,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle amount = TextStyle(
+  static TextStyle get amount => TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
     height: 1.4,
@@ -78,7 +78,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle body = TextStyle(
+  static TextStyle get body => TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
     height: 1.5,
@@ -86,7 +86,7 @@ abstract final class AppTypography {
     color: AppColors.textSecondary,
   );
 
-  static TextStyle bodyOnPrimary = TextStyle(
+  static TextStyle get bodyOnPrimary => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     height: 1.6,
@@ -94,7 +94,7 @@ abstract final class AppTypography {
     color: AppColors.textOnPrimaryMuted,
   );
 
-  static TextStyle bodyStrong = TextStyle(
+  static TextStyle get bodyStrong => TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
     height: 1.4,
@@ -102,7 +102,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle label = TextStyle(
+  static TextStyle get label => TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
     height: 1.4,
@@ -110,7 +110,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle caption = TextStyle(
+  static TextStyle get caption => TextStyle(
     fontFamily: fontFamily,
     fontSize: 11,
     height: 1.5,
@@ -118,7 +118,7 @@ abstract final class AppTypography {
     color: AppColors.textSecondary,
   );
 
-  static TextStyle captionStrong = TextStyle(
+  static TextStyle get captionStrong => TextStyle(
     fontFamily: fontFamily,
     fontSize: 11,
     height: 1.5,
@@ -126,7 +126,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle eyebrow = TextStyle(
+  static TextStyle get eyebrow => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     height: 1.4,
@@ -134,28 +134,28 @@ abstract final class AppTypography {
     color: AppColors.gold,
   );
 
-  static TextStyle chip = TextStyle(
+  static TextStyle get chip => TextStyle(
     fontFamily: fontFamily,
     fontSize: 11,
     height: 1.3,
     fontWeight: FontWeight.w600,
   );
 
-  static TextStyle navLabel = TextStyle(
+  static TextStyle get navLabel => TextStyle(
     fontFamily: fontFamily,
     fontSize: 11,
     height: 1.3,
     fontWeight: FontWeight.w600,
   );
 
-  static TextStyle button = TextStyle(
+  static TextStyle get button => TextStyle(
     fontFamily: fontFamily,
     fontSize: 15,
     height: 1.3,
     fontWeight: FontWeight.w700,
   );
 
-  static TextStyle field = TextStyle(
+  static TextStyle get field => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     height: 1.4,
@@ -163,7 +163,7 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
-  static TextStyle fieldHint = TextStyle(
+  static TextStyle get fieldHint => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     height: 1.4,

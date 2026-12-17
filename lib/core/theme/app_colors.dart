@@ -19,6 +19,9 @@ abstract final class AppColors {
 
   static Color get secondary => _current.secondary;
 
+  /// Accent for text and icons that sit on tinted surfaces.
+  static Color get accent => _current.accent;
+
   static Color get mint => _current.mint;
 
   static Color get gold => _current.gold;

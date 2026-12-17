@@ -63,7 +63,7 @@ class _FilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: isActive ? AppColors.secondary : AppColors.surface,
+      color: isActive ? AppColors.accent : AppColors.surface,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
@@ -74,7 +74,7 @@ class _FilterPill extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: isActive ? AppColors.secondary : AppColors.border,
+              color: isActive ? AppColors.accent : AppColors.border,
             ),
           ),
           child: Text(

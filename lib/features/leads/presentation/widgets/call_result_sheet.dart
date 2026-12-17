@@ -273,7 +273,7 @@ class _ChoiceChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.chipBorder,
             border: Border.all(
-              color: isSelected ? AppColors.secondary : AppColors.border,
+              color: isSelected ? AppColors.accent : AppColors.border,
               width: isSelected ? 1.4 : 1,
             ),
           ),
@@ -281,7 +281,7 @@ class _ChoiceChip extends StatelessWidget {
             label,
             style: AppTypography.bodyStrong.copyWith(
               fontSize: 12.5,
-              color: isSelected ? AppColors.secondary : AppColors.textSecondary,
+              color: isSelected ? AppColors.accent : AppColors.textSecondary,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
             ),
           ),

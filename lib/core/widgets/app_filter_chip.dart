@@ -38,7 +38,7 @@ class AppFilterChip extends StatelessWidget {
               Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 17,
-                color: AppColors.secondary,
+                color: AppColors.accent,
               ),
             ],
           ),

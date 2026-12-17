@@ -56,7 +56,7 @@ class TodayMonthCard extends StatelessWidget {
                 Icon(
                   Icons.emoji_events_outlined,
                   size: 17,
-                  color: AppColors.secondary,
+                  color: AppColors.accent,
                 ),
                 const SizedBox(width: 7),
                 Text(
@@ -71,7 +71,7 @@ class TodayMonthCard extends StatelessWidget {
                   AppStrings.teamRank(work.teamRank, work.teamSize),
                   style: AppTypography.captionStrong.copyWith(
                     fontSize: 12,
-                    color: AppColors.secondary,
+                    color: AppColors.accent,
                   ),
                 ),
               ],

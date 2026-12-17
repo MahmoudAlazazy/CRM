@@ -173,7 +173,7 @@ class _ModeChip extends StatelessWidget {
           label,
           style: AppTypography.chip.copyWith(
             fontSize: 11,
-            color: isActive ? AppColors.secondary : AppColors.textSecondary,
+            color: isActive ? AppColors.accent : AppColors.textSecondary,
           ),
         ),
       ),

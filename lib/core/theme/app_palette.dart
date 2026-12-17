@@ -14,6 +14,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.label,
     required this.primary,
     required this.secondary,
+    required this.accent,
     required this.mint,
     required this.gold,
     required this.surface,
@@ -52,6 +53,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   final Color primary;
   final Color secondary;
+  final Color accent;
   final Color mint;
   final Color gold;
 
@@ -95,6 +97,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     label: 'برجاندي',
     primary: Color(0xFF6E1D2F),
     secondary: Color(0xFF8E2A3E),
+    accent: Color(0xFF8E2A3E),
     mint: Color(0xFFF7ECEE),
     gold: Color(0xFFD9A05B),
     surface: Color(0xFFFFFFFF),
@@ -132,7 +135,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     id: AppThemeId.graphite,
     label: 'أسود ورمادي',
     primary: Color(0xFF0F0F12),
-    secondary: Color(0xFF3A3A44),
+    secondary: Color(0xFF4C4E5A),
+    accent: Color(0xFFC9CBD1),
     mint: Color(0xFF20202A),
     gold: Color(0xFFC9CBD1),
     surface: Color(0xFF1C1C21),
@@ -171,6 +175,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     label: 'أزرق سماوي',
     primary: Color(0xFF17648F),
     secondary: Color(0xFF1C7FB4),
+    accent: Color(0xFF1C7FB4),
     mint: Color(0xFFEAF6FF),
     gold: Color(0xFFF0B24A),
     surface: Color(0xFFFFFFFF),

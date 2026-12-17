@@ -30,7 +30,7 @@ class TodayStatsRow extends StatelessWidget {
           child: _StatCard(
             icon: Icons.check_circle_outline_rounded,
             tint: AppColors.mintTint,
-            foreground: AppColors.secondary,
+            foreground: AppColors.accent,
             value: '${stats.done}',
             label: AppStrings.todayDone,
           ),

@@ -59,14 +59,14 @@ class _RoleChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.chipBorder,
             border: Border.all(
-              color: isActive ? AppColors.secondary : AppColors.border,
+              color: isActive ? AppColors.accent : AppColors.border,
             ),
           ),
           child: Text(
             label,
             style: AppTypography.captionStrong.copyWith(
               fontSize: 11,
-              color: isActive ? AppColors.secondary : AppColors.textSecondary,
+              color: isActive ? AppColors.accent : AppColors.textSecondary,
             ),
           ),
         ),

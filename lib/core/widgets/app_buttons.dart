@@ -109,7 +109,7 @@ class AppActionButton extends StatelessWidget {
         : AppColors.surface;
     final Color foreground = isPrimary
         ? AppColors.textOnPrimary
-        : AppColors.secondary;
+        : AppColors.accent;
 
     return Material(
       color: background,

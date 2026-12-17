@@ -110,8 +110,8 @@ class _ThemeCard extends StatelessWidget {
                 style: AppTypography.caption.copyWith(
                   fontSize: 10.5,
                   color: isActive
-                      ? AppColors.secondary
-                      : AppColors.textSecondary,
+                      ? AppColors.accent
+                      : palette.textSecondary,
                 ),
               ),
             ],

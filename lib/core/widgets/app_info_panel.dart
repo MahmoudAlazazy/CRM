@@ -38,7 +38,7 @@ class AppInfoPanel extends StatelessWidget {
               color: AppColors.surface,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 17, color: AppColors.secondary),
+            child: Icon(icon, size: 17, color: AppColors.accent),
           ),
           const SizedBox(width: AppSpacing.xs),
           Expanded(

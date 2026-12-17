@@ -105,7 +105,7 @@ class _FilterPill extends StatelessWidget {
             label,
             style: AppTypography.captionStrong.copyWith(
               fontSize: 12,
-              color: isActive ? AppColors.secondary : AppColors.textSecondary,
+              color: isActive ? AppColors.accent : AppColors.textSecondary,
             ),
           ),
         ),

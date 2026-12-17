@@ -103,7 +103,7 @@ class _NavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color color = isActive
-        ? AppColors.secondary
+        ? AppColors.accent
         : AppColors.textSecondary;
 
     return InkWell(

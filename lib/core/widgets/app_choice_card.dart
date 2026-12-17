@@ -104,7 +104,7 @@ class _ChoiceCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.cardBorder,
             border: Border.all(
-              color: isSelected ? AppColors.secondary : AppColors.border,
+              color: isSelected ? AppColors.accent : AppColors.border,
             ),
             boxShadow: isSelected ? AppShadows.none : AppShadows.card,
           ),
@@ -141,7 +141,7 @@ class _ChoiceCard extends StatelessWidget {
                   color: isSelected ? AppColors.surface : AppColors.mintTint,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(choice.icon, size: 18, color: AppColors.secondary),
+                child: Icon(choice.icon, size: 18, color: AppColors.accent),
               ),
             ],
           ),

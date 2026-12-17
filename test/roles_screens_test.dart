@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
+import 'package:sakna_crm/core/theme/app_theme_controller.dart';
+import 'package:sakna_crm/core/theme/app_theme_scope.dart';
 import 'package:sakna_crm/features/account/presentation/account_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
@@ -74,17 +77,20 @@ void main() {
           getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
           getTodayWork: GetTodayWork(MockTodayRepository()),
         ),
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.build(AppPalette.burgundy),
-          locale: const Locale('ar'),
-          supportedLocales: const <Locale>[Locale('ar')],
-          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          home: ScreenshotFrame(darkStatusBar: true, child: screen),
+        child: AppThemeScope(
+          controller: AppThemeController(),
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.build(AppPalette.burgundy),
+            locale: const Locale('ar'),
+            supportedLocales: const <Locale>[Locale('ar')],
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: ScreenshotFrame(darkStatusBar: true, child: screen),
+          ),
         ),
       ),
     );

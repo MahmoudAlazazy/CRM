@@ -185,14 +185,14 @@ class _OptionRow extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.chipBorder,
             border: Border.all(
-              color: isSelected ? AppColors.secondary : AppColors.border,
+              color: isSelected ? AppColors.accent : AppColors.border,
               width: isSelected ? 1.4 : 1,
             ),
           ),
           child: Row(
             children: <Widget>[
               if (option.icon != null) ...<Widget>[
-                Icon(option.icon, size: 17, color: AppColors.secondary),
+                Icon(option.icon, size: 17, color: AppColors.accent),
                 const SizedBox(width: 8),
               ],
               Expanded(
@@ -219,7 +219,7 @@ class _OptionRow extends StatelessWidget {
                 Icon(
                   Icons.check_circle_rounded,
                   size: 18,
-                  color: AppColors.secondary,
+                  color: AppColors.accent,
                 ),
             ],
           ),
