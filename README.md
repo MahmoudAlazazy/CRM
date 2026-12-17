@@ -44,9 +44,22 @@ Designed at 390×844, right-to-left Arabic. A new user registers, walks through 
 <img src="design/mobile/09-login.png" width="170"> <img src="design/mobile/10-home.png" width="170"> <img src="design/mobile/11-leads.png" width="170"> <img src="design/mobile/12-lead.png" width="170"> <img src="design/mobile/13-call-result.png" width="170"> <img src="design/mobile/14-matches.png" width="170">
 <img src="design/mobile/15-agenda.png" width="170"> <img src="design/mobile/16-reports.png" width="170"> <img src="design/mobile/17-notifications.png" width="170"> <img src="design/mobile/18-account.png" width="170">
 
+### Conversations (4 of 11 designed)
+
+The first screens of the conversations group, on the same design system.
+
+| # | Screen | File |
+|---|---|---|
+| 19 | Conversations inbox | [`01-conversations.png`](design/mobile/conversations/01-conversations.png) |
+| 20 | Conversation | [`02-chat.png`](design/mobile/conversations/02-chat.png) |
+| 21 | Change stage | [`03-change-stage.png`](design/mobile/conversations/03-change-stage.png) |
+| 22 | Assign and add assistant | [`04-assign.png`](design/mobile/conversations/04-assign.png) |
+
+<img src="design/mobile/conversations/01-conversations.png" width="170"> <img src="design/mobile/conversations/02-chat.png" width="170"> <img src="design/mobile/conversations/03-change-stage.png" width="170"> <img src="design/mobile/conversations/04-assign.png" width="170">
+
 ## What is still to design
 
-The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 18 already designed in the gallery above. That leaves 74 screens/views still to design. Coverage against the written specification is audited separately and kept outside this repository.
+The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 22 already designed in the galleries above. That leaves 70 screens/views still to design. Coverage against the written specification is audited separately and kept outside this repository.
 
 | Group | Screens/views |
 |---|---:|
@@ -112,7 +125,7 @@ The same product on desktop, 1440×900, right-to-left Arabic. The layout is the 
 
 ## Status
 
-- Design: 18 mobile screens are currently designed; they are not the full mobile map.
+- Design: 22 of 92 mobile screens are designed; they are not the full mobile map.
 - Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
 - Flutter app: in progress.
 - Web version: in progress.
