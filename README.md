@@ -8,9 +8,9 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ## App screens (built so far)
 
-27 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
+32 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
 
-Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, and the customer notes and book-a-viewing screens.
+Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, the customer notes and book-a-viewing screens, bulk messaging (campaign list and the four-step composer), and the four AI screens (auto-reply agent with a conversation trial, knowledge base, sales assistant switches, monthly usage).
 
 | # | Screen | File |
 |---|---|---|
@@ -36,6 +36,12 @@ Added since the first batch: the agenda (weekly view and the new-appointment for
 | 20 | Loss reason | [`20-loss-reason.png`](app/screens/20-loss-reason.png) |
 | 21 | Employee profile | [`21-employee-profile.png`](app/screens/21-employee-profile.png) |
 | 22 | Today's work | [`22-today-work.png`](app/screens/22-today-work.png) |
+| 23 | Bulk messages | [`23-broadcast-list.png`](app/screens/23-broadcast-list.png) |
+| 24 | New bulk message | [`24-broadcast-composer.png`](app/screens/24-broadcast-composer.png) |
+| 25 | Auto-reply agent | [`25-ai-agent.png`](app/screens/25-ai-agent.png) |
+| 26 | Knowledge base | [`26-ai-knowledge.png`](app/screens/26-ai-knowledge.png) |
+| 27 | Sales assistant | [`27-ai-assistant.png`](app/screens/27-ai-assistant.png) |
+| 28 | AI usage | [`28-ai-usage.png`](app/screens/28-ai-usage.png) |
 
 <img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-goals.png" width="170">
 <img src="app/screens/07-assignment.png" width="170"> <img src="app/screens/08-ready.png" width="170"> <img src="app/screens/09-login.png" width="170"> <img src="app/screens/10-home.png" width="170"> <img src="app/screens/11-leads.png" width="170"> <img src="app/screens/12-lead-profile.png" width="170">

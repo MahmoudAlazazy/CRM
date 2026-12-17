@@ -19,6 +19,10 @@ import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.da
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_composer_screen.dart';
+import 'package:sakna_crm/features/ai/presentation/ai_agent_screen.dart';
+import 'package:sakna_crm/features/ai/presentation/ai_assistant_screen.dart';
+import 'package:sakna_crm/features/ai/presentation/ai_knowledge_screen.dart';
+import 'package:sakna_crm/features/ai/presentation/ai_usage_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
@@ -291,6 +295,38 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/43-broadcast-composer.png'),
+    );
+  });
+
+  testWidgets('44 ai agent', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AiAgentScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/44-ai-agent.png'),
+    );
+  });
+
+  testWidgets('45 ai knowledge', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AiKnowledgeScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/45-ai-knowledge.png'),
+    );
+  });
+
+  testWidgets('46 ai assistant', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AiAssistantScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/46-ai-assistant.png'),
+    );
+  });
+
+  testWidgets('47 ai usage', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AiUsageScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/47-ai-usage.png'),
     );
   });
 }

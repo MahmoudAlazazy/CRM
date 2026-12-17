@@ -707,4 +707,47 @@ abstract final class AppStrings {
     }
     return '$out ج';
   }
+
+  // AI screens.
+  static const String aiAgentTitle = 'الرد الآلي';
+  static const String aiAgentBody =
+      'بيرد على العملاء بالمراسلة لما مفيش سيلز متاح، بيسألهم أسئلة التأهيل، وبعدين بيسلّم العميل لسيلز مع ملخص.';
+  static const String aiAgentSwitch = 'الرد الآلي شغال';
+  static const String aiAgentSwitchHint = 'تقدر توقفه في أي وقت وترجع تشغله.';
+  static const String aiAgentOn = 'شغال';
+  static const String aiAgentOff = 'متوقف';
+  static const String aiAgentWhen = 'بيشتغل إمتى';
+  static const String aiAgentWhenHint = 'اختار الحالات اللي يرد فيها لوحده.';
+  static const String aiAgentQuestions = 'أسئلة التأهيل';
+  static const String aiAgentQuestionsHint =
+      'من الإجابات بيملا بيانات العميل لوحده: النوع والمنطقة والميزانية والدفع.';
+  static const String aiAgentHandoff = 'التسليم لسيلز';
+  static const String aiAgentHandoffHint =
+      'بيسلّم العميل لسيلز مع ملخص المحادثة أول ما يخلص الأسئلة أو لو العميل طلب حد من الفريق.';
+  static const String aiAgentTrial = 'تجربة محادثة';
+  static String aiAgentTrialStep(int step) => 'الخطوة $step';
+  static const String aiAgentNext = 'الرسالة اللي بعدها';
+  static const String aiAgentLogged =
+      'كل رد من الرد الآلي بيتسجل عند العميل، والسيلز يقدر يعدّل أي رد قبل ما يتبعت.';
+
+  static const String aiKnowledgeTitle = 'قاعدة المعرفة';
+  static const String aiKnowledgeBody = 'الملفات اللي الرد الآلي بيرد منها.';
+  static const String aiKnowledgeUpload = 'ارفع ملف';
+  static const String aiKnowledgeFiles = 'الملفات';
+  static const String aiKnowledgeQuestions = 'أسئلة شائعة';
+  static const String aiKnowledgeFallback =
+      'لو الرد الآلي ملقاش إجابة في الملفات دي، بيحوّل لسيلز بدل ما يخمّن.';
+
+  static const String aiAssistantTitle = 'مساعد السيلز';
+  static const String aiAssistantBody =
+      'مميزات بتساعد السيلز وهو شغال، وكل واحدة ليها تشغيل وإيقاف.';
+
+  static const String aiUsageTitle = 'استخدام الذكاء الاصطناعي';
+  static const String aiUsageBody = 'أرقام الشهر ده.';
+  static const String aiUsageFunnel = 'من أول رد لحد التسليم';
+  static const String aiUsageStarted = 'محادثات رد عليها';
+  static const String aiUsageQualified = 'عملاء اتأهلوا';
+  static const String aiUsageHanded = 'اتسلّموا لسيلز';
+  static const String aiUsageLogged =
+      'كل رد بيتسجل عند العميل، والسيلز يقدر يعدّل أي رد قبل ما يتبعت.';
 }

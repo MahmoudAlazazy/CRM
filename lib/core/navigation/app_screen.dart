@@ -38,6 +38,10 @@ enum AppScreen {
   bookAppointment,
   broadcast,
   broadcastCompose,
+  aiAgent,
+  aiKnowledge,
+  aiAssistant,
+  aiUsage,
   account,
 }
 
@@ -76,6 +80,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => AppPermission.agendaManage,
     AppScreen.broadcast ||
     AppScreen.broadcastCompose => AppPermission.broadcastSend,
+    AppScreen.aiAgent ||
+    AppScreen.aiKnowledge ||
+    AppScreen.aiAssistant ||
+    AppScreen.aiUsage => AppPermission.aiManage,
   };
 
   String get label => switch (this) {
@@ -112,6 +120,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => 'حجز معاينة',
     AppScreen.broadcast => 'الرسائل الجماعية',
     AppScreen.broadcastCompose => 'رسالة جديدة',
+    AppScreen.aiAgent => 'الرد الآلي',
+    AppScreen.aiKnowledge => 'قاعدة المعرفة',
+    AppScreen.aiAssistant => 'مساعد السيلز',
+    AppScreen.aiUsage => 'استخدام الذكاء الاصطناعي',
     AppScreen.account => 'حسابي',
   };
 }
