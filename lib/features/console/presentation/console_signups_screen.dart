@@ -15,11 +15,11 @@ class ConsoleSignupsScreen extends StatelessWidget {
   const ConsoleSignupsScreen({super.key});
 
   static const List<(String, int, String)> _steps = <(String, int, String)>[
-    ('زار صفحة التسجيل', 240, ''),
-    ('عمل حساب', 168, '30%'),
-    ('ربط واتساب', 92, '45%'),
-    ('دعى الفريق', 61, '34%'),
-    ('دفع', 38, '38%'),
+    ('زار صفحة التسجيل', 240, '70%'),
+    ('عمل حساب', 168, '55%'),
+    ('ربط واتساب', 92, '66%'),
+    ('دعى الفريق', 61, '62%'),
+    ('دفع', 38, ''),
   ];
 
   @override
@@ -32,12 +32,12 @@ class ConsoleSignupsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
-            barTitle: AppStrings.consoleBarTitle,
-            eyebrow: AppStrings.consoleEyebrow,
-            headline: AppStrings.consoleSignupsTitle,
-            description: AppStrings.consoleSignupsBody,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+              barTitle: AppStrings.consoleBarTitle,
+              eyebrow: AppStrings.consoleEyebrow,
+              headline: AppStrings.consoleSignupsTitle,
+              description: AppStrings.consoleSignupsBody,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -100,10 +100,10 @@ class ConsoleSignupsScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    _steps[i + 1].$3.isEmpty
+                                    _steps[i].$3.isEmpty
                                         ? ''
                                         : AppStrings.consoleDropOff(
-                                            _steps[i + 1].$3,
+                                            _steps[i].$3,
                                           ),
                                     style: AppTypography.caption.copyWith(
                                       fontSize: 9.5,

@@ -547,6 +547,7 @@ abstract final class AppStrings {
   static const String unitMeter = 'م';
   static const String unitYear = 'سنة';
   static const String unitReservedBy = 'محجوزة لـ';
+  static String unitReservedFor(String name) => 'محجوزة ل$name';
   static const String matchTitle = 'مطابقة الوحدات مع عميل';
   static const String matchEyebrow = 'مطابقة';
   static const String matchSubtitle =
@@ -800,7 +801,7 @@ abstract final class AppStrings {
   static const String consoleSignupsTitle = 'التسجيلات';
   static const String consoleSignupsBody =
       'رحلة الشركات الجديدة من أول ما بتزور صفحة التسجيل لحد ما بتدفع، وفي أنهي خطوة بيقفوا.';
-  static String consoleDropOff(String percent) => 'بيسيب $percent من اللي قبله';
+  static String consoleDropOff(String percent) => 'بيكمّل $percent لحد اللي بعده';
   static const String consoleSignupsHint =
       'أكبر وقفة عند ربط واتساب: 45% بيسيبوا عندها. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
 
@@ -931,7 +932,7 @@ abstract final class AppStrings {
 
   static const String reportResponse = 'تقرير سرعة الرد';
   static const String reportResponseBody =
-      'متوسط أول رد ووقت الإغلاق لكل موظف، وكام عميل اترد عليه في أول 5 دقايق، وكام عميل استنى أكتر من ساعة.';
+      'متوسط أول رد للفريق 8 دقايق، ووقت الإغلاق لكل موظف، وكام عميل اترد عليه في أول 5 دقايق، وكام عميل استنى أكتر من ساعة.';
   static const String reportPerEmployee = 'لكل موظف';
   static const String reportFirstReply = 'أول رد';
   static const String reportTeamAvg = 'متوسط الفريق: 8 دقايق';

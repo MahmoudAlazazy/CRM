@@ -10,7 +10,7 @@ abstract final class MockConversationData {
     leadId: MockLeadsData.mariamId,
     leadName: MockLeadsData.mariamName,
     initial: 'م',
-    lastMessage: 'لو فيه شقة 140 متر في التجمع بحدود 4,8 مليون يبقى تمام',
+    lastMessage: 'لو فيه شقة 140 متر في التجمع بحدود 4,8 مليون',
     timeLabel: '9:12 ص',
     channel: ConversationChannel.whatsapp,
     stage: 'تم التواصل',

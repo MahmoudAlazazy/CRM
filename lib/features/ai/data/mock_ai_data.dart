@@ -3,13 +3,13 @@ import '../domain/ai_models.dart';
 /// Demo content for the AI screens.
 abstract final class MockAiData {
   static const List<String> triggers = <String>[
-    'بره مواعيد الشغل',
+    'خارج مواعيد الشغل',
     'مفيش سيلز أونلاين',
     'أول رد على كل ليد',
   ];
 
   static const List<String> qualificationQuestions = <String>[
-    'شقة ولا فيلا',
+    'شقة أو فيلا',
     'المنطقة',
     'الميزانية',
     'كاش ولا تقسيط',
@@ -17,7 +17,7 @@ abstract final class MockAiData {
 
   /// The conversation trial: each step adds lines to the chat.
   static const List<List<(String, bool)>> trialSteps = <List<(String, bool)>>[
-    <(String, bool)>[('أهلًا بيك في سكنا. بتدور على شقة ولا فيلا؟', true)],
+    <(String, bool)>[('أهلًا بيك في سكنا. بتدور على شقة أو فيلا؟', true)],
     <(String, bool)>[('شقة', false), ('تمام. في أي منطقة؟', true)],
     <(String, bool)>[
       ('التجمع الخامس', false),
@@ -63,11 +63,11 @@ abstract final class MockAiData {
     ),
     KnowledgeQuestion(
       question: 'أقل مقدم كام؟',
-      answer: 'المقدم بيبدأ من 10% وبيتقسم على 6 شهور.',
+      answer: 'المقدم بيبدأ من 10 بالميّة وبيتقسم على 6 شهور.',
     ),
     KnowledgeQuestion(
       question: 'بتقبلوا كاش؟',
-      answer: 'أيوه، والدفع الكاش ليه خصم 5%.',
+      answer: 'أيوه، والدفع كاش ليه خصم 5%.',
     ),
   ];
 
@@ -111,7 +111,7 @@ abstract final class MockAiData {
       hint: 'الشهر ده',
     ),
     UsageFigure(
-      label: 'عملاء أهّلهم وسلّمهم',
+      label: 'اتسلّموا لسيلز',
       value: '96',
       hint: 'من 1,284 محادثة',
     ),

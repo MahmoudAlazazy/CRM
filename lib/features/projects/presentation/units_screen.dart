@@ -42,11 +42,11 @@ class _UnitsScreenState extends State<UnitsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
-            barTitle: AppStrings.projectsBarTitle,
-            eyebrow: AppStrings.projectsEyebrow,
-            headline: '${AppStrings.unitsTitle} · ${widget.project.name}',
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+              barTitle: AppStrings.projectsBarTitle,
+              eyebrow: AppStrings.projectsEyebrow,
+              headline: '${AppStrings.unitsTitle} · ${widget.project.name}',
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
               child: FutureBuilder<List<Unit>>(
@@ -242,7 +242,7 @@ class _UnitCard extends StatelessWidget {
             if (unit.customerName != null) ...<Widget>[
               const SizedBox(height: 4),
               Text(
-                '${AppStrings.unitReservedBy} ${unit.customerName}',
+                AppStrings.unitReservedFor(unit.customerName!),
                 style: AppTypography.caption.copyWith(
                   fontSize: 10.5,
                   color: AppColors.textSecondary,
