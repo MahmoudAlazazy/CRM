@@ -30,6 +30,10 @@ import 'package:sakna_crm/features/console/presentation/console_plans_screen.dar
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_fields_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_notifications_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_replies_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_stages_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_roles_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_routing_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_staff_screen.dart';
@@ -431,6 +435,42 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/56-settings-routing.png'),
+    );
+  });
+
+  testWidgets('57 settings stages', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsStagesScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/57-settings-stages.png'),
+    );
+  });
+
+  testWidgets('58 settings fields', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsFieldsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/58-settings-fields.png'),
+    );
+  });
+
+  testWidgets('59 settings replies', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsRepliesScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/59-settings-replies.png'),
+    );
+  });
+
+  testWidgets('60 settings notifications', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const SettingsNotificationsScreen(),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/60-settings-notifications.png'),
     );
   });
 }

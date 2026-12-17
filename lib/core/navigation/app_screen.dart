@@ -51,6 +51,10 @@ enum AppScreen {
   settingsRoles,
   settingsChannels,
   settingsRouting,
+  settingsStages,
+  settingsFields,
+  settingsReplies,
+  settingsNotifications,
   account,
 }
 
@@ -101,7 +105,11 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsStaff ||
     AppScreen.settingsRoles ||
     AppScreen.settingsChannels ||
-    AppScreen.settingsRouting => AppPermission.settingsManage,
+    AppScreen.settingsRouting ||
+    AppScreen.settingsStages ||
+    AppScreen.settingsFields ||
+    AppScreen.settingsReplies ||
+    AppScreen.settingsNotifications => AppPermission.settingsManage,
   };
 
   String get label => switch (this) {
@@ -151,6 +159,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsRoles => 'الأدوار والصلاحيات',
     AppScreen.settingsChannels => 'القنوات',
     AppScreen.settingsRouting => 'قواعد التوزيع',
+    AppScreen.settingsStages => 'المراحل',
+    AppScreen.settingsFields => 'الحقول المخصصة',
+    AppScreen.settingsReplies => 'الردود الجاهزة والمهام',
+    AppScreen.settingsNotifications => 'الإشعارات',
     AppScreen.account => 'حسابي',
   };
 }

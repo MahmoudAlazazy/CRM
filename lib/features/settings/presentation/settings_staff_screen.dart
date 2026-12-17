@@ -10,6 +10,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_top_bar.dart';
+import '../../staff/presentation/employee_profile_screen.dart';
 
 /// Guide screen: الموظفين — every user, their role, team and state.
 class SettingsStaffScreen extends StatelessWidget {
@@ -115,61 +116,72 @@ class _StaffRow extends StatelessWidget {
     final bool active = member.$4 == 'نشط';
     final bool invited = member.$4 == 'دعوة مبعوتة';
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        children: <Widget>[
-          Container(
-            height: 34,
-            width: 34,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.mintTint,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              member.$1.characters.first,
-              style: AppTypography.captionStrong.copyWith(
-                fontSize: 13,
-                color: AppColors.accent,
+    return InkWell(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const EmployeeProfileScreen()),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: <Widget>[
+            Container(
+              height: 34,
+              width: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.mintTint,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                member.$1.characters.first,
+                style: AppTypography.captionStrong.copyWith(
+                  fontSize: 13,
+                  color: AppColors.accent,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  member.$1,
-                  style: AppTypography.captionStrong.copyWith(fontSize: 12),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${member.$2} · ${member.$3} · ${member.$5}',
-                  style: AppTypography.caption.copyWith(
-                    fontSize: 10,
-                    color: AppColors.textMuted,
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    member.$1,
+                    style: AppTypography.captionStrong.copyWith(fontSize: 12),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    '${member.$2} · ${member.$3} · ${member.$5}',
+                    style: AppTypography.caption.copyWith(
+                      fontSize: 10,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 6),
-          AppStatusChip(
-            label: member.$4,
-            background: active
-                ? AppColors.mintChip
-                : invited
-                ? AppColors.blueTint
-                : AppColors.neutralTint,
-            foreground: active
-                ? AppColors.accent
-                : invited
-                ? AppColors.blueText
-                : AppColors.textMuted,
-          ),
-        ],
+            const SizedBox(width: 6),
+            AppStatusChip(
+              label: member.$4,
+              background: active
+                  ? AppColors.mintChip
+                  : invited
+                  ? AppColors.blueTint
+                  : AppColors.neutralTint,
+              foreground: active
+                  ? AppColors.accent
+                  : invited
+                  ? AppColors.blueText
+                  : AppColors.textMuted,
+            ),
+            const SizedBox(width: 4),
+            Icon(
+              Icons.chevron_left_rounded,
+              size: 16,
+              color: AppColors.textMuted,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -852,4 +852,29 @@ abstract final class AppStrings {
   static const String settingsRoutingPull = 'تتسحب بعد';
   static const String settingsRoutingThen = 'تروح لمين بعد كده';
   static const String settingsRoutingExtra = 'قواعد إضافية';
+
+  static const String settingsStagesBody =
+      'مراحل البيع بالترتيب وألوانها، وأسباب الخسارة. اسحب المرحلة عشان تغيّر ترتيبها.';
+  static const String settingsNewStage = 'مرحلة جديدة';
+  static const String settingsLossReasons = 'أسباب الخسارة';
+
+  static const String settingsFieldsBody =
+      'البيانات الإضافية اللي بتتسجل عن كل عميل، زي الميزانية والمنطقة ونوع الوحدة والدفع والغرض.';
+  static const String settingsNewField = 'حقل جديد';
+  static const String settingsFieldType = 'النوع';
+  static const String settingsFieldRequired = 'إجباري';
+
+  static const String settingsRepliesBody =
+      'الردود اللي السيلز بيستخدمها بـ / في المحادثة، وجنب كل رد اتستخدم كام مرة.';
+  static String settingsReplyUsed(int count) => 'اتستخدم $count مرة';
+  static const String settingsNewReply = 'رد جديد';
+  static const String settingsTags = 'التاجز';
+
+  static const String settingsNotificationsBody =
+      'كل موظف يختار الإشعارات اللي توصله، وتوصله فين: في السيستم، أو على الموبايل، أو على الإيميل.';
+  static const List<String> settingsNotificationChannels = <String>[
+    'في السيستم',
+    'الموبايل',
+    'الإيميل',
+  ];
 }
