@@ -17,6 +17,7 @@ import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.da
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
+import 'package:sakna_crm/features/notifications/presentation/notifications_screen.dart';
 import 'package:sakna_crm/features/projects/domain/project.dart';
 import 'package:sakna_crm/features/projects/presentation/projects_screen.dart';
 import 'package:sakna_crm/features/projects/presentation/unit_match_screen.dart';
@@ -221,6 +222,13 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/37-excel-import.png'),
+    );
+  });
+  testWidgets('38 notifications', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.sales, const NotificationsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/38-notifications.png'),
     );
   });
 }

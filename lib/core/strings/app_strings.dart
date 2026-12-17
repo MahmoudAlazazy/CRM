@@ -594,6 +594,21 @@ abstract final class AppStrings {
   static const String excelStart = 'ابدأ الاستيراد';
   static const String excelStarted = 'الاستيراد بدأ، هنبلغك لما يخلص';
 
+  // ---------------------------------------------------------------------------
+  // الإشعارات
+  // ---------------------------------------------------------------------------
+  static const String notificationsCenter = 'مركز الإشعارات';
+  static const String notificationsEyebrow = 'تحديثات الشغل';
+  static const String notificationsTitle = 'الإشعارات';
+  static const String notificationsToday = 'النهارده';
+  static const String notificationsYesterday = 'أمس';
+  static const String notificationsMarkAll = 'علّم الكل كمقروء';
+  static const String notificationsAllRead = 'كل الإشعارات اتقرت.';
+
+  static String notificationsUnread(int count) => count == 1
+      ? 'عندك إشعار واحد مش مقروء.'
+      : 'عندك ${ArabicDigits.of(count)} إشعارات مش مقروءة.';
+
   /// "2,450,000 ج" — prices stay Western digits and grouped.
   static String money(int value) {
     final String digits = value.toString();
