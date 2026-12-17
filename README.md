@@ -44,6 +44,28 @@ Designed at 390×844, right-to-left Arabic. A new user registers, walks through 
 <img src="design/mobile/09-login.png" width="170"> <img src="design/mobile/10-home.png" width="170"> <img src="design/mobile/11-leads.png" width="170"> <img src="design/mobile/12-lead.png" width="170"> <img src="design/mobile/13-call-result.png" width="170"> <img src="design/mobile/14-matches.png" width="170">
 <img src="design/mobile/15-agenda.png" width="170"> <img src="design/mobile/16-reports.png" width="170"> <img src="design/mobile/17-notifications.png" width="170"> <img src="design/mobile/18-account.png" width="170">
 
+## What is still to design
+
+The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 18 already designed in the gallery above. That leaves 74 screens/views still to design. Coverage status is audited separately in `docs/coverage.pdf`.
+
+| Group | Screens/views |
+|---|---:|
+| Sign-in and setup | 10 |
+| Structure and navigation | 4 |
+| Home and tasks | 3 |
+| Conversations | 11 |
+| Customers | 6 |
+| Stages | 3 |
+| Agenda | 3 |
+| Projects and units | 4 |
+| Campaigns | 6 |
+| Automation | 2 |
+| AI | 4 |
+| Reports | 16 |
+| Settings | 11 |
+| Administration and owner dashboard | 9 |
+| **Total** | **92** |
+
 ## Website screens (19)
 
 The same product on desktop, 1440×900, right-to-left Arabic. The layout is the only difference; every screen matches its mobile counterpart.
@@ -90,7 +112,8 @@ The same product on desktop, 1440×900, right-to-left Arabic. The layout is the 
 
 ## Status
 
-- Design: complete and approved, both mobile and web.
+- Design: 18 mobile screens are currently designed; they are not the full mobile map.
+- Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. The audit in [docs/coverage.pdf](docs/coverage.pdf) is the source for these figures.
 - Flutter app: in progress.
 - Web version: in progress.
 - Backend: not started.
