@@ -32,6 +32,7 @@ enum AppScreen {
   projects,
   units,
   unitMatch,
+  excelImport,
   account,
 }
 
@@ -64,6 +65,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.projects ||
     AppScreen.units ||
     AppScreen.unitMatch => AppPermission.unitsView,
+    AppScreen.excelImport => AppPermission.leadsEdit,
   };
 
   String get label => switch (this) {
@@ -94,6 +96,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.projects => 'المشاريع',
     AppScreen.units => 'الوحدات',
     AppScreen.unitMatch => 'مطابقة الوحدات',
+    AppScreen.excelImport => 'استيراد عملاء',
     AppScreen.account => 'حسابي',
   };
 }

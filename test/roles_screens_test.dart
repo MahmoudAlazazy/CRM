@@ -16,6 +16,7 @@ import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
 import 'package:sakna_crm/features/projects/domain/project.dart';
 import 'package:sakna_crm/features/projects/presentation/projects_screen.dart';
 import 'package:sakna_crm/features/projects/presentation/unit_match_screen.dart';
@@ -211,6 +212,15 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/36-unit-match.png'),
+    );
+  });
+  testWidgets('37 excel import', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const ExcelImportScreen());
+    await tester.tap(find.text('اختار الملف'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/37-excel-import.png'),
     );
   });
 }

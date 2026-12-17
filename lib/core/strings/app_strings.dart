@@ -559,14 +559,40 @@ abstract final class AppStrings {
   static const String matchCompare = 'قارن الوحدات اللي اتبعتت';
   static const String matchSentToast = 'الوحدة اتبعتت للعميل على واتساب';
   static const String matchEmptyTitle = 'اختار عميل نطابق له الوحدات';
-  static const String matchEmptyBody = 'هنرتب الوحدات المتاحة على حسب ميزانيته والمنطقة ونوع الوحدة.';
+  static const String matchEmptyBody =
+      'هنرتب الوحدات المتاحة على حسب ميزانيته والمنطقة ونوع الوحدة.';
   static const String matchRecent = 'أحدث العملاء';
   static const String matchLoading = 'بندوّر على وحدات مناسبة...';
   static const String matchNoResultTitle = 'مفيش وحدة مناسبة';
-  static const String matchNoResultBody = 'مفيش وحدة متاحة جوه ميزانية العميل في المشاريع الحالية.';
+  static const String matchNoResultBody =
+      'مفيش وحدة متاحة جوه ميزانية العميل في المشاريع الحالية.';
   static const String matchAddCustomer = 'أضف عميل';
   static const String matchNoCustomersTitle = 'مفيش عملاء لسه';
-  static const String matchNoCustomersBody = 'ضيف عميل الأول وبعدها نقدر نطابق له الوحدات.';
+  static const String matchNoCustomersBody =
+      'ضيف عميل الأول وبعدها نقدر نطابق له الوحدات.';
+
+  // ---------------------------------------------------------------------------
+  // استيراد عملاء من Excel
+  // ---------------------------------------------------------------------------
+  static const String excelTitle = 'استيراد عملاء';
+  static const String excelBody =
+      'لو عندك عملاء في ملف، دخلهم مرة واحدة والسيستم يظبطهم.';
+  static const String excelPickFile = 'اختار ملف العملاء';
+  static const String excelPickFileBody =
+      'الملف يكون بصيغة جدول، وأول صف فيه أسماء الأعمدة.';
+  static const String excelChooseFile = 'اختار الملف';
+  static const String excelFileName = 'عملاء-الشركة.xlsx';
+  static const String excelFileRows = '245 صف · اتقرا بالكامل';
+  static const String excelReady = 'جاهز';
+  static const String excelMappingTitle = 'مطابقة الأعمدة';
+  static const String excelDuplicatesNote =
+      '12 رقم موجود قبل كده هيتحدث بدل ما يتكرر.';
+  static const String excelDistribution = 'توزيع على الفريق';
+  static const String excelDistributionHint = 'اختار طريقة التوزيع';
+  static const String excelDistributionNone = 'من غير توزيع';
+  static const String excelDistributionAuto = 'توزيع أوتوماتيك على الفريق';
+  static const String excelStart = 'ابدأ الاستيراد';
+  static const String excelStarted = 'الاستيراد بدأ، هنبلغك لما يخلص';
 
   /// "2,450,000 ج" — prices stay Western digits and grouped.
   static String money(int value) {
