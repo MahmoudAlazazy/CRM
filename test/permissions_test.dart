@@ -53,8 +53,9 @@ void main() {
   });
 
   group('screen table', () {
-    test('login is open and setup needs onboarding', () {
+    test('login and account are open, setup needs onboarding', () {
       expect(AppScreen.login.permission, isNull);
+      expect(AppScreen.account.permission, isNull);
       expect(AppScreen.company.permission, AppPermission.onboardingRun);
       expect(AppScreen.ready.permission, AppPermission.onboardingRun);
     });
@@ -71,9 +72,9 @@ void main() {
       expect(AppScreen.employeeProfile.permission, AppPermission.staffProfileView);
     });
 
-    test('every screen except login needs a permission', () {
+    test('every screen except login and account needs a permission', () {
       for (final AppScreen screen in AppScreen.values) {
-        if (screen == AppScreen.login) {
+        if (screen == AppScreen.login || screen == AppScreen.account) {
           continue;
         }
         expect(screen.permission, isNotNull, reason: screen.name);
