@@ -46,7 +46,7 @@ Designed at 390×844, right-to-left Arabic. A new user registers, walks through 
 
 ## What is still to design
 
-The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 18 already designed in the gallery above. That leaves 74 screens/views still to design. Coverage status is audited separately in `docs/coverage.pdf`.
+The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 18 already designed in the gallery above. That leaves 74 screens/views still to design. Coverage against the written specification is audited separately and kept outside this repository.
 
 | Group | Screens/views |
 |---|---:|
@@ -113,7 +113,7 @@ The same product on desktop, 1440×900, right-to-left Arabic. The layout is the 
 ## Status
 
 - Design: 18 mobile screens are currently designed; they are not the full mobile map.
-- Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. The audit in [docs/coverage.pdf](docs/coverage.pdf) is the source for these figures.
+- Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
 - Flutter app: in progress.
 - Web version: in progress.
 - Backend: not started.
