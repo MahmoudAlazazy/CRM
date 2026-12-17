@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/navigation/nav_tabs.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -95,7 +96,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                   },
             ),
           ),
-          const AppBottomNavBar(active: AppNavTab.conversations),
+          AppBottomNavBar(
+                tabs: navTabsFor(AppScope.sessionOf(context).session),
+                active: AppNavTab.conversations),
         ],
       ),
     );

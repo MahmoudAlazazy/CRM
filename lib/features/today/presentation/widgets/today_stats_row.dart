@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/strings/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/utils/arabic_digits.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../domain/today_work.dart';
 
@@ -22,7 +21,7 @@ class TodayStatsRow extends StatelessWidget {
             icon: Icons.assignment_turned_in_outlined,
             tint: AppColors.sandTint,
             foreground: AppColors.sandText,
-            value: ArabicDigits.of(stats.total),
+            value: '${stats.total}',
             label: AppStrings.todayTasks,
           ),
         ),
@@ -32,7 +31,7 @@ class TodayStatsRow extends StatelessWidget {
             icon: Icons.check_circle_outline_rounded,
             tint: AppColors.mintTint,
             foreground: AppColors.secondary,
-            value: ArabicDigits.of(stats.done),
+            value: '${stats.done}',
             label: AppStrings.todayDone,
           ),
         ),
@@ -42,7 +41,7 @@ class TodayStatsRow extends StatelessWidget {
             icon: Icons.error_outline_rounded,
             tint: AppColors.dangerTint,
             foreground: AppColors.danger,
-            value: ArabicDigits.of(stats.late),
+            value: '${stats.late}',
             label: AppStrings.todayLate,
           ),
         ),
@@ -52,7 +51,7 @@ class TodayStatsRow extends StatelessWidget {
             icon: Icons.place_outlined,
             tint: AppColors.neutralTint,
             foreground: AppColors.textSecondary,
-            value: ArabicDigits.of(stats.viewings),
+            value: '${stats.viewings}',
             label: AppStrings.todayViewings,
           ),
         ),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/navigation/nav_tabs.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -126,7 +127,8 @@ class _LeadsScreenState extends State<LeadsScreen> {
             ),
           ),
           AppBottomNavBar(
-            active: AppNavTab.leads,
+                tabs: navTabsFor(AppScope.sessionOf(context).session),
+                active: AppNavTab.leads,
             onSelect: (AppNavTab tab) {
               if (tab == AppNavTab.home) {
                 Navigator.of(context).maybePop();

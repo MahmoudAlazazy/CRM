@@ -1,0 +1,139 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sakna_crm/core/di/app_scope.dart';
+import 'package:sakna_crm/core/theme/app_theme.dart';
+import 'package:sakna_crm/features/account/presentation/account_screen.dart';
+import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/auth/domain/app_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/set_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/sign_in.dart';
+import 'package:sakna_crm/features/auth/presentation/session_controller.dart';
+import 'package:sakna_crm/features/conversations/data/mock_conversation_repository.dart';
+import 'package:sakna_crm/features/conversations/domain/usecases/get_conversation_thread.dart';
+import 'package:sakna_crm/features/conversations/domain/usecases/get_conversations.dart';
+import 'package:sakna_crm/features/home/data/mock_home_repository.dart';
+import 'package:sakna_crm/features/home/domain/usecases/get_home_overview.dart';
+import 'package:sakna_crm/features/leads/data/mock_leads_repository.dart';
+import 'package:sakna_crm/features/leads/domain/usecases/get_lead_profile.dart';
+import 'package:sakna_crm/features/leads/domain/usecases/get_leads.dart';
+import 'package:sakna_crm/features/leads/domain/usecases/get_pipeline.dart';
+import 'package:sakna_crm/features/onboarding/data/mock_onboarding_repository.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/complete_onboarding.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/get_setup_options.dart';
+import 'package:sakna_crm/features/staff/data/mock_staff_repository.dart';
+import 'package:sakna_crm/features/staff/domain/usecases/get_employee_profile.dart';
+import 'package:sakna_crm/features/today/data/mock_today_repository.dart';
+import 'package:sakna_crm/features/today/domain/usecases/get_today_work.dart';
+import 'package:sakna_crm/features/today/presentation/today_work_screen.dart';
+
+import 'support/load_fonts.dart';
+import 'support/screenshot_frame.dart';
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  Future<void> pumpRole(
+    WidgetTester tester,
+    AppRole role,
+    Widget screen, {
+    String email = 'manager@company.com',
+  }) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final MockSessionRepository repository = MockSessionRepository();
+    final SessionController session = SessionController(
+      getSession: GetSession(repository),
+      setRole: SetRole(repository),
+      signIn: SignIn(repository),
+      initialRole: role,
+    );
+
+    await session.signInWith(email, 'sakna123');
+
+    await tester.pumpWidget(
+      AppScope(
+        session: session,
+        dependencies: const AppDependencies(
+          getHomeOverview: GetHomeOverview(MockHomeRepository()),
+          getLeads: GetLeads(MockLeadsRepository()),
+          getLeadProfile: GetLeadProfile(MockLeadsRepository()),
+          getConversations: GetConversations(MockConversationRepository()),
+          getConversationThread: GetConversationThread(
+            MockConversationRepository(),
+          ),
+          getPipeline: GetPipeline(MockLeadsRepository()),
+          getSetupOptions: GetSetupOptions(MockOnboardingRepository()),
+          completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
+          getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
+          getTodayWork: GetTodayWork(MockTodayRepository()),
+        ),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(),
+          locale: const Locale('ar'),
+          supportedLocales: const <Locale>[Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: ScreenshotFrame(darkStatusBar: true, child: screen),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('24 account', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AccountScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/24-account.png'),
+    );
+  });
+
+  testWidgets('25 nav sales', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.sales,
+      const TodayWorkScreen(),
+      email: 'sales@company.com',
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/25-nav-sales.png'),
+    );
+  });
+
+  testWidgets('26 nav assistant', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.assistant,
+      const TodayWorkScreen(),
+      email: 'assistant@company.com',
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/26-nav-assistant.png'),
+    );
+  });
+
+  testWidgets('27 nav manager', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.teamManager,
+      const TodayWorkScreen(),
+      email: 'manager@company.com',
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/27-nav-manager.png'),
+    );
+  });
+}

@@ -1,0 +1,84 @@
+import '../../features/auth/domain/app_permission.dart';
+
+/// Every screen the app can open, with the permission it needs.
+///
+/// This table is the single source of truth for the route guard; screens do
+/// not repeat role checks.
+enum AppScreen {
+  login,
+  register,
+  company,
+  industry,
+  whatsapp,
+  team,
+  goals,
+  assignment,
+  ready,
+  home,
+  todayWork,
+  conversations,
+  chat,
+  changeStage,
+  assign,
+  leads,
+  leadProfile,
+  leadCard,
+  callResult,
+  lossReason,
+  pipeline,
+  employeeProfile,
+  account,
+}
+
+extension AppScreenPermission on AppScreen {
+  /// Null means the screen is open before sign-in.
+  AppPermission? get permission => switch (this) {
+    AppScreen.login || AppScreen.account => null,
+    AppScreen.register ||
+    AppScreen.company ||
+    AppScreen.industry ||
+    AppScreen.whatsapp ||
+    AppScreen.team ||
+    AppScreen.goals ||
+    AppScreen.assignment ||
+    AppScreen.ready => AppPermission.onboardingRun,
+    AppScreen.home => AppPermission.dashboardView,
+    AppScreen.todayWork => AppPermission.todayView,
+    AppScreen.conversations || AppScreen.chat => AppPermission.conversationsView,
+    AppScreen.changeStage => AppPermission.conversationsChangeStage,
+    AppScreen.assign => AppPermission.conversationsAssign,
+    AppScreen.leads ||
+    AppScreen.leadProfile ||
+    AppScreen.leadCard => AppPermission.leadsView,
+    AppScreen.callResult ||
+    AppScreen.lossReason => AppPermission.leadsEdit,
+    AppScreen.pipeline => AppPermission.pipelineView,
+    AppScreen.employeeProfile => AppPermission.staffProfileView,
+  };
+
+  String get label => switch (this) {
+    AppScreen.login => 'تسجيل الدخول',
+    AppScreen.register => 'إنشاء الحساب',
+    AppScreen.company => 'بيانات الشركة',
+    AppScreen.industry => 'اختيار المجال',
+    AppScreen.whatsapp => 'ربط واتساب',
+    AppScreen.team => 'إضافة الفريق',
+    AppScreen.goals => 'تحديد الأهداف',
+    AppScreen.assignment => 'توزيع الليدز',
+    AppScreen.ready => 'الحساب جاهز',
+    AppScreen.home => 'الرئيسية',
+    AppScreen.todayWork => 'شغل النهارده',
+    AppScreen.conversations => 'المحادثات',
+    AppScreen.chat => 'الشات',
+    AppScreen.changeStage => 'تغيير المرحلة',
+    AppScreen.assign => 'التعيين',
+    AppScreen.leads => 'العملاء',
+    AppScreen.leadProfile => 'صفحة العميل',
+    AppScreen.leadCard => 'كارت الليد',
+    AppScreen.callResult => 'نتيجة المكالمة',
+    AppScreen.lossReason => 'سبب الخسارة',
+    AppScreen.pipeline => 'البورد',
+    AppScreen.employeeProfile => 'بروفايل الموظف',
+    AppScreen.account => 'حسابي',
+  };
+}

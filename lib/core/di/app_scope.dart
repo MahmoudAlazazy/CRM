@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/presentation/session_controller.dart';
 import '../../features/conversations/domain/usecases/get_conversation_thread.dart';
 import '../../features/conversations/domain/usecases/get_conversations.dart';
 import '../../features/home/domain/usecases/get_home_overview.dart';
@@ -42,20 +43,31 @@ class AppDependencies {
   final GetTodayWork getTodayWork;
 }
 
-/// Provides [AppDependencies] down the widget tree.
+/// Provides the use cases and the active session down the widget tree.
 class AppScope extends InheritedWidget {
-  const AppScope({required this.dependencies, required super.child, super.key});
+  const AppScope({
+    required this.dependencies,
+    required this.session,
+    required super.child,
+    super.key,
+  });
 
   final AppDependencies dependencies;
+  final SessionController session;
 
-  static AppDependencies of(BuildContext context) {
+  static AppScope _scopeOf(BuildContext context) {
     final AppScope? scope = context
         .dependOnInheritedWidgetOfExactType<AppScope>();
     assert(scope != null, 'AppScope is missing above this widget');
-    return scope!.dependencies;
+    return scope!;
   }
+
+  static AppDependencies of(BuildContext context) => _scopeOf(context).dependencies;
+
+  static SessionController sessionOf(BuildContext context) =>
+      _scopeOf(context).session;
 
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
-      oldWidget.dependencies != dependencies;
+      oldWidget.dependencies != dependencies || oldWidget.session != session;
 }

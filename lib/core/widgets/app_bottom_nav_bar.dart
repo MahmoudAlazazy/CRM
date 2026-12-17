@@ -10,10 +10,18 @@ enum AppNavTab { home, conversations, leads, agenda, reports, profile }
 
 /// Five-tab bar: the active tab gets a mint pill.
 class AppBottomNavBar extends StatelessWidget {
-  const AppBottomNavBar({required this.active, this.onSelect, super.key});
+  const AppBottomNavBar({
+    required this.active,
+    this.onSelect,
+    this.tabs,
+    super.key,
+  });
 
   /// Null when the screen is not one of the six tabs.
   final AppNavTab? active;
+
+  /// Tabs this role may use; null shows every tab.
+  final List<AppNavTab>? tabs;
   final ValueChanged<AppNavTab>? onSelect;
 
   static const List<_NavItem> _items = <_NavItem>[
@@ -70,6 +78,7 @@ class AppBottomNavBar extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _items
+              .where((_NavItem item) => tabs == null || tabs!.contains(item.tab))
               .map(
                 (_NavItem item) => _NavButton(
                   item: item,

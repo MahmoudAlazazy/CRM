@@ -10,10 +10,18 @@ import '../../../../core/widgets/app_text_field.dart';
 /// The sign-in form under the hero.
 ///
 /// Vertical gaps follow the approved design pixel for pixel.
-class LoginForm extends StatelessWidget {
-  const LoginForm({required this.onSubmit, this.onRegister, super.key});
+class LoginForm extends StatefulWidget {
+  const LoginForm({
+    required this.onSubmit,
+    this.onRegister,
+    this.errorText,
+    super.key,
+  });
 
-  final VoidCallback onSubmit;
+  final void Function(String email, String password) onSubmit;
+
+  /// Shown under the button when the credentials are rejected.
+  final String? errorText;
 
   /// Opens the company setup flow.
   final VoidCallback? onRegister;
@@ -24,6 +32,21 @@ class LoginForm extends StatelessWidget {
   static const double _gapBeforeForgot = 10;
   static const double _gapBeforeRegister = 8;
   static const double _gapBeforeNotice = 14;
+
+  @override
+  State<LoginForm> createState() => _LoginFormState();
+}
+
+class _LoginFormState extends State<LoginForm> {
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,27 +64,44 @@ class LoginForm extends StatelessWidget {
           textAlign: TextAlign.start,
           style: AppTypography.body,
         ),
-        const SizedBox(height: _gapBeforeEmail),
-        const AppTextField(
+        const SizedBox(height: LoginForm._gapBeforeEmail),
+        AppTextField(
           label: AppStrings.emailLabel,
           hint: AppStrings.emailHint,
           leadingIcon: Icons.mail_outline_rounded,
+          controller: _email,
+          keyboardType: TextInputType.emailAddress,
         ),
-        const SizedBox(height: _gapBetweenFields),
-        const AppTextField(
+        const SizedBox(height: LoginForm._gapBetweenFields),
+        AppTextField(
           label: AppStrings.passwordLabel,
           hint: AppStrings.passwordHint,
           obscureText: true,
           leadingIcon: Icons.lock_outline_rounded,
-          trailing: Icon(
+          controller: _password,
+          trailing: const Icon(
             Icons.visibility_outlined,
             size: 18,
             color: AppColors.textSecondary,
           ),
         ),
-        const SizedBox(height: _gapBeforeButton),
-        AppPrimaryButton(label: AppStrings.loginAction, onPressed: onSubmit),
-        const SizedBox(height: _gapBeforeForgot),
+        const SizedBox(height: LoginForm._gapBeforeButton),
+        AppPrimaryButton(
+          label: AppStrings.loginAction,
+          onPressed: () => widget.onSubmit(_email.text, _password.text),
+        ),
+        if (widget.errorText != null) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            widget.errorText!,
+            textAlign: TextAlign.center,
+            style: AppTypography.caption.copyWith(
+              fontSize: 11.5,
+              color: AppColors.danger,
+            ),
+          ),
+        ],
+        const SizedBox(height: LoginForm._gapBeforeForgot),
         TextButton(
           onPressed: () {},
           style: TextButton.styleFrom(
@@ -76,12 +116,12 @@ class LoginForm extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: _gapBeforeRegister),
+        const SizedBox(height: LoginForm._gapBeforeRegister),
         AppOutlinedButton(
           label: AppStrings.registerCompany,
-          onPressed: onRegister,
+          onPressed: widget.onRegister,
         ),
-        const SizedBox(height: _gapBeforeNotice),
+        const SizedBox(height: LoginForm._gapBeforeNotice),
         const Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[

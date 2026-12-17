@@ -6,7 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
+import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/auth/domain/app_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/set_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/sign_in.dart';
 import 'package:sakna_crm/features/auth/presentation/login_screen.dart';
+import 'package:sakna_crm/features/auth/presentation/not_allowed_screen.dart';
+import 'package:sakna_crm/features/auth/presentation/session_controller.dart';
+import 'package:sakna_crm/core/navigation/app_screen.dart';
 import 'package:sakna_crm/features/conversations/data/mock_conversation_data.dart';
 import 'package:sakna_crm/features/conversations/data/mock_conversation_repository.dart';
 import 'package:sakna_crm/features/conversations/domain/usecases/get_conversation_thread.dart';
@@ -52,6 +60,14 @@ import 'support/screenshot_frame.dart';
 ///
 /// Run with: flutter test --update-goldens test/screenshots_test.dart
 void main() {
+  final MockSessionRepository sessionRepository = MockSessionRepository();
+  final SessionController session = SessionController(
+    getSession: GetSession(sessionRepository),
+    setRole: SetRole(sessionRepository),
+    signIn: SignIn(sessionRepository),
+    initialRole: AppRole.companyOwner,
+  );
+
   setUpAll(loadAppFonts);
 
   Future<void> pumpScreen(
@@ -65,6 +81,7 @@ void main() {
 
     await tester.pumpWidget(
       AppScope(
+        session: session,
         dependencies: const AppDependencies(
           getHomeOverview: GetHomeOverview(MockHomeRepository()),
           getLeads: GetLeads(MockLeadsRepository()),
@@ -345,6 +362,62 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/20-ready.png'),
+    );
+  });
+
+  testWidgets('23 not allowed', (WidgetTester tester) async {
+    final SessionController sales = SessionController(
+      getSession: GetSession(MockSessionRepository()),
+      setRole: SetRole(MockSessionRepository()),
+      signIn: SignIn(MockSessionRepository()),
+      initialRole: AppRole.sales,
+    );
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      AppScope(
+        session: sales,
+        dependencies: const AppDependencies(
+          getHomeOverview: GetHomeOverview(MockHomeRepository()),
+          getLeads: GetLeads(MockLeadsRepository()),
+          getLeadProfile: GetLeadProfile(MockLeadsRepository()),
+          getConversations: GetConversations(MockConversationRepository()),
+          getConversationThread: GetConversationThread(
+            MockConversationRepository(),
+          ),
+          getPipeline: GetPipeline(MockLeadsRepository()),
+          getSetupOptions: GetSetupOptions(MockOnboardingRepository()),
+          completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
+          getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
+          getTodayWork: GetTodayWork(MockTodayRepository()),
+        ),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(),
+          locale: const Locale('ar'),
+          supportedLocales: const <Locale>[Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: ScreenshotFrame(
+            darkStatusBar: true,
+            child: NotAllowedScreen(
+              session: sales,
+              screen: AppScreen.home,
+              onBack: () {},
+              onGoToday: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/23-not-allowed.png'),
     );
   });
 }

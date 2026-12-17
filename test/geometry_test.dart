@@ -10,7 +10,13 @@ import 'package:sakna_crm/core/widgets/app_bottom_nav_bar.dart';
 import 'package:sakna_crm/core/widgets/app_filter_chip.dart';
 import 'package:sakna_crm/core/widgets/app_text_field.dart';
 import 'package:sakna_crm/core/widgets/app_top_bar.dart';
+import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/auth/domain/app_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/set_role.dart';
+import 'package:sakna_crm/features/auth/domain/usecases/sign_in.dart';
 import 'package:sakna_crm/features/auth/presentation/login_screen.dart';
+import 'package:sakna_crm/features/auth/presentation/session_controller.dart';
 import 'package:sakna_crm/features/conversations/data/mock_conversation_repository.dart';
 import 'package:sakna_crm/features/conversations/domain/usecases/get_conversation_thread.dart';
 import 'package:sakna_crm/features/conversations/domain/usecases/get_conversations.dart';
@@ -48,6 +54,14 @@ import 'support/load_fonts.dart';
 
 /// Prints widget geometry so the layout can be compared to the design pixels.
 void main() {
+  final MockSessionRepository sessionRepository = MockSessionRepository();
+  final SessionController session = SessionController(
+    getSession: GetSession(sessionRepository),
+    setRole: SetRole(sessionRepository),
+    signIn: SignIn(sessionRepository),
+    initialRole: AppRole.companyOwner,
+  );
+
   setUpAll(loadAppFonts);
 
   Future<void> pump(WidgetTester tester, Widget screen) async {
@@ -56,6 +70,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       AppScope(
+        session: session,
         dependencies: const AppDependencies(
           getHomeOverview: GetHomeOverview(MockHomeRepository()),
           getLeads: GetLeads(MockLeadsRepository()),

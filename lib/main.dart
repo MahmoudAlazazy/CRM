@@ -3,6 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/di/app_scope.dart';
+import 'features/auth/data/mock_session_repository.dart';
+import 'features/auth/domain/usecases/get_session.dart';
+import 'features/auth/domain/usecases/set_role.dart';
+import 'features/auth/domain/usecases/sign_in.dart';
+import 'features/auth/presentation/session_controller.dart';
 import 'features/conversations/data/mock_conversation_repository.dart';
 import 'features/conversations/domain/usecases/get_conversation_thread.dart';
 import 'features/conversations/domain/usecases/get_conversations.dart';
@@ -40,10 +45,18 @@ void main() {
       MockOnboardingRepository();
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
+  final MockSessionRepository sessionRepository = MockSessionRepository();
+
+  final SessionController session = SessionController(
+    getSession: GetSession(sessionRepository),
+    setRole: SetRole(sessionRepository),
+    signIn: SignIn(sessionRepository),
+  )..load();
 
   runApp(
-    const AppScope(
-      dependencies: AppDependencies(
+    AppScope(
+      session: session,
+      dependencies: const AppDependencies(
         getHomeOverview: GetHomeOverview(homeRepository),
         getLeads: GetLeads(leadsRepository),
         getLeadProfile: GetLeadProfile(leadsRepository),
@@ -55,7 +68,7 @@ void main() {
         getEmployeeProfile: GetEmployeeProfile(staffRepository),
         getTodayWork: GetTodayWork(todayRepository),
       ),
-      child: SaknaApp(),
+      child: const SaknaApp(),
     ),
   );
 }

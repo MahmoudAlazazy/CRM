@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/navigation/app_screen.dart';
+import '../../../core/navigation/nav_tabs.dart';
+import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -61,9 +64,13 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PermissionGate(
+      screen: AppScreen.todayWork,
+      child: Scaffold(
       backgroundColor: AppColors.background,
-      bottomNavigationBar: const AppBottomNavBar(active: null),
+      bottomNavigationBar: AppBottomNavBar(
+                tabs: navTabsFor(AppScope.sessionOf(context).session),
+                active: null),
       body: FutureBuilder<TodayWork>(
         future: _work,
         builder: (BuildContext context, AsyncSnapshot<TodayWork> snap) {
@@ -134,6 +141,7 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
                   ),
           );
         },
+      ),
       ),
     );
   }

@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/navigation/nav_tabs.dart';
+import '../../../core/navigation/app_screen.dart';
+import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -36,7 +39,9 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PermissionGate(
+      screen: AppScreen.leadProfile,
+      child: Scaffold(
       backgroundColor: AppColors.background,
       body: FutureBuilder<LeadProfile>(
         future: _profile,
@@ -99,6 +104,7 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
                 ),
               ),
               AppBottomNavBar(
+                tabs: navTabsFor(AppScope.sessionOf(context).session),
                 active: AppNavTab.leads,
                 onSelect: (AppNavTab tab) {
                   if (tab == AppNavTab.home) {
@@ -110,6 +116,7 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
             ],
           );
         },
+      ),
       ),
     );
   }

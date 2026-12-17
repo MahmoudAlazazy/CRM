@@ -333,6 +333,33 @@ abstract final class AppStrings {
   static String callResultSubtitle(String name) =>
       '$name · تسجيل على سجل التواصل';
 
+  // Account (guide: الإعدادات ← حسابي).
+  static const String accountEyebrow = 'الإعدادات';
+  static const String accountTitle = 'حسابي';
+  static const String accountSubtitle = 'بياناتك وحالتك والدور اللي داخل بيه.';
+  static const String accountRole = 'الدور';
+  static const String accountCompany = 'الشركة';
+  static const String accountPhone = 'الموبايل';
+  static const String accountLastSeen = 'آخر ظهور';
+  static const String accountRoleDemo = 'تجريبي: تغيير الدور';
+  static const String accountRoleDemoBody =
+      'الشاشات والصلاحيات بتتغير على حسب الدور. ده للعرض بس، من غير باك إند.';
+  static const String accountRoleNow = 'الدور الحالي';
+  static const String accountNoProfile = 'مفيش حساب مسجل على الجهاز.';
+
+  // Route guard.
+  static const String notAllowedEyebrow = 'صلاحيات';
+  static const String notAllowedTitle = 'مش مسموح';
+  static const String notAllowedSubtitle = 'الدور الحالي مش من حقه يفتح الشاشة دي.';
+  static const String notAllowedRole = 'الدور الحالي';
+  static const String notAllowedNeeds = 'محتاج صلاحية';
+  static const String notAllowedOpen = 'الشاشة دي مفتوحة للكل';
+  static const String notAllowedBack = 'رجوع';
+  static const String notAllowedGoToday = 'روح على شغل النهارده';
+  static const String notAllowedAsk = 'اطلب من مدير الفريق يفتحهالك من الإعدادات.';
+  static const String loginRoleTitle = 'اختار الدور للتجربة، من غير باك إند';
+  static const String loginRoleDemo = 'تجريبي';
+
   // Goals step (guide: تحديد الأهداف).
   static const String goalsStepTitle = 'تحديد الأهداف';
   static const String goalsEyebrow = 'خطة المبيعات';

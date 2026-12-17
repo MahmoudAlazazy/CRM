@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/navigation/app_screen.dart';
+import '../../../core/navigation/permission_gate.dart';
+import '../../auth/domain/app_permission.dart';
+import '../../auth/presentation/not_allowed_screen.dart';
+import '../../auth/presentation/session_controller.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -84,6 +89,20 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() {
       _added.add(ChatEntry(kind: kind, text: text, timeLabel: 'الآن'));
     });
+  }
+
+  /// Opens the not-allowed page for an action this role may not take.
+  void _blocked(AppScreen screen) {
+    final SessionController session = AppScope.sessionOf(context);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => NotAllowedScreen(
+          session: session,
+          screen: screen,
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
   }
 
   Future<void> _changeStage() async {
@@ -209,7 +228,11 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final SessionController session = AppScope.sessionOf(context);
+
+    return PermissionGate(
+      screen: AppScreen.chat,
+      child: Scaffold(
       backgroundColor: AppColors.background,
       body: Column(
         children: <Widget>[
@@ -222,8 +245,12 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
           ChatActionBar(
             stageLabel: _stage,
-            onStage: _changeStage,
-            onAssign: () => _assign(isAssistant: false),
+            onStage: session.can(AppPermission.conversationsChangeStage)
+                ? _changeStage
+                : () => _blocked(AppScreen.changeStage),
+            onAssign: session.can(AppPermission.conversationsAssign)
+                ? () => _assign(isAssistant: false)
+                : () => _blocked(AppScreen.assign),
             onAssistant: () => _assign(isAssistant: true),
             onSnooze: _snooze,
             onClose: _close,
@@ -293,6 +320,7 @@ class _ChatScreenState extends State<ChatScreen> {
             onAttach: () {},
           ),
         ],
+      ),
       ),
     );
   }
