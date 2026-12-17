@@ -989,6 +989,7 @@ abstract final class AppStrings {
   static String reportViewingPercent(String percent) => '$percent من اللي حضروا';
   static String reportViewingCount(int count) => '$count عميل';
   static const String reportByProject = 'بالمشروع';
+  static const String reportProject = 'المشروع';
   static const List<String> reportViewingHeads = <String>[
     'اتحجز',
     'حصل',

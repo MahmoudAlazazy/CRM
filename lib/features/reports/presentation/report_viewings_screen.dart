@@ -86,7 +86,7 @@ class ReportViewingsScreen extends StatelessWidget {
                     AppCard(
                       padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
                       child: ReportTable(
-                        nameHead: AppStrings.reportByProject,
+                        nameHead: AppStrings.reportProject,
                         heads: AppStrings.reportViewingHeads,
                         rows: _rows,
                       ),

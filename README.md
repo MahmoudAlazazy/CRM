@@ -8,9 +8,9 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ## App screens (built so far)
 
-55 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
+63 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
 
-Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, the customer notes and book-a-viewing screens, bulk messaging (campaign list and the four-step composer), the four AI screens (auto-reply agent with a conversation trial, knowledge base, sales assistant switches, monthly usage), the automation rules screen, the system-owner console (companies, plans, signups), and the first four settings screens (company, staff, roles and permissions, channels, lead routing, stages, custom fields, ready replies and tags, notification preferences, the audit log, the subscription), and the first eight reports (funnel, sources and ads, conversations, response speed, team, leaderboard, distribution, loss reasons).
+Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, the customer notes and book-a-viewing screens, bulk messaging (campaign list and the four-step composer), the four AI screens (auto-reply agent with a conversation trial, knowledge base, sales assistant switches, monthly usage), the automation rules screen, the system-owner console (companies, plans, signups), and the first four settings screens (company, staff, roles and permissions, channels, lead routing, stages, custom fields, ready replies and tags, notification preferences, the audit log, the subscription), and twelve of the fourteen reports (funnel, sources and ads, conversations, response speed, team, leaderboard, distribution, loss reasons, viewings, overdue follow-ups, broadcast, CSAT).
 
 | # | Screen | File |
 |---|---|---|
@@ -65,6 +65,10 @@ Added since the first batch: the agenda (weekly view and the new-appointment for
 | 49 | Leaderboard report | [`49-report-leaderboard.png`](app/screens/49-report-leaderboard.png) |
 | 50 | Distribution report | [`50-report-distribution.png`](app/screens/50-report-distribution.png) |
 | 51 | Loss reasons report | [`51-report-loss.png`](app/screens/51-report-loss.png) |
+| 52 | Viewings report | [`52-report-viewings.png`](app/screens/52-report-viewings.png) |
+| 53 | Overdue follow-ups report | [`53-report-followups.png`](app/screens/53-report-followups.png) |
+| 54 | Broadcast report | [`54-report-broadcast.png`](app/screens/54-report-broadcast.png) |
+| 55 | CSAT report | [`55-report-csat.png`](app/screens/55-report-csat.png) |
 
 <img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-goals.png" width="170">
 <img src="app/screens/07-assignment.png" width="170"> <img src="app/screens/08-ready.png" width="170"> <img src="app/screens/09-login.png" width="170"> <img src="app/screens/10-home.png" width="170"> <img src="app/screens/11-leads.png" width="170"> <img src="app/screens/12-lead-profile.png" width="170">
