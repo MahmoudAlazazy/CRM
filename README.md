@@ -1,10 +1,10 @@
 # Sakna CRM
 
-A CRM for Arabic-speaking real-estate sales teams: leads, calls, unit matching, agenda, reports and team targets. Mobile app and web version share one design system.
+A CRM for Arabic-speaking real-estate sales teams: leads, calls, unit matching, agenda, reports and team targets. This repository covers the mobile app.
 
-The screens below are the approved design. The Flutter app and the web version are being built from them.
+The screens below are the approved design. The Flutter app is being built from them.
 
-![Sakna CRM](design/web/10-home.png)
+![Sakna CRM](design/mobile/10-home.png)
 
 ## Mobile app screens (18)
 
@@ -79,35 +79,6 @@ The full mobile screen inventory is based on the system guide. The group counts 
 | Administration and owner dashboard | 9 |
 | **Total** | **92** |
 
-## Website screens (19)
-
-The same product on desktop, 1440×900, right-to-left Arabic. The layout is the only difference; every screen matches its mobile counterpart.
-
-| # | Screen | File |
-|---|---|---|
-| 1 | Login | [`01-login.png`](design/web/01-login.png) |
-| 2 | Create account | [`02-signup.png`](design/web/02-signup.png) |
-| 3 | Company details | [`03-company.png`](design/web/03-company.png) |
-| 4 | Industry | [`04-industry.png`](design/web/04-industry.png) |
-| 5 | Connect WhatsApp | [`05-whatsapp.png`](design/web/05-whatsapp.png) |
-| 6 | Lead assignment | [`06-assignment.png`](design/web/06-assignment.png) |
-| 7 | Goals | [`07-goals.png`](design/web/07-goals.png) |
-| 8 | Team | [`08-team.png`](design/web/08-team.png) |
-| 9 | Ready | [`09-ready.png`](design/web/09-ready.png) |
-| 10 | Home | [`10-home.png`](design/web/10-home.png) |
-| 11 | Leads | [`11-leads.png`](design/web/11-leads.png) |
-| 12 | Lead detail | [`12-lead.png`](design/web/12-lead.png) |
-| 13 | Call result | [`13-call-result.png`](design/web/13-call-result.png) |
-| 14 | Unit matches | [`14-matches.png`](design/web/14-matches.png) |
-| 15 | Agenda | [`15-agenda.png`](design/web/15-agenda.png) |
-| 16 | Reports | [`16-reports.png`](design/web/16-reports.png) |
-| 17 | Notifications | [`17-notifications.png`](design/web/17-notifications.png) |
-| 18 | Account | [`18-account.png`](design/web/18-account.png) |
-| 19 | Inbox | [`19-inbox.png`](design/web/19-inbox.png) |
-
-<img src="design/web/10-home.png" width="330"> <img src="design/web/11-leads.png" width="330"> <img src="design/web/12-lead.png" width="330">
-<img src="design/web/16-reports.png" width="330"> <img src="design/web/15-agenda.png" width="330"> <img src="design/web/19-inbox.png" width="330">
-
 ## Design system
 
 | Token | Value | Use |
@@ -121,14 +92,13 @@ The same product on desktop, 1440×900, right-to-left Arabic. The layout is the 
 | Ink | `#142C24` | Primary text |
 | Muted | `#52635D` | Secondary text and labels |
 
-16px card radius, 24px grid gap, 32px page margin. Mobile is 390×844; web is 1440×900 with a fixed right sidebar.
+16px card radius, 24px grid gap, 32px page margin, designed at 390×844.
 
 ## Status
 
 - Design: 22 of 92 mobile screens are designed; they are not the full mobile map.
 - Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
 - Flutter app: in progress.
-- Web version: in progress.
 - Backend: not started.
 
 All names, phone numbers, budgets and units in the screens are sample data for design review.
