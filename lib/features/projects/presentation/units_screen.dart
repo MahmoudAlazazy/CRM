@@ -242,7 +242,9 @@ class _UnitCard extends StatelessWidget {
             if (unit.customerName != null) ...<Widget>[
               const SizedBox(height: 4),
               Text(
-                AppStrings.unitReservedFor(unit.customerName!),
+                unit.status == UnitStatus.sold
+                    ? AppStrings.unitSoldTo(unit.customerName!)
+                    : AppStrings.unitReservedFor(unit.customerName!),
                 style: AppTypography.caption.copyWith(
                   fontSize: 10.5,
                   color: AppColors.textSecondary,

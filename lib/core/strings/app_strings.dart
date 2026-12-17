@@ -548,6 +548,7 @@ abstract final class AppStrings {
   static const String unitYear = 'سنة';
   static const String unitReservedBy = 'محجوزة لـ';
   static String unitReservedFor(String name) => 'محجوزة ل$name';
+  static String unitSoldTo(String name) => 'مباعة ل$name';
   static const String matchTitle = 'مطابقة الوحدات مع عميل';
   static const String matchEyebrow = 'مطابقة';
   static const String matchSubtitle =
