@@ -261,7 +261,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// The palette in force right now. Set by the theme controller and used by
   /// pure style helpers that have no [BuildContext].
-  static AppPalette current = burgundy;
+  static AppPalette current = sky;
 
   /// The palette in force for [context].
   static AppPalette of(BuildContext context) =>

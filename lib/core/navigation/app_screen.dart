@@ -27,6 +27,8 @@ enum AppScreen {
   lossReason,
   pipeline,
   employeeProfile,
+  agenda,
+  addAppointment,
   account,
 }
 
@@ -54,6 +56,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.lossReason => AppPermission.leadsEdit,
     AppScreen.pipeline => AppPermission.pipelineView,
     AppScreen.employeeProfile => AppPermission.staffProfileView,
+    AppScreen.agenda => AppPermission.agendaView,
+    AppScreen.addAppointment => AppPermission.agendaManage,
   };
 
   String get label => switch (this) {
@@ -79,6 +83,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.lossReason => 'سبب الخسارة',
     AppScreen.pipeline => 'البورد',
     AppScreen.employeeProfile => 'بروفايل الموظف',
+    AppScreen.agenda => 'الأجندة',
+    AppScreen.addAppointment => 'إضافة ميعاد',
     AppScreen.account => 'حسابي',
   };
 }

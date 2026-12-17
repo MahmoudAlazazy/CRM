@@ -351,13 +351,15 @@ abstract final class AppStrings {
   // Route guard.
   static const String notAllowedEyebrow = 'صلاحيات';
   static const String notAllowedTitle = 'مش مسموح';
-  static const String notAllowedSubtitle = 'الدور الحالي مش من حقه يفتح الشاشة دي.';
+  static const String notAllowedSubtitle =
+      'الدور الحالي مش من حقه يفتح الشاشة دي.';
   static const String notAllowedRole = 'الدور الحالي';
   static const String notAllowedNeeds = 'محتاج صلاحية';
   static const String notAllowedOpen = 'الشاشة دي مفتوحة للكل';
   static const String notAllowedBack = 'رجوع';
   static const String notAllowedGoToday = 'روح على شغل النهارده';
-  static const String notAllowedAsk = 'اطلب من مدير الفريق يفتحهالك من الإعدادات.';
+  static const String notAllowedAsk =
+      'اطلب من مدير الفريق يفتحهالك من الإعدادات.';
   static const String loginRoleTitle = 'اختار الدور للتجربة، من غير باك إند';
   static const String loginRoleDemo = 'تجريبي';
 
@@ -410,7 +412,8 @@ abstract final class AppStrings {
   // Today's work (guide: شغل النهارده).
   static const String todayTitle = 'شغل النهارده';
   static const String todayEyebrow = 'خطة اليوم';
-  static const String todaySubtitle = 'كل اللي المفروض تعمله النهارده في مكان واحد.';
+  static const String todaySubtitle =
+      'كل اللي المفروض تعمله النهارده في مكان واحد.';
   static const String todayTasks = 'المهام';
   static const String todayDone = 'خلص';
   static const String todayLate = 'المتأخر';
@@ -453,4 +456,66 @@ abstract final class AppStrings {
 
   static String teamRank(int rank, int size) =>
       '${ArabicDigits.of(rank)} من ${ArabicDigits.of(size)}';
+
+  // ---------------------------------------------------------------------------
+  // الأجندة
+  // ---------------------------------------------------------------------------
+  static const String agendaEyebrow = 'خطة اليوم';
+  static const String agendaHeroTitle = 'المهام والأجندة';
+  static const String agendaSubtitle = 'معاينات ومكالمات ومهام في مكان واحد.';
+  static const String agendaTabAgenda = 'أجندة اليوم';
+  static const String agendaTabTasks = 'مهامي';
+  static const String agendaWeekRange = '13 إلى 19 ديسمبر';
+  static const String agendaAddAppointment = 'إضافة موعد';
+  static const String agendaDetailsTitle = 'تفاصيل الميعاد';
+  static const String agendaConfirmationSent = 'التأكيد اتبعت للعميل';
+  static const String agendaConfirmationPending = 'التأكيد لسه ما اتبعتش';
+  static const String agendaResultTitle = 'حصل؟ النتيجة إيه؟';
+  static const String agendaOutcomeAttended = 'حضر';
+  static const String agendaOutcomeNoShow = 'ما جاش';
+  static const String agendaOutcomePostponed = 'اتأجل';
+  static const String agendaInterestTitle = 'العميل مهتم؟';
+  static const String agendaInterestYes = 'مهتم';
+  static const String agendaInterestNo = 'مش مهتم';
+  static const String agendaRecordResult = 'سجل النتيجة';
+  static const String agendaResultSaved = 'النتيجة اتسجلت والمتابعة اتظبطت';
+
+  static const String appointmentNew = 'إضافة ميعاد جديد';
+  static const String appointmentCustomer = 'العميل';
+  static const String appointmentTitle = 'العنوان';
+  static const String appointmentTime = 'الميعاد';
+  static const String appointmentDuration = 'المدة';
+  static const String appointmentType = 'النوع';
+  static const String appointmentPlace = 'المكان';
+  static const String appointmentEmployee = 'الموظف';
+  static const String appointmentSave = 'حفظ وإرسال تأكيد';
+  static const String appointmentEmployeeBusy = 'الموظف مشغول في الميعاد ده';
+  static const String appointmentEmployeeFree = 'الموظف فاضي في الميعاد ده';
+  static const String appointmentConfirmWhatsapp =
+      'هيتبعت للعميل تأكيد على واتساب';
+  static const String appointmentSaved = 'الميعاد اتضاف والتأكيد اتبعت';
+  static const String appointmentHintTime = 'اختار الميعاد';
+  static const String appointmentHintDuration = 'اختار المدة';
+  static const String appointmentHintType = 'اختار النوع';
+  static const String appointmentHintEmployee = 'اختار الموظف';
+  static const String appointmentHintCustomer = 'اختار العميل';
+
+  static const String typeViewingAgenda = 'معاينة';
+  static const String typeOnlineMeeting = 'ميتينج أونلاين';
+  static const String typeCallAgenda = 'مكالمة';
+  static const String typeOfficeAgenda = 'زيارة مكتب';
+
+  /// "3 مواعيد" / "موعد واحد" header count.
+  static String appointmentCount(int count) {
+    if (count == 0) {
+      return 'مفيش مواعيد';
+    }
+    if (count == 1) {
+      return 'موعد واحد';
+    }
+    if (count == 2) {
+      return 'موعدين';
+    }
+    return '${ArabicDigits.of(count)} مواعيد';
+  }
 }

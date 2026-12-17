@@ -6,10 +6,30 @@ import 'mock_agenda_data.dart';
 class MockAgendaRepository implements AgendaRepository {
   const MockAgendaRepository();
 
-  @override
-  Future<List<Appointment>> fetchAppointments() async =>
-      MockAgendaData.appointments;
+  /// Demo state: what the user books in this run shows up straight away.
+  static final List<Appointment> _booked = <Appointment>[];
 
   @override
-  Future<void> createAppointment(AppointmentDraft draft) async {}
+  Future<List<Appointment>> fetchAppointments() async => <Appointment>[
+    ...MockAgendaData.appointments,
+    ..._booked,
+  ];
+
+  @override
+  Future<void> createAppointment(AppointmentDraft draft) async {
+    _booked.add(
+      Appointment(
+        id: 'apt-${_booked.length + 1}-${draft.leadName.hashCode}',
+        title: draft.title,
+        leadName: draft.leadName,
+        type: draft.type,
+        dayLabel: 'الخميس 17',
+        timeLabel: draft.timeLabel,
+        durationMinutes: draft.durationMinutes,
+        place: draft.place,
+        ownerName: draft.ownerName,
+        confirmationSent: draft.sendConfirmation,
+      ),
+    );
+  }
 }

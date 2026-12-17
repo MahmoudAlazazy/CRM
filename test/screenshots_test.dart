@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
+import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
@@ -96,6 +99,8 @@ void main() {
           completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
           getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
           getTodayWork: GetTodayWork(MockTodayRepository()),
+          getAgenda: GetAgenda(MockAgendaRepository()),
+          createAppointment: CreateAppointment(MockAgendaRepository()),
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -393,6 +398,8 @@ void main() {
           completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
           getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
           getTodayWork: GetTodayWork(MockTodayRepository()),
+          getAgenda: GetAgenda(MockAgendaRepository()),
+          createAppointment: CreateAppointment(MockAgendaRepository()),
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

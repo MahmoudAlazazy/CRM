@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,9 @@ import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/core/theme/app_theme_controller.dart';
 import 'package:sakna_crm/core/theme/app_theme_scope.dart';
+import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
@@ -75,6 +79,8 @@ void main() {
             completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
             getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
             getTodayWork: GetTodayWork(MockTodayRepository()),
+            getAgenda: GetAgenda(MockAgendaRepository()),
+            createAppointment: CreateAppointment(MockAgendaRepository()),
           ),
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
@@ -94,10 +100,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  test('default look is burgundy', () {
+  test('default look is sky', () {
     final AppThemeController controller = AppThemeController();
-    expect(controller.current, AppThemeId.burgundy);
-    expect(controller.palette.label, 'برجاندي');
+    expect(controller.current, AppThemeId.sky);
+    expect(controller.palette.label, 'أزرق سماوي');
   });
 
   test('applying a palette changes the tokens', () {

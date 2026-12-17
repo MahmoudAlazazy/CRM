@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/di/app_scope.dart';
+import 'features/agenda/data/mock_agenda_repository.dart';
+import 'features/agenda/domain/usecases/create_appointment.dart';
+import 'features/agenda/domain/usecases/get_agenda.dart';
 import 'features/auth/data/mock_session_repository.dart';
 import 'features/auth/domain/usecases/get_session.dart';
 import 'features/auth/domain/usecases/set_role.dart';
@@ -47,6 +50,7 @@ void main() {
       MockOnboardingRepository();
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
+  const MockAgendaRepository agendaRepository = MockAgendaRepository();
   final MockSessionRepository sessionRepository = MockSessionRepository();
 
   final SessionController session = SessionController(
@@ -62,18 +66,20 @@ void main() {
       controller: theme,
       child: AppScope(
         session: session,
-      dependencies: const AppDependencies(
-        getHomeOverview: GetHomeOverview(homeRepository),
-        getLeads: GetLeads(leadsRepository),
-        getLeadProfile: GetLeadProfile(leadsRepository),
-        getConversations: GetConversations(conversationRepository),
-        getConversationThread: GetConversationThread(conversationRepository),
-        getPipeline: GetPipeline(leadsRepository),
-        getSetupOptions: GetSetupOptions(onboardingRepository),
-        completeOnboarding: CompleteOnboarding(onboardingRepository),
-        getEmployeeProfile: GetEmployeeProfile(staffRepository),
-        getTodayWork: GetTodayWork(todayRepository),
-      ),
+        dependencies: const AppDependencies(
+          getHomeOverview: GetHomeOverview(homeRepository),
+          getLeads: GetLeads(leadsRepository),
+          getLeadProfile: GetLeadProfile(leadsRepository),
+          getConversations: GetConversations(conversationRepository),
+          getConversationThread: GetConversationThread(conversationRepository),
+          getPipeline: GetPipeline(leadsRepository),
+          getSetupOptions: GetSetupOptions(onboardingRepository),
+          completeOnboarding: CompleteOnboarding(onboardingRepository),
+          getEmployeeProfile: GetEmployeeProfile(staffRepository),
+          getTodayWork: GetTodayWork(todayRepository),
+          getAgenda: GetAgenda(agendaRepository),
+          createAppointment: CreateAppointment(agendaRepository),
+        ),
         child: const SaknaApp(),
       ),
     ),

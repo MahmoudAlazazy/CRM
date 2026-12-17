@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/agenda/domain/usecases/create_appointment.dart';
+import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
 import '../../features/conversations/domain/usecases/get_conversation_thread.dart';
 import '../../features/conversations/domain/usecases/get_conversations.dart';
@@ -29,6 +31,8 @@ class AppDependencies {
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
+    required this.getAgenda,
+    required this.createAppointment,
   });
 
   final GetHomeOverview getHomeOverview;
@@ -41,6 +45,8 @@ class AppDependencies {
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;
+  final GetAgenda getAgenda;
+  final CreateAppointment createAppointment;
 }
 
 /// Provides the use cases and the active session down the widget tree.
@@ -62,7 +68,8 @@ class AppScope extends InheritedWidget {
     return scope!;
   }
 
-  static AppDependencies of(BuildContext context) => _scopeOf(context).dependencies;
+  static AppDependencies of(BuildContext context) =>
+      _scopeOf(context).dependencies;
 
   static SessionController sessionOf(BuildContext context) =>
       _scopeOf(context).session;

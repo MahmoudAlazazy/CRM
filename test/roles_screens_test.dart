@@ -10,6 +10,11 @@ import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/core/theme/app_theme_controller.dart';
 import 'package:sakna_crm/core/theme/app_theme_scope.dart';
 import 'package:sakna_crm/features/account/presentation/account_screen.dart';
+import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
+import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
+import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
@@ -76,9 +81,11 @@ void main() {
           completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
           getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
           getTodayWork: GetTodayWork(MockTodayRepository()),
+          getAgenda: GetAgenda(MockAgendaRepository()),
+          createAppointment: CreateAppointment(MockAgendaRepository()),
         ),
         child: AppThemeScope(
-          controller: AppThemeController(),
+          controller: AppThemeController(initial: AppThemeId.burgundy),
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.build(AppPalette.burgundy),
@@ -141,6 +148,21 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/27-nav-manager.png'),
+    );
+  });
+  testWidgets('28 agenda', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.sales, const AgendaScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/28-agenda.png'),
+    );
+  });
+
+  testWidgets('29 add appointment', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const AddAppointmentScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/29-add-appointment.png'),
     );
   });
 }

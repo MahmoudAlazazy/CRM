@@ -65,7 +65,9 @@ class Appointment {
 /// A new appointment the user is filling in.
 class AppointmentDraft {
   const AppointmentDraft({
+    required this.title,
     required this.leadName,
+    required this.ownerName,
     required this.type,
     required this.timeLabel,
     required this.durationMinutes,
@@ -75,7 +77,9 @@ class AppointmentDraft {
     required this.remindEmployee,
   });
 
+  final String title;
   final String leadName;
+  final String ownerName;
   final AppointmentType type;
   final String timeLabel;
   final int durationMinutes;

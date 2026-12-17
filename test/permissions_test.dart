@@ -64,12 +64,18 @@ void main() {
       expect(AppScreen.home.permission, AppPermission.dashboardView);
       expect(AppScreen.todayWork.permission, AppPermission.todayView);
       expect(AppScreen.chat.permission, AppPermission.conversationsView);
-      expect(AppScreen.changeStage.permission, AppPermission.conversationsChangeStage);
+      expect(
+        AppScreen.changeStage.permission,
+        AppPermission.conversationsChangeStage,
+      );
       expect(AppScreen.assign.permission, AppPermission.conversationsAssign);
       expect(AppScreen.leadProfile.permission, AppPermission.leadsView);
       expect(AppScreen.callResult.permission, AppPermission.leadsEdit);
       expect(AppScreen.pipeline.permission, AppPermission.pipelineView);
-      expect(AppScreen.employeeProfile.permission, AppPermission.staffProfileView);
+      expect(
+        AppScreen.employeeProfile.permission,
+        AppPermission.staffProfileView,
+      );
     });
 
     test('every screen except login and account needs a permission', () {

@@ -15,6 +15,7 @@ class AppTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.maxLines = 1,
+    this.onChanged,
     this.height = AppSpacing.fieldHeight,
     this.labelGap = 13,
     super.key,
@@ -28,6 +29,7 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final int maxLines;
+  final ValueChanged<String>? onChanged;
   final double height;
 
   /// Space between the label and the field box.
@@ -57,6 +59,7 @@ class AppTextField extends StatelessWidget {
               Expanded(
                 child: TextField(
                   controller: controller,
+                  onChanged: onChanged,
                   obscureText: obscureText,
                   keyboardType: keyboardType,
                   maxLines: maxLines,
