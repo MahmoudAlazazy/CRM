@@ -46,7 +46,7 @@ extension AppRolePermissions on AppRole {
       AppPermission.broadcastSend,
       AppPermission.automationManage,
       AppPermission.aiManage,
-      AppPermission.settingsManage,
+      AppPermission.companySettingsManage,
     },
     AppRole.companyOwner => const <AppPermission>{
       AppPermission.todayView,
@@ -67,7 +67,9 @@ extension AppRolePermissions on AppRole {
       AppPermission.broadcastSend,
       AppPermission.automationManage,
       AppPermission.aiManage,
-      AppPermission.settingsManage,
+      AppPermission.companySettingsManage,
+      AppPermission.billingView,
+      AppPermission.teamRolesManage,
       AppPermission.onboardingRun,
     },
     AppRole.systemOwner => const <AppPermission>{

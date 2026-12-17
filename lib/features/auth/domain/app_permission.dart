@@ -30,7 +30,11 @@ enum AppPermission {
   broadcastSend,
   automationManage,
   aiManage,
-  settingsManage,
+
+  // Company settings. The owner's own company, never the platform.
+  companySettingsManage,
+  billingView,
+  teamRolesManage,
 
   // Platform owner.
   systemConsoleView,
@@ -61,7 +65,9 @@ extension AppPermissionLabel on AppPermission {
     AppPermission.broadcastSend => 'الرسائل الجماعية',
     AppPermission.automationManage => 'الأوتوميشن',
     AppPermission.aiManage => 'الذكاء الاصطناعي',
-    AppPermission.settingsManage => 'الإعدادات',
+    AppPermission.companySettingsManage => 'إعدادات الشركة',
+    AppPermission.billingView => 'الاشتراك',
+    AppPermission.teamRolesManage => 'الأدوار والصلاحيات',
     AppPermission.systemConsoleView => 'لوحة صاحب السيستم',
     AppPermission.onboardingRun => 'تجهيز الشركة',
   };

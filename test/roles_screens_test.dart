@@ -18,6 +18,7 @@ import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/auth/presentation/not_allowed_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_composer_screen.dart';
 import 'package:sakna_crm/features/ai/presentation/ai_agent_screen.dart';
 import 'package:sakna_crm/features/ai/presentation/ai_assistant_screen.dart';
@@ -420,7 +421,12 @@ void main() {
   });
 
   testWidgets('52 settings company', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.companyOwner, const SettingsCompanyScreen());
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const SettingsCompanyScreen(),
+      email: 'owner@company.com',
+    );
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/52-settings-company.png'),
@@ -436,7 +442,12 @@ void main() {
   });
 
   testWidgets('54 settings roles', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.companyOwner, const SettingsRolesScreen());
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const SettingsRolesScreen(),
+      email: 'owner@company.com',
+    );
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/54-settings-roles.png'),
@@ -508,7 +519,12 @@ void main() {
   });
 
   testWidgets('62 settings billing', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.companyOwner, const SettingsBillingScreen());
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const SettingsBillingScreen(),
+      email: 'owner@company.com',
+    );
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/62-settings-billing.png'),
@@ -645,6 +661,25 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/77-customer-history.png'),
     );
+  });
+
+  testWidgets('team manager is kept out of the plan and the roles grid', (
+    WidgetTester tester,
+  ) async {
+    await pumpRole(tester, AppRole.teamManager, const SettingsBillingScreen());
+    expect(find.byType(NotAllowedScreen), findsOneWidget);
+
+    await pumpRole(tester, AppRole.teamManager, const SettingsRolesScreen());
+    expect(find.byType(NotAllowedScreen), findsOneWidget);
+  });
+
+  testWidgets('settings hub hides the owner-only sections from a manager', (
+    WidgetTester tester,
+  ) async {
+    await pumpRole(tester, AppRole.teamManager, const SettingsCompanyScreen());
+    expect(find.text(AppStrings.settingsStaff), findsOneWidget);
+    expect(find.text(AppStrings.settingsBilling), findsNothing);
+    expect(find.text(AppStrings.settingsRoles), findsNothing);
   });
 }
 

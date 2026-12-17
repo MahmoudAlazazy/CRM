@@ -106,9 +106,13 @@ class _SettingsRolesScreenState extends State<SettingsRolesScreen> {
                                   SizedBox(
                                     width: 62,
                                     child: GestureDetector(
-                                      onTap: () => setState(
-                                        () => _values[i][j] = !_values[i][j],
-                                      ),
+                                      // حزمة صاحب الشركة ثابتة: العمود للعرض بس.
+                                      onTap: j == 0
+                                          ? null
+                                          : () => setState(
+                                              () => _values[i][j] =
+                                                  !_values[i][j],
+                                            ),
                                       child: Icon(
                                         _values[i][j]
                                             ? Icons.check_circle_rounded

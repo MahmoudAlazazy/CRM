@@ -120,15 +120,15 @@ extension AppScreenPermission on AppScreen {
     AppScreen.consoleSignups => AppPermission.systemConsoleView,
     AppScreen.settingsCompany ||
     AppScreen.settingsStaff ||
-    AppScreen.settingsRoles ||
     AppScreen.settingsChannels ||
     AppScreen.settingsRouting ||
     AppScreen.settingsStages ||
     AppScreen.settingsFields ||
     AppScreen.settingsReplies ||
     AppScreen.settingsNotifications ||
-    AppScreen.settingsAudit ||
-    AppScreen.settingsBilling => AppPermission.settingsManage,
+    AppScreen.settingsAudit => AppPermission.companySettingsManage,
+    AppScreen.settingsRoles => AppPermission.teamRolesManage,
+    AppScreen.settingsBilling => AppPermission.billingView,
     AppScreen.reportFunnel ||
     AppScreen.reportSources ||
     AppScreen.reportConversations ||

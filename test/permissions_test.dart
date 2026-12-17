@@ -14,7 +14,7 @@ void main() {
       expect(role.can(AppPermission.conversationsReply), isTrue);
       expect(role.can(AppPermission.conversationsChangeStage), isFalse);
       expect(role.can(AppPermission.dashboardView), isFalse);
-      expect(role.can(AppPermission.settingsManage), isFalse);
+      expect(role.can(AppPermission.companySettingsManage), isFalse);
       expect(role.can(AppPermission.systemConsoleView), isFalse);
       expect(role.permissions.length, 7);
     });
@@ -40,7 +40,16 @@ void main() {
     test('company owner adds the setup flow', () {
       const AppRole role = AppRole.companyOwner;
       expect(role.can(AppPermission.onboardingRun), isTrue);
-      expect(role.permissions.length, 20);
+      expect(role.can(AppPermission.billingView), isTrue);
+      expect(role.can(AppPermission.teamRolesManage), isTrue);
+      expect(role.permissions.length, 22);
+    });
+
+    test('team manager runs the company settings, not the plan or the roles', () {
+      const AppRole role = AppRole.teamManager;
+      expect(role.can(AppPermission.companySettingsManage), isTrue);
+      expect(role.can(AppPermission.billingView), isFalse);
+      expect(role.can(AppPermission.teamRolesManage), isFalse);
     });
 
     test('system owner sees the console and no company data', () {
@@ -75,6 +84,22 @@ void main() {
       expect(
         AppScreen.employeeProfile.permission,
         AppPermission.staffProfileView,
+      );
+    });
+
+    test('settings split by who owns them', () {
+      expect(
+        AppScreen.settingsCompany.permission,
+        AppPermission.companySettingsManage,
+      );
+      expect(
+        AppScreen.settingsStages.permission,
+        AppPermission.companySettingsManage,
+      );
+      expect(AppScreen.settingsBilling.permission, AppPermission.billingView);
+      expect(
+        AppScreen.settingsRoles.permission,
+        AppPermission.teamRolesManage,
       );
     });
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -9,33 +10,78 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_settings_row.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../auth/domain/app_permission.dart';
+import '../../auth/presentation/session_controller.dart';
 
 /// Guide screen: الإعدادات — company details and the eleven settings sections.
 class SettingsCompanyScreen extends StatelessWidget {
   const SettingsCompanyScreen({super.key});
 
-  static const List<(IconData, String, String)>
-  _sections = <(IconData, String, String)>[
-    (Icons.business_outlined, AppStrings.settingsCompany, 'البيانات الأساسية'),
-    (Icons.groups_outlined, AppStrings.settingsStaff, 'المستخدمين والفرق'),
+  static const List<(IconData, AppScreen, String, String)>
+  _sections = <(IconData, AppScreen, String, String)>[
+    (
+      Icons.business_outlined,
+      AppScreen.settingsCompany,
+      AppStrings.settingsCompany,
+      'البيانات الأساسية',
+    ),
+    (
+      Icons.groups_outlined,
+      AppScreen.settingsStaff,
+      AppStrings.settingsStaff,
+      'المستخدمين والفرق',
+    ),
     (
       Icons.admin_panel_settings_outlined,
+      AppScreen.settingsRoles,
       AppStrings.settingsRoles,
       'مين يقدر يعمل إيه',
     ),
-    (Icons.link_rounded, AppStrings.settingsChannels, 'أرقام واتساب والقنوات'),
-    (Icons.alt_route_rounded, AppStrings.settingsRouting, 'توزيع الليدز'),
-    (Icons.view_kanban_outlined, AppStrings.settingsStages, 'مراحل العميل'),
-    (Icons.tune_rounded, AppStrings.settingsFields, 'حقول زيادة للعميل'),
-    (Icons.quickreply_outlined, AppStrings.settingsReplies, 'ردود وتاسكات'),
+    (
+      Icons.link_rounded,
+      AppScreen.settingsChannels,
+      AppStrings.settingsChannels,
+      'أرقام واتساب والقنوات',
+    ),
+    (
+      Icons.alt_route_rounded,
+      AppScreen.settingsRouting,
+      AppStrings.settingsRouting,
+      'توزيع الليدز',
+    ),
+    (
+      Icons.view_kanban_outlined,
+      AppScreen.settingsStages,
+      AppStrings.settingsStages,
+      'مراحل العميل',
+    ),
+    (
+      Icons.tune_rounded,
+      AppScreen.settingsFields,
+      AppStrings.settingsFields,
+      'حقول زيادة للعميل',
+    ),
+    (
+      Icons.quickreply_outlined,
+      AppScreen.settingsReplies,
+      AppStrings.settingsReplies,
+      'ردود وتاسكات',
+    ),
     (
       Icons.notifications_none_rounded,
+      AppScreen.settingsNotifications,
       AppStrings.settingsNotifications,
       'تنبيهات الفريق',
     ),
-    (Icons.history_rounded, AppStrings.settingsAudit, 'مين عمل إيه'),
+    (
+      Icons.history_rounded,
+      AppScreen.settingsAudit,
+      AppStrings.settingsAudit,
+      'مين عمل إيه',
+    ),
     (
       Icons.workspace_premium_outlined,
+      AppScreen.settingsBilling,
       AppStrings.settingsBilling,
       'الباقة والفواتير',
     ),
@@ -43,6 +89,13 @@ class SettingsCompanyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SessionController session = AppScope.sessionOf(context);
+    final List<(IconData, AppScreen, String, String)> sections = _sections
+        .where(((IconData, AppScreen, String, String) section) {
+          final AppPermission? needed = section.$2.permission;
+          return needed == null || session.can(needed);
+        })
+        .toList();
     return PermissionGate(
       screen: AppScreen.settingsCompany,
       child: Scaffold(
@@ -121,13 +174,13 @@ class SettingsCompanyScreen extends StatelessWidget {
                         children: <Widget>[
                           for (
                             int i = 0;
-                            i < _sections.length;
+                            i < sections.length;
                             i++
                           ) ...<Widget>[
                             AppSettingsRow(
-                              icon: _sections[i].$1,
-                              title: _sections[i].$2,
-                              subtitle: _sections[i].$3,
+                              icon: sections[i].$1,
+                              title: sections[i].$3,
+                              subtitle: sections[i].$4,
                               trailing: Icon(
                                 Icons.chevron_left_rounded,
                                 size: 18,
@@ -135,7 +188,7 @@ class SettingsCompanyScreen extends StatelessWidget {
                               ),
                               onTap: () {},
                             ),
-                            if (i != _sections.length - 1)
+                            if (i != sections.length - 1)
                               Divider(
                                 height: 1,
                                 thickness: 1,
