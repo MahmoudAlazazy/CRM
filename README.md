@@ -1,0 +1,89 @@
+# Sakna CRM
+
+A CRM for Arabic-speaking real-estate sales teams: leads, calls, unit matching, agenda, reports and team targets. Mobile app and web version share one design system.
+
+The screens below are the approved design. The Flutter app and the web version are being built from them.
+
+![Sakna CRM](design/web/10-home.png)
+
+## Mobile app screens (18)
+
+Eight onboarding screens and ten workspace screens, designed at 390×844, right-to-left Arabic.
+
+| # | Screen | File |
+|---|---|---|
+| 1 | Login | [`01-login.png`](design/mobile/01-login.png) |
+| 2 | Home | [`02-home.png`](design/mobile/02-home.png) |
+| 3 | Leads | [`03-leads.png`](design/mobile/03-leads.png) |
+| 4 | Lead detail | [`04-lead.png`](design/mobile/04-lead.png) |
+| 5 | Call result | [`05-call.png`](design/mobile/05-call.png) |
+| 6 | Unit matches | [`06-matches.png`](design/mobile/06-matches.png) |
+| 7 | Agenda | [`07-agenda.png`](design/mobile/07-agenda.png) |
+| 8 | Reports | [`08-reports.png`](design/mobile/08-reports.png) |
+| 9 | Notifications | [`09-notifications.png`](design/mobile/09-notifications.png) |
+| 10 | Account | [`10-account.png`](design/mobile/10-account.png) |
+| 11 | Create account | [`11-signup.png`](design/mobile/11-signup.png) |
+| 12 | Company details | [`12-company.png`](design/mobile/12-company.png) |
+| 13 | Industry | [`13-industry.png`](design/mobile/13-industry.png) |
+| 14 | Connect WhatsApp | [`14-whatsapp.png`](design/mobile/14-whatsapp.png) |
+| 15 | Team | [`15-team.png`](design/mobile/15-team.png) |
+| 16 | Goals | [`16-goals.png`](design/mobile/16-goals.png) |
+| 17 | Lead assignment | [`17-assignment.png`](design/mobile/17-assignment.png) |
+| 18 | Ready | [`18-ready.png`](design/mobile/18-ready.png) |
+
+<img src="design/mobile/01-login.png" width="170"> <img src="design/mobile/02-home.png" width="170"> <img src="design/mobile/03-leads.png" width="170"> <img src="design/mobile/04-lead.png" width="170"> <img src="design/mobile/05-call.png" width="170"> <img src="design/mobile/06-matches.png" width="170">
+<img src="design/mobile/07-agenda.png" width="170"> <img src="design/mobile/08-reports.png" width="170"> <img src="design/mobile/09-notifications.png" width="170"> <img src="design/mobile/10-account.png" width="170"> <img src="design/mobile/11-signup.png" width="170"> <img src="design/mobile/12-company.png" width="170">
+<img src="design/mobile/13-industry.png" width="170"> <img src="design/mobile/14-whatsapp.png" width="170"> <img src="design/mobile/15-team.png" width="170"> <img src="design/mobile/16-goals.png" width="170"> <img src="design/mobile/17-assignment.png" width="170"> <img src="design/mobile/18-ready.png" width="170">
+
+## Website screens (19)
+
+The same product on desktop, 1440×900, right-to-left Arabic. The layout is the only difference; every screen matches its mobile counterpart.
+
+| # | Screen | File |
+|---|---|---|
+| 1 | Login | [`01-login.png`](design/web/01-login.png) |
+| 2 | Create account | [`02-signup.png`](design/web/02-signup.png) |
+| 3 | Company details | [`03-company.png`](design/web/03-company.png) |
+| 4 | Industry | [`04-industry.png`](design/web/04-industry.png) |
+| 5 | Connect WhatsApp | [`05-whatsapp.png`](design/web/05-whatsapp.png) |
+| 6 | Lead assignment | [`06-assignment.png`](design/web/06-assignment.png) |
+| 7 | Goals | [`07-goals.png`](design/web/07-goals.png) |
+| 8 | Team | [`08-team.png`](design/web/08-team.png) |
+| 9 | Ready | [`09-ready.png`](design/web/09-ready.png) |
+| 10 | Home | [`10-home.png`](design/web/10-home.png) |
+| 11 | Leads | [`11-leads.png`](design/web/11-leads.png) |
+| 12 | Lead detail | [`12-lead.png`](design/web/12-lead.png) |
+| 13 | Call result | [`13-call-result.png`](design/web/13-call-result.png) |
+| 14 | Unit matches | [`14-matches.png`](design/web/14-matches.png) |
+| 15 | Agenda | [`15-agenda.png`](design/web/15-agenda.png) |
+| 16 | Reports | [`16-reports.png`](design/web/16-reports.png) |
+| 17 | Notifications | [`17-notifications.png`](design/web/17-notifications.png) |
+| 18 | Account | [`18-account.png`](design/web/18-account.png) |
+| 19 | Inbox | [`19-inbox.png`](design/web/19-inbox.png) |
+
+<img src="design/web/10-home.png" width="330"> <img src="design/web/11-leads.png" width="330"> <img src="design/web/12-lead.png" width="330">
+<img src="design/web/16-reports.png" width="330"> <img src="design/web/15-agenda.png" width="330"> <img src="design/web/19-inbox.png" width="330">
+
+## Design system
+
+| Token | Value | Use |
+|---|---|---|
+| Dark green | `#0B3122` | Sidebar, hero banners, headings on light |
+| Green | `#105A4B` | Primary buttons, active nav, progress fill |
+| Mint | `#EFFFFC` | Soft panels, avatars, icon tiles |
+| Gold | `#D5A749` | Accent marks, current-step highlight |
+| Background | `#F2F3F5` | Page canvas |
+| Surface | `#FFFFFF` | Cards and panels |
+| Ink | `#142C24` | Primary text |
+| Muted | `#52635D` | Secondary text and labels |
+
+16px card radius, 24px grid gap, 32px page margin. Mobile is 390×844; web is 1440×900 with a fixed right sidebar.
+
+## Status
+
+- Design: complete and approved, both mobile and web.
+- Flutter app: in progress.
+- Web version: in progress.
+- Backend: not started.
+
+All names, phone numbers, budgets and units in the screens are sample data for design review.
