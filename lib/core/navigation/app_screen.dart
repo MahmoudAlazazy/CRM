@@ -36,6 +36,8 @@ enum AppScreen {
   notifications,
   customerNotes,
   bookAppointment,
+  broadcast,
+  broadcastCompose,
   account,
 }
 
@@ -72,6 +74,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.notifications => AppPermission.dashboardView,
     AppScreen.customerNotes => AppPermission.conversationsView,
     AppScreen.bookAppointment => AppPermission.agendaManage,
+    AppScreen.broadcast ||
+    AppScreen.broadcastCompose => AppPermission.broadcastSend,
   };
 
   String get label => switch (this) {
@@ -106,6 +110,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.notifications => 'الإشعارات',
     AppScreen.customerNotes => 'ملاحظات العميل',
     AppScreen.bookAppointment => 'حجز معاينة',
+    AppScreen.broadcast => 'الرسائل الجماعية',
+    AppScreen.broadcastCompose => 'رسالة جديدة',
     AppScreen.account => 'حسابي',
   };
 }

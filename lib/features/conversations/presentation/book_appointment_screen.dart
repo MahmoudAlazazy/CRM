@@ -218,6 +218,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     AppCard(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       child: Column(
                         children: <Widget>[
                           _ToggleRow(
@@ -226,12 +227,14 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                             onChanged: (bool value) =>
                                 setState(() => _sendConfirmation = value),
                           ),
+                          const SizedBox(height: 12),
                           _ToggleRow(
                             label: AppStrings.bookingRemindDay,
                             value: _remindDayBefore,
                             onChanged: (bool value) =>
                                 setState(() => _remindDayBefore = value),
                           ),
+                          const SizedBox(height: 12),
                           _ToggleRow(
                             label: AppStrings.bookingRemindEmployee,
                             value: _remindEmployee,

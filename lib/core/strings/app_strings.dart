@@ -626,6 +626,63 @@ abstract final class AppStrings {
   static const String bookingSave = 'احجز المعاينة';
   static const String bookingSaved = 'المعاينة اتحجزت واتسجلت في المحادثة';
 
+  // ---------------------------------------------------------------------------
+  // الرسائل الجماعية
+  // ---------------------------------------------------------------------------
+  static const String broadcastTitle = 'الرسائل الجماعية';
+  static const String broadcastBody =
+      'رسايل بتتبعت لمجموعة عملاء مرة واحدة، زي عرض جديد أو دعوة.';
+  static const String broadcastNew = 'رسالة جديدة';
+  static const String broadcastScheduled = 'مجدولة';
+  static const String broadcastSending = 'بتتبعت';
+  static const String broadcastDone = 'خلصت';
+  static const String broadcastAudience = 'الجمهور';
+  static const String broadcastSent = 'اتبعتت';
+  static const String broadcastDelivered = 'وصلت';
+  static const String broadcastRead = 'اتقرت';
+  static const String broadcastReplies = 'ردود';
+  static const String broadcastComposeTitle = 'رسالة جديدة';
+  static const String broadcastStepAudience = 'الجمهور';
+  static const String broadcastStepMessage = 'الرسالة';
+  static const String broadcastStepSchedule = 'الميعاد';
+  static const String broadcastStepReview = 'المراجعة';
+  static const String broadcastStage = 'المرحلة';
+  static const String broadcastArea = 'المنطقة';
+  static const String broadcastLastContact = 'آخر تواصل';
+  static const String broadcastAny = 'أي حاجة';
+  static const String broadcastExcludeOptOut = 'استبعد اللي طلبوا إيقاف';
+  static const String broadcastExcludeNotInterested =
+      'استبعد اللي اتقفل معاهم مش مهتم';
+  static const String broadcastNext = 'الخطوة اللي بعدها';
+  static const String broadcastMessage = 'نص الرسالة';
+  static const String broadcastMessageHint = 'اكتب الرسالة اللي هتوصل للعميل';
+  static const String broadcastMessageEmpty = 'لسه مفيش رسالة';
+  static const String broadcastVarName = r'$الاسم';
+  static const String broadcastVarProject = r'$المشروع';
+  static const String broadcastAttach = 'ارفق صورة أو ملف';
+  static const String broadcastAttachmentDone = 'ملف مرفق';
+  static const String broadcastPreview = 'شكلها على واتساب';
+  static const String broadcastPreviewEmpty =
+      'الرسالة هتظهر هنا زي ما العميل هيشوفها.';
+  static const String broadcastWhen = 'تبعت إمتى';
+  static const String broadcastNow = 'دلوقتي';
+  static const String broadcastSender = 'من رقم';
+  static const String broadcastSenderHint = 'اختار الرقم';
+  static const String broadcastProtection = 'حماية الرقم من الحظر';
+  static const String broadcastProtectionBody =
+      'حد أقصى 60 رسالة في الساعة، وفواصل بين الرسايل.';
+  static const String broadcastFinishIn = 'هتخلص بعد';
+  static const String broadcastReviewAudience = 'الجمهور';
+  static const String broadcastReviewMessage = 'الرسالة';
+  static const String broadcastReviewSender = 'الرقم';
+  static const String broadcastReviewWhen = 'الميعاد';
+  static const String broadcastReviewProtection = 'الحماية';
+  static const String broadcastScheduleSend = 'جدولة الإرسال';
+  static const String broadcastScheduledToast =
+      'الحملة اتجدولت وهتظهر في القائمة';
+
+  static String broadcastAudienceCount(int count) => '$count عميل مطابق للشروط';
+
   static const String drawerSearch = 'ابحث عن عميل أو وحدة أو رسالة';
   static const String drawerLanguage = 'اللغة: العربية';
   static const String drawerRestart = 'ابدأ العرض من الأول';

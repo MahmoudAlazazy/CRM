@@ -18,6 +18,8 @@ import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/broadcast/presentation/broadcast_composer_screen.dart';
+import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
@@ -271,6 +273,26 @@ void main() {
       matchesGoldenFile('goldens/41-book-appointment.png'),
     );
   });
+
+  testWidgets('42 broadcast list', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.teamManager, const BroadcastListScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/42-broadcast-list.png'),
+    );
+  });
+
+  testWidgets('43 broadcast composer', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.teamManager,
+      const BroadcastComposerScreen(),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/43-broadcast-composer.png'),
+    );
+  });
 }
 
 const Project _demoProject = Project(
@@ -288,6 +310,13 @@ const Project _demoProject = Project(
 Widget _drawerDemo() {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
+    locale: const Locale('ar'),
+    supportedLocales: const <Locale>[Locale('ar')],
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
     theme: AppTheme.build(AppPalette.burgundy),
     home: Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
