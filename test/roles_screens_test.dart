@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/strings/app_strings.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
+import 'package:sakna_crm/core/widgets/app_card.dart';
 import 'package:sakna_crm/core/widgets/app_side_drawer.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/core/theme/app_theme_controller.dart';
@@ -27,6 +28,7 @@ import 'package:sakna_crm/features/ai/presentation/ai_usage_screen.dart';
 import 'package:sakna_crm/features/automation/presentation/automation_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
+import 'package:sakna_crm/features/home/presentation/home_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
@@ -680,6 +682,55 @@ void main() {
     expect(find.text(AppStrings.settingsStaff), findsOneWidget);
     expect(find.text(AppStrings.settingsBilling), findsNothing);
     expect(find.text(AppStrings.settingsRoles), findsNothing);
+  });
+
+  testWidgets('every demo account opens its landing screen with data', (
+    WidgetTester tester,
+  ) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const HomeScreen(),
+      email: 'owner@company.com',
+    );
+    expect(find.byType(NotAllowedScreen), findsNothing);
+    expect(find.byType(AppCard), findsWidgets);
+
+    await pumpRole(
+      tester,
+      AppRole.teamManager,
+      const HomeScreen(),
+      email: 'manager@company.com',
+    );
+    expect(find.byType(NotAllowedScreen), findsNothing);
+    expect(find.byType(AppCard), findsWidgets);
+
+    await pumpRole(
+      tester,
+      AppRole.sales,
+      const TodayWorkScreen(),
+      email: 'sales@company.com',
+    );
+    expect(find.byType(NotAllowedScreen), findsNothing);
+    expect(find.byType(AppCard), findsWidgets);
+
+    await pumpRole(
+      tester,
+      AppRole.assistant,
+      const TodayWorkScreen(),
+      email: 'assistant@company.com',
+    );
+    expect(find.byType(NotAllowedScreen), findsNothing);
+    expect(find.byType(AppCard), findsWidgets);
+
+    await pumpRole(
+      tester,
+      AppRole.systemOwner,
+      const ConsoleCompaniesScreen(),
+      email: 'system@instinct.com',
+    );
+    expect(find.byType(NotAllowedScreen), findsNothing);
+    expect(find.textContaining('سكنا'), findsWidgets);
   });
 }
 

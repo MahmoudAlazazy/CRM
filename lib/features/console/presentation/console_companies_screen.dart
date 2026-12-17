@@ -10,6 +10,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../account/presentation/account_screen.dart';
 import '../data/mock_console_data.dart';
 import '../domain/subscriber.dart';
 
@@ -41,7 +42,21 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
             headline: AppStrings.consoleTitle,
             description: AppStrings.consoleBody,
             leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+            // The console is the system owner's landing screen, so there is
+            // nothing to pop on a fresh sign-in: send them to their profile
+            // instead of leaving the button dead.
+            onLeading: () {
+              final NavigatorState navigator = Navigator.of(context);
+              if (navigator.canPop()) {
+                navigator.pop();
+                return;
+              }
+              navigator.push(
+                MaterialPageRoute<void>(
+                  builder: (BuildContext _) => const AccountScreen(),
+                ),
+              );
+            },
             ),
             Expanded(
               child: SingleChildScrollView(

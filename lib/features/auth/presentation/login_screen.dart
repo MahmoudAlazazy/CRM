@@ -6,11 +6,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/building_pattern.dart';
-import '../../home/presentation/home_screen.dart';
 import '../../onboarding/presentation/register_screen.dart';
-import '../../today/presentation/today_work_screen.dart';
-import '../domain/app_permission.dart';
 import '../presentation/session_controller.dart';
+import 'landing_screen.dart';
 import 'widgets/login_form.dart';
 
 /// Screen 1: sign in.
@@ -45,11 +43,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _openHome(BuildContext context) {
     final SessionController session = AppScope.sessionOf(context);
-    final Widget landing = session.can(AppPermission.dashboardView)
-        ? const HomeScreen()
-        : const TodayWorkScreen();
-    Navigator.of(context)
-        .pushReplacement(MaterialPageRoute<void>(builder: (_) => landing));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => landingScreenFor(session.session),
+      ),
+    );
   }
 
   @override
