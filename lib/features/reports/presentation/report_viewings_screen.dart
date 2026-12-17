@@ -30,8 +30,9 @@ class ReportViewingsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
+              barTitle: AppStrings.reportsBarTitle,
               eyebrow: AppStrings.reportsEyebrow,
-              headline: AppStrings.reportViewings,
+              headline: AppStrings.reportViewingsHeadline,
               description: AppStrings.reportViewingsBody,
               leadingIcon: Icons.chevron_left_rounded,
               onLeading: () => Navigator.of(context).maybePop(),

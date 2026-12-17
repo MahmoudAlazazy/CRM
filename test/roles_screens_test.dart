@@ -163,7 +163,15 @@ void main() {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            home: ScreenshotFrame(darkStatusBar: true, child: screen),
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(390, 844),
+                padding: EdgeInsets.only(top: 47, bottom: 34),
+                devicePixelRatio: 1,
+                textScaler: TextScaler.noScaling,
+              ),
+              child: ScreenshotFrame(darkStatusBar: true, child: screen),
+            ),
           ),
         ),
       ),

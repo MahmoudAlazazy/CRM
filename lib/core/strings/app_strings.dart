@@ -893,7 +893,8 @@ abstract final class AppStrings {
     'القناة',
   ];
   static const String reportExport = 'تصدير';
-  static const String reportsEyebrow = 'التقارير';
+  static const String reportsEyebrow = 'تحليل الأداء';
+  static const String reportsBarTitle = 'التقارير';
   static const String reportMonth = 'نوفمبر';
   static const String reportFunnel = 'تقرير المراحل';
   static const String reportFunnelBody =
@@ -980,6 +981,7 @@ abstract final class AppStrings {
   static String reportLossCount(int count) => '$count عميل';
 
   static const String reportViewings = 'تقرير المعاينات';
+  static const String reportViewingsHeadline = 'المعاينات';
   static const String reportViewingsBody =
       'اتحجز كام معاينة، وحصل منهم كام، وكام عميل ما جاش، ونسبة اللي دخلوا تفاوض بعد المعاينة.';
   static const String reportViewingsTotals = 'المعاينات';
