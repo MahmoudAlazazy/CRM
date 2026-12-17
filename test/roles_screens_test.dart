@@ -5,7 +5,9 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
+import 'package:sakna_crm/core/strings/app_strings.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
+import 'package:sakna_crm/core/widgets/app_side_drawer.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/core/theme/app_theme_controller.dart';
 import 'package:sakna_crm/core/theme/app_theme_scope.dart';
@@ -231,6 +233,18 @@ void main() {
       matchesGoldenFile('goldens/38-notifications.png'),
     );
   });
+
+  testWidgets('39 side drawer', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_drawerDemo());
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/39-side-drawer.png'),
+    );
+  });
 }
 
 const Project _demoProject = Project(
@@ -244,3 +258,88 @@ const Project _demoProject = Project(
   reservedUnits: 6,
   soldUnits: 30,
 );
+
+Widget _drawerDemo() {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.build(AppPalette.burgundy),
+    home: Scaffold(
+      backgroundColor: const Color(0xFFFFFFFF),
+      body: Row(
+        children: <Widget>[
+          SizedBox(
+            width: 304,
+            child: AppSideDrawer(
+              userName: 'هالة سعيد',
+              userRole: 'مدير فريق',
+              groups: <DrawerGroup>[
+                DrawerGroup(
+                  title: AppStrings.drawerGroupDaily,
+                  links: <DrawerLink>[
+                    DrawerLink(
+                      label: AppStrings.todayTitle,
+                      icon: Icons.home_outlined,
+                      badge: 4,
+                    ),
+                    DrawerLink(
+                      label: AppStrings.conversationsTitle,
+                      icon: Icons.chat_bubble_outline_rounded,
+                      badge: 3,
+                    ),
+                    DrawerLink(
+                      label: AppStrings.agendaTitle,
+                      icon: Icons.event_outlined,
+                    ),
+                  ],
+                ),
+                DrawerGroup(
+                  title: AppStrings.drawerGroupProperty,
+                  links: <DrawerLink>[
+                    DrawerLink(
+                      label: AppStrings.projectsTitle,
+                      icon: Icons.apartment_outlined,
+                    ),
+                    DrawerLink(
+                      label: AppStrings.navLeads,
+                      icon: Icons.people_outline_rounded,
+                    ),
+                  ],
+                ),
+                DrawerGroup(
+                  title: AppStrings.drawerGroupGrowth,
+                  links: <DrawerLink>[
+                    DrawerLink(
+                      label: 'الرسائل الجماعية',
+                      icon: Icons.campaign_outlined,
+                    ),
+                    DrawerLink(
+                      label: 'الأوتوميشن',
+                      icon: Icons.bolt_outlined,
+                    ),
+                    DrawerLink(
+                      label: 'الذكاء الاصطناعي',
+                      icon: Icons.auto_awesome_outlined,
+                    ),
+                  ],
+                ),
+                DrawerGroup(
+                  title: AppStrings.drawerGroupSystem,
+                  links: <DrawerLink>[
+                    DrawerLink(
+                      label: AppStrings.navReports,
+                      icon: Icons.bar_chart_outlined,
+                    ),
+                    DrawerLink(
+                      label: 'الإعدادات',
+                      icon: Icons.settings_outlined,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

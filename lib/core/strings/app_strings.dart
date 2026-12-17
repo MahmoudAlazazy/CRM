@@ -605,6 +605,14 @@ abstract final class AppStrings {
   static const String notificationsMarkAll = 'علّم الكل كمقروء';
   static const String notificationsAllRead = 'كل الإشعارات اتقرت.';
 
+  static const String drawerSearch = 'ابحث عن عميل أو وحدة أو رسالة';
+  static const String drawerLanguage = 'اللغة: العربية';
+  static const String drawerRestart = 'ابدأ العرض من الأول';
+  static const String drawerGroupDaily = 'الشغل اليومي';
+  static const String drawerGroupProperty = 'العقارات';
+  static const String drawerGroupGrowth = 'النمو والذكاء';
+  static const String drawerGroupSystem = 'النظام';
+
   static String notificationsUnread(int count) => count == 1
       ? 'عندك إشعار واحد مش مقروء.'
       : 'عندك ${ArabicDigits.of(count)} إشعارات مش مقروءة.';
