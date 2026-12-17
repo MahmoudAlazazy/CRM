@@ -2,30 +2,40 @@
 
 A CRM for Arabic-speaking real-estate sales teams: leads, calls, unit matching, agenda, reports and team targets. This repository covers the mobile app.
 
-The screens below are the approved design. The Flutter app is being built from them.
+The screens below are the approved design. The Flutter app is being built from them and the CRM guide.
 
 ![Sakna CRM](design/mobile/10-home.png)
 
 ## App screens (built so far)
 
-Rendered from the Flutter app at 390×844. This is the implementation, not the design; the design gallery below is the approved reference.
+19 screens built and rendered from the Flutter app at 390x844, right-to-left Arabic. These are the implementation; the design galleries further down are the approved reference.
 
 | # | Screen | File |
 |---|---|---|
-| 1 | Login | [`01-login.png`](app/screens/01-login.png) |
-| 2 | Home | [`02-home.png`](app/screens/02-home.png) |
-| 3 | Leads | [`03-leads.png`](app/screens/03-leads.png) |
-| 4 | Lead profile | [`04-lead-profile.png`](app/screens/04-lead-profile.png) |
-| 5 | Call result | [`05-call-result.png`](app/screens/05-call-result.png) |
-| 6 | Conversations | [`06-conversations.png`](app/screens/06-conversations.png) |
-| 7 | Conversation | [`07-chat.png`](app/screens/07-chat.png) |
-| 8 | Change stage | [`08-change-stage.png`](app/screens/08-change-stage.png) |
-| 9 | Assign and add assistant | [`09-assign.png`](app/screens/09-assign.png) |
-| 10 | Lead card | [`10-lead-card.png`](app/screens/10-lead-card.png) |
-| 11 | Loss reason | [`11-loss-reason.png`](app/screens/11-loss-reason.png) |
+| 1 | Register | [`01-register.png`](app/screens/01-register.png) |
+| 2 | Company details | [`02-company.png`](app/screens/02-company.png) |
+| 3 | Industry | [`03-industry.png`](app/screens/03-industry.png) |
+| 4 | Connect WhatsApp | [`04-whatsapp.png`](app/screens/04-whatsapp.png) |
+| 5 | Team | [`05-team.png`](app/screens/05-team.png) |
+| 6 | Lead assignment | [`06-assignment.png`](app/screens/06-assignment.png) |
+| 7 | Ready | [`07-ready.png`](app/screens/07-ready.png) |
+| 8 | Login | [`08-login.png`](app/screens/08-login.png) |
+| 9 | Home | [`09-home.png`](app/screens/09-home.png) |
+| 10 | Leads | [`10-leads.png`](app/screens/10-leads.png) |
+| 11 | Lead profile | [`11-lead-profile.png`](app/screens/11-lead-profile.png) |
+| 12 | Call result | [`12-call-result.png`](app/screens/12-call-result.png) |
+| 13 | Conversations | [`13-conversations.png`](app/screens/13-conversations.png) |
+| 14 | Conversation | [`14-chat.png`](app/screens/14-chat.png) |
+| 15 | Change stage | [`15-change-stage.png`](app/screens/15-change-stage.png) |
+| 16 | Assign and add assistant | [`16-assign.png`](app/screens/16-assign.png) |
+| 17 | Pipeline board | [`17-pipeline.png`](app/screens/17-pipeline.png) |
+| 18 | Lead card | [`18-lead-card.png`](app/screens/18-lead-card.png) |
+| 19 | Loss reason | [`19-loss-reason.png`](app/screens/19-loss-reason.png) |
 
-<img src="app/screens/01-login.png" width="170"> <img src="app/screens/02-home.png" width="170"> <img src="app/screens/03-leads.png" width="170"> <img src="app/screens/04-lead-profile.png" width="170"> <img src="app/screens/05-call-result.png" width="170"> <img src="app/screens/06-conversations.png" width="170">
-<img src="app/screens/07-chat.png" width="170"> <img src="app/screens/08-change-stage.png" width="170"> <img src="app/screens/09-assign.png" width="170"> <img src="app/screens/10-lead-card.png" width="170"> <img src="app/screens/11-loss-reason.png" width="170">
+<img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-assignment.png" width="170">
+<img src="app/screens/07-ready.png" width="170"> <img src="app/screens/08-login.png" width="170"> <img src="app/screens/09-home.png" width="170"> <img src="app/screens/10-leads.png" width="170"> <img src="app/screens/11-lead-profile.png" width="170"> <img src="app/screens/12-call-result.png" width="170">
+<img src="app/screens/13-conversations.png" width="170"> <img src="app/screens/14-chat.png" width="170"> <img src="app/screens/15-change-stage.png" width="170"> <img src="app/screens/16-assign.png" width="170"> <img src="app/screens/17-pipeline.png" width="170"> <img src="app/screens/18-lead-card.png" width="170">
+<img src="app/screens/19-loss-reason.png" width="170"> 
 
 ## Mobile app screens (18)
 
@@ -78,27 +88,26 @@ The first screens of the conversations group, on the same design system.
 
 <img src="design/mobile/conversations/01-conversations.png" width="170"> <img src="design/mobile/conversations/02-chat.png" width="170"> <img src="design/mobile/conversations/03-change-stage.png" width="170"> <img src="design/mobile/conversations/04-assign.png" width="170">
 
-## What is still to design
+## What is still to build
 
-The full mobile screen inventory is based on the system guide. The group counts below describe all 92 screens/views, including the 22 already designed in the galleries above. That leaves 70 screens/views still to design. Coverage against the written specification is audited separately and kept outside this repository.
+The screen inventory comes from the CRM guide, which describes 71 screens one by one. 17 are built; 54 remain.
 
-| Group | Screens/views |
-|---|---:|
-| Sign-in and setup | 10 |
-| Structure and navigation | 4 |
-| Home and tasks | 3 |
-| Conversations | 11 |
-| Customers | 6 |
-| Stages | 3 |
-| Agenda | 3 |
-| Projects and units | 4 |
-| Campaigns | 6 |
-| Automation | 2 |
-| AI | 4 |
-| Reports | 16 |
-| Settings | 11 |
-| Administration and owner dashboard | 9 |
-| **Total** | **92** |
+| Group | Screens | Built | Remaining |
+|---|---:|---:|---:|
+| Sign-in and setup | 7 | 7 | 0 |
+| Structure and navigation | 4 | 1 | 3 |
+| Conversations | 12 | 5 | 7 |
+| Customers | 3 | 2 | 1 |
+| Stages | 2 | 2 | 0 |
+| Agenda | 2 | 0 | 2 |
+| Projects and units | 3 | 0 | 3 |
+| Bulk messaging | 5 | 0 | 5 |
+| Automation | 1 | 0 | 1 |
+| AI | 4 | 0 | 4 |
+| Reports | 14 | 0 | 14 |
+| Settings | 11 | 0 | 11 |
+| Owner console | 3 | 0 | 3 |
+| **Total** | **71** | **17** | **54** |
 
 ## Design system
 
@@ -117,7 +126,7 @@ The full mobile screen inventory is based on the system guide. The group counts 
 
 ## Status
 
-- Design: 22 of 92 mobile screens are designed; they are not the full mobile map.
+- Build: 17 of 71 screens from the CRM guide are built and rendering.
 - Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
 - Flutter app: in progress.
 - Backend: not started.
