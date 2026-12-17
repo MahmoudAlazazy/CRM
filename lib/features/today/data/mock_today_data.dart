@@ -10,8 +10,7 @@ abstract final class MockTodayData {
     replySeconds: 135,
     teamRank: 2,
     teamSize: 6,
-    managerMessage:
-        'ركّز النهارده على الليدز اللي مستنية رد، وبعدها ابعتلي ملخص المعاينات.',
+    managerMessage: 'ركّز النهارده على الليدز اللي مستنية رد، وبعدها ابعتلي ملخص المعاينات.',
     managerName: 'هالة سعيد · مدير المبيعات',
     tasks: <TodayTask>[
       TodayTask(

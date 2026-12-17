@@ -11,6 +11,11 @@ import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/projects/data/mock_projects_repository.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_projects.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_unit_matches.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_units.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/send_unit_match.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/set_role.dart';
@@ -76,6 +81,10 @@ void main() {
           getTodayWork: GetTodayWork(MockTodayRepository()),
           getAgenda: GetAgenda(MockAgendaRepository()),
           createAppointment: CreateAppointment(MockAgendaRepository()),
+          getProjects: GetProjects(MockProjectsRepository()),
+          getUnits: GetUnits(MockProjectsRepository()),
+          getUnitMatches: GetUnitMatches(MockProjectsRepository()),
+          sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

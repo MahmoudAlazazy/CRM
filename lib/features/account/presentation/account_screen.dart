@@ -85,9 +85,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             style: AppTypography.sectionTitle,
                           ),
                           const SizedBox(height: 8),
-                          AppCard(
-                            child: const ThemeSwitcher(),
-                          ),
+                          AppCard(child: const ThemeSwitcher()),
                           const SizedBox(height: AppSpacing.md),
                           Text(
                             AppStrings.accountRoleDemo,

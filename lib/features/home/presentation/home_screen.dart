@@ -130,10 +130,7 @@ class _ActivitySectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Text(
-          AppStrings.lastActivityTitle,
-          style: AppTypography.sectionTitle,
-        ),
+        Text(AppStrings.lastActivityTitle, style: AppTypography.sectionTitle),
         const Spacer(),
         Text(
           AppStrings.notificationsLink,
@@ -143,11 +140,7 @@ class _ActivitySectionHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 2),
-        Icon(
-          Icons.chevron_left_rounded,
-          size: 18,
-          color: AppColors.secondary,
-        ),
+        Icon(Icons.chevron_left_rounded, size: 18, color: AppColors.secondary),
       ],
     );
   }

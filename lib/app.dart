@@ -29,10 +29,10 @@ class SaknaApp extends StatelessWidget {
           locale: const Locale('ar'),
           supportedLocales: const <Locale>[Locale('ar')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           home: const LoginScreen(),
         );
       },

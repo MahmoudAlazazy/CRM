@@ -29,6 +29,9 @@ enum AppScreen {
   employeeProfile,
   agenda,
   addAppointment,
+  projects,
+  units,
+  unitMatch,
   account,
 }
 
@@ -46,18 +49,21 @@ extension AppScreenPermission on AppScreen {
     AppScreen.ready => AppPermission.onboardingRun,
     AppScreen.home => AppPermission.dashboardView,
     AppScreen.todayWork => AppPermission.todayView,
-    AppScreen.conversations || AppScreen.chat => AppPermission.conversationsView,
+    AppScreen.conversations ||
+    AppScreen.chat => AppPermission.conversationsView,
     AppScreen.changeStage => AppPermission.conversationsChangeStage,
     AppScreen.assign => AppPermission.conversationsAssign,
     AppScreen.leads ||
     AppScreen.leadProfile ||
     AppScreen.leadCard => AppPermission.leadsView,
-    AppScreen.callResult ||
-    AppScreen.lossReason => AppPermission.leadsEdit,
+    AppScreen.callResult || AppScreen.lossReason => AppPermission.leadsEdit,
     AppScreen.pipeline => AppPermission.pipelineView,
     AppScreen.employeeProfile => AppPermission.staffProfileView,
     AppScreen.agenda => AppPermission.agendaView,
     AppScreen.addAppointment => AppPermission.agendaManage,
+    AppScreen.projects ||
+    AppScreen.units ||
+    AppScreen.unitMatch => AppPermission.unitsView,
   };
 
   String get label => switch (this) {
@@ -85,6 +91,9 @@ extension AppScreenPermission on AppScreen {
     AppScreen.employeeProfile => 'بروفايل الموظف',
     AppScreen.agenda => 'الأجندة',
     AppScreen.addAppointment => 'إضافة ميعاد',
+    AppScreen.projects => 'المشاريع',
+    AppScreen.units => 'الوحدات',
+    AppScreen.unitMatch => 'مطابقة الوحدات',
     AppScreen.account => 'حسابي',
   };
 }

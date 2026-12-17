@@ -15,9 +15,7 @@ class TodayStats {
   factory TodayStats.from(List<TodayTask> tasks) => TodayStats(
     total: tasks.length,
     done: tasks.where((TodayTask task) => task.isDone).length,
-    late: tasks
-        .where((TodayTask task) => task.isLate && !task.isDone)
-        .length,
+    late: tasks.where((TodayTask task) => task.isLate && !task.isDone).length,
     viewings: tasks
         .where((TodayTask task) => task.kind == TodayTaskKind.viewing)
         .length,

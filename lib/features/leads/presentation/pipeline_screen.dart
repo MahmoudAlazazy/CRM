@@ -123,74 +123,75 @@ class _PipelineScreenState extends State<PipelineScreen> {
     return PermissionGate(
       screen: AppScreen.pipeline,
       child: Scaffold(
-      backgroundColor: AppColors.background,
-      body: Column(
-        children: <Widget>[
-          AppTopBar(
-            title: AppStrings.pipelineTitle,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
-            trailingIcon: Icons.view_list_rounded,
-            onTrailing: () => Navigator.of(context).maybePop(),
-          ),
-          Expanded(
-            child: FutureBuilder<List<PipelineColumn>>(
-              future: _columns,
-              builder:
-                  (
-                    BuildContext context,
-                    AsyncSnapshot<List<PipelineColumn>> snapshot,
-                  ) {
-                    final List<PipelineColumn>? data = snapshot.data;
-                    if (data == null) {
-                      return Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.secondary,
+        backgroundColor: AppColors.background,
+        body: Column(
+          children: <Widget>[
+            AppTopBar(
+              title: AppStrings.pipelineTitle,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
+              trailingIcon: Icons.view_list_rounded,
+              onTrailing: () => Navigator.of(context).maybePop(),
+            ),
+            Expanded(
+              child: FutureBuilder<List<PipelineColumn>>(
+                future: _columns,
+                builder:
+                    (
+                      BuildContext context,
+                      AsyncSnapshot<List<PipelineColumn>> snapshot,
+                    ) {
+                      final List<PipelineColumn>? data = snapshot.data;
+                      if (data == null) {
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.secondary,
+                          ),
+                        );
+                      }
+                      final List<PipelineColumn> columns = _apply(data);
+                      final List<String> stages = columns
+                          .map((PipelineColumn column) => column.stage)
+                          .toList();
+                      return ListView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.page,
+                          AppSpacing.sm,
+                          AppSpacing.page,
+                          AppSpacing.lg,
                         ),
-                      );
-                    }
-                    final List<PipelineColumn> columns = _apply(data);
-                    final List<String> stages = columns
-                        .map((PipelineColumn column) => column.stage)
-                        .toList();
-                    return ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.page,
-                        AppSpacing.sm,
-                        AppSpacing.page,
-                        AppSpacing.lg,
-                      ),
-                      children: <Widget>[
-                        for (final PipelineColumn column in columns)
+                        children: <Widget>[
+                          for (final PipelineColumn column in columns)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                end: AppSpacing.sm,
+                              ),
+                              child: PipelineColumnView(
+                                column: column,
+                                onCardTap: (Lead lead) =>
+                                    _openCard(lead, stages),
+                              ),
+                            ),
                           Padding(
                             padding: const EdgeInsetsDirectional.only(
                               end: AppSpacing.sm,
                             ),
                             child: PipelineColumnView(
-                              column: column,
-                              onCardTap: (Lead lead) => _openCard(lead, stages),
+                              column: PipelineColumn(
+                                stage: AppStrings.lostStage,
+                                leads: _lost,
+                                totalValueLabel: '—',
+                              ),
                             ),
                           ),
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            end: AppSpacing.sm,
-                          ),
-                          child: PipelineColumnView(
-                            column: PipelineColumn(
-                              stage: AppStrings.lostStage,
-                              leads: _lost,
-                              totalValueLabel: '—',
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                        ],
+                      );
+                    },
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }

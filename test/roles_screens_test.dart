@@ -16,6 +16,15 @@ import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/projects/domain/project.dart';
+import 'package:sakna_crm/features/projects/presentation/projects_screen.dart';
+import 'package:sakna_crm/features/projects/presentation/unit_match_screen.dart';
+import 'package:sakna_crm/features/projects/presentation/units_screen.dart';
+import 'package:sakna_crm/features/projects/data/mock_projects_repository.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_projects.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_unit_matches.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/get_units.dart';
+import 'package:sakna_crm/features/projects/domain/usecases/send_unit_match.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/set_role.dart';
@@ -41,6 +50,14 @@ import 'package:sakna_crm/features/today/presentation/today_work_screen.dart';
 
 import 'support/load_fonts.dart';
 import 'support/screenshot_frame.dart';
+
+Future<void> pumpRoleForMeasure(WidgetTester tester, Widget screen) async {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(MaterialApp(home: screen));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(loadAppFonts);
@@ -83,6 +100,10 @@ void main() {
           getTodayWork: GetTodayWork(MockTodayRepository()),
           getAgenda: GetAgenda(MockAgendaRepository()),
           createAppointment: CreateAppointment(MockAgendaRepository()),
+          getProjects: GetProjects(MockProjectsRepository()),
+          getUnits: GetUnits(MockProjectsRepository()),
+          getUnitMatches: GetUnitMatches(MockProjectsRepository()),
+          sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
         ),
         child: AppThemeScope(
           controller: AppThemeController(initial: AppThemeId.burgundy),
@@ -165,4 +186,43 @@ void main() {
       matchesGoldenFile('goldens/29-add-appointment.png'),
     );
   });
+  testWidgets('34 projects', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.sales, const ProjectsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/34-projects.png'),
+    );
+  });
+
+  testWidgets('35 units', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.sales,
+      const UnitsScreen(project: _demoProject),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/35-units.png'),
+    );
+  });
+
+  testWidgets('36 unit match', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.sales, const UnitMatchScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/36-unit-match.png'),
+    );
+  });
 }
+
+const Project _demoProject = Project(
+  id: 'skana-1',
+  name: 'سكنا 1',
+  developer: 'سكنا للتطوير العقاري',
+  location: 'التجمع الخامس',
+  minPrice: 2450000,
+  totalUnits: 48,
+  availableUnits: 12,
+  reservedUnits: 6,
+  soldUnits: 30,
+);

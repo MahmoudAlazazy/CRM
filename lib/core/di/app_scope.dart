@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/agenda/domain/usecases/create_appointment.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
+import '../../features/projects/domain/usecases/get_projects.dart';
+import '../../features/projects/domain/usecases/get_unit_matches.dart';
+import '../../features/projects/domain/usecases/get_units.dart';
+import '../../features/projects/domain/usecases/send_unit_match.dart';
 import '../../features/conversations/domain/usecases/get_conversation_thread.dart';
 import '../../features/conversations/domain/usecases/get_conversations.dart';
 import '../../features/home/domain/usecases/get_home_overview.dart';
@@ -33,6 +37,10 @@ class AppDependencies {
     required this.getTodayWork,
     required this.getAgenda,
     required this.createAppointment,
+    required this.getProjects,
+    required this.getUnits,
+    required this.getUnitMatches,
+    required this.sendUnitMatch,
   });
 
   final GetHomeOverview getHomeOverview;
@@ -47,6 +55,10 @@ class AppDependencies {
   final GetTodayWork getTodayWork;
   final GetAgenda getAgenda;
   final CreateAppointment createAppointment;
+  final GetProjects getProjects;
+  final GetUnits getUnits;
+  final GetUnitMatches getUnitMatches;
+  final SendUnitMatch sendUnitMatch;
 }
 
 /// Provides the use cases and the active session down the widget tree.

@@ -16,22 +16,22 @@ class RolePicker extends StatelessWidget {
     final SessionController session = AppScope.sessionOf(context);
 
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: <Widget>[
-              for (final AppRole role in AppRole.values)
-                _RoleChip(
-                  label: role.label,
-                  isActive: role == session.role,
-                  onTap: () => session.switchRole(role),
-                ),
-            ],
-          ),
-        ],
-      );
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: <Widget>[
+            for (final AppRole role in AppRole.values)
+              _RoleChip(
+                label: role.label,
+                isActive: role == session.role,
+                onTap: () => session.switchRole(role),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 

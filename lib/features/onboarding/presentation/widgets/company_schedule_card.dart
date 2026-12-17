@@ -31,10 +31,7 @@ class CompanyScheduleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            AppStrings.companyScheduleTitle,
-            style: AppTypography.cardTitle,
-          ),
+          Text(AppStrings.companyScheduleTitle, style: AppTypography.cardTitle),
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

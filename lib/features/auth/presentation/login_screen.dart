@@ -48,9 +48,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final Widget landing = session.can(AppPermission.dashboardView)
         ? const HomeScreen()
         : const TodayWorkScreen();
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => landing),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute<void>(builder: (_) => landing));
   }
 
   @override

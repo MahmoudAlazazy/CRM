@@ -83,5 +83,4 @@ abstract final class AppColors {
   static Color get danger => _current.danger;
 
   static Color get dangerTint => _current.dangerTint;
-
 }

@@ -6,6 +6,11 @@ import 'core/di/app_scope.dart';
 import 'features/agenda/data/mock_agenda_repository.dart';
 import 'features/agenda/domain/usecases/create_appointment.dart';
 import 'features/agenda/domain/usecases/get_agenda.dart';
+import 'features/projects/data/mock_projects_repository.dart';
+import 'features/projects/domain/usecases/get_projects.dart';
+import 'features/projects/domain/usecases/get_unit_matches.dart';
+import 'features/projects/domain/usecases/get_units.dart';
+import 'features/projects/domain/usecases/send_unit_match.dart';
 import 'features/auth/data/mock_session_repository.dart';
 import 'features/auth/domain/usecases/get_session.dart';
 import 'features/auth/domain/usecases/set_role.dart';
@@ -51,6 +56,7 @@ void main() {
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
   const MockAgendaRepository agendaRepository = MockAgendaRepository();
+  const MockProjectsRepository projectsRepository = MockProjectsRepository();
   final MockSessionRepository sessionRepository = MockSessionRepository();
 
   final SessionController session = SessionController(
@@ -79,6 +85,10 @@ void main() {
           getTodayWork: GetTodayWork(todayRepository),
           getAgenda: GetAgenda(agendaRepository),
           createAppointment: CreateAppointment(agendaRepository),
+          getProjects: GetProjects(projectsRepository),
+          getUnits: GetUnits(projectsRepository),
+          getUnitMatches: GetUnitMatches(projectsRepository),
+          sendUnitMatch: SendUnitMatch(projectsRepository),
         ),
         child: const SaknaApp(),
       ),

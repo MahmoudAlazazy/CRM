@@ -42,9 +42,8 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
     setState(() {
       _tasks = _tasks!
           .map(
-            (TodayTask item) => item.id == task.id
-                ? item.copyWith(isDone: !item.isDone)
-                : item,
+            (TodayTask item) =>
+                item.id == task.id ? item.copyWith(isDone: !item.isDone) : item,
           )
           .toList();
     });
@@ -67,81 +66,82 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
     return PermissionGate(
       screen: AppScreen.todayWork,
       child: Scaffold(
-      backgroundColor: AppColors.background,
-      bottomNavigationBar: AppBottomNavBar(
-                tabs: navTabsFor(AppScope.sessionOf(context).session),
-                active: null),
-      body: FutureBuilder<TodayWork>(
-        future: _work,
-        builder: (BuildContext context, AsyncSnapshot<TodayWork> snap) {
-          final TodayWork? work = snap.data;
-          final List<TodayTask>? tasks = work == null
-              ? null
-              : (_tasks ??= work.tasks);
+        backgroundColor: AppColors.background,
+        bottomNavigationBar: AppBottomNavBar(
+          tabs: navTabsFor(AppScope.sessionOf(context).session),
+          active: null,
+        ),
+        body: FutureBuilder<TodayWork>(
+          future: _work,
+          builder: (BuildContext context, AsyncSnapshot<TodayWork> snap) {
+            final TodayWork? work = snap.data;
+            final List<TodayTask>? tasks = work == null
+                ? null
+                : (_tasks ??= work.tasks);
 
-          return SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      AppPageHero(
-                        eyebrow: AppStrings.todayEyebrow,
-                        title: AppStrings.todayTitle,
-                        subtitle: AppStrings.todaySubtitle,
-                        actions: <Widget>[
-                          AppRoundIconButton(
-                            icon: Icons.chevron_left_rounded,
-                            onPressed: () => Navigator.of(context).maybePop(),
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  AppPageHero(
+                    eyebrow: AppStrings.todayEyebrow,
+                    title: AppStrings.todayTitle,
+                    subtitle: AppStrings.todaySubtitle,
+                    actions: <Widget>[
+                      AppRoundIconButton(
+                        icon: Icons.chevron_left_rounded,
+                        onPressed: () => Navigator.of(context).maybePop(),
+                      ),
+                      AppRoundIconButton(
+                        icon: Icons.notifications_none_rounded,
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                  if (work == null || tasks == null)
+                    Padding(
+                      padding: EdgeInsets.all(AppSpacing.xxl),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.secondary,
+                        ),
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.page,
+                        AppSpacing.md,
+                        AppSpacing.page,
+                        AppSpacing.xl,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          TodayStatsRow(stats: TodayStats.from(tasks)),
+                          const SizedBox(height: AppSpacing.md),
+                          TodayFilterBar(
+                            selected: _filter,
+                            onSelect: (TodayTaskFilter filter) =>
+                                setState(() => _filter = filter),
                           ),
-                          AppRoundIconButton(
-                            icon: Icons.notifications_none_rounded,
-                            onPressed: () {},
+                          const SizedBox(height: 10),
+                          ..._taskList(tasks),
+                          const SizedBox(height: AppSpacing.md),
+                          TodayMonthCard(work: work),
+                          const SizedBox(height: AppSpacing.sm),
+                          TodayManagerCard(
+                            message: work.managerMessage,
+                            sender: work.managerName,
                           ),
                         ],
                       ),
-                      if (work == null || tasks == null)
-                        Padding(
-                          padding: EdgeInsets.all(AppSpacing.xxl),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                        )
-                      else
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.page,
-                            AppSpacing.md,
-                            AppSpacing.page,
-                            AppSpacing.xl,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              TodayStatsRow(stats: TodayStats.from(tasks)),
-                              const SizedBox(height: AppSpacing.md),
-                              TodayFilterBar(
-                                selected: _filter,
-                                onSelect: (TodayTaskFilter filter) =>
-                                    setState(() => _filter = filter),
-                              ),
-                              const SizedBox(height: 10),
-                              ..._taskList(tasks),
-                              const SizedBox(height: AppSpacing.md),
-                              TodayMonthCard(work: work),
-                              const SizedBox(height: AppSpacing.sm),
-                              TodayManagerCard(
-                                message: work.managerMessage,
-                                sender: work.managerName,
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-          );
-        },
-      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -40,72 +40,73 @@ class _EmployeeProfileScreenState extends State<EmployeeProfileScreen> {
     return PermissionGate(
       screen: AppScreen.employeeProfile,
       child: Scaffold(
-      backgroundColor: AppColors.background,
-      bottomNavigationBar: AppBottomNavBar(
-                tabs: navTabsFor(AppScope.sessionOf(context).session),
-                active: null),
-      body: FutureBuilder<EmployeeProfile>(
-        future: _profile,
-        builder: (BuildContext context, AsyncSnapshot<EmployeeProfile> snap) {
-          final EmployeeProfile? profile = snap.data;
+        backgroundColor: AppColors.background,
+        bottomNavigationBar: AppBottomNavBar(
+          tabs: navTabsFor(AppScope.sessionOf(context).session),
+          active: null,
+        ),
+        body: FutureBuilder<EmployeeProfile>(
+          future: _profile,
+          builder: (BuildContext context, AsyncSnapshot<EmployeeProfile> snap) {
+            final EmployeeProfile? profile = snap.data;
 
-          return SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      AppPageHero(
-                        eyebrow: AppStrings.staffEyebrow,
-                        title: AppStrings.staffProfileTitle,
-                        subtitle: AppStrings.staffSubtitle,
-                        actions: <Widget>[
-                          AppRoundIconButton(
-                            icon: Icons.chevron_left_rounded,
-                            onPressed: () => Navigator.of(context).maybePop(),
-                          ),
-                        ],
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  AppPageHero(
+                    eyebrow: AppStrings.staffEyebrow,
+                    title: AppStrings.staffProfileTitle,
+                    subtitle: AppStrings.staffSubtitle,
+                    actions: <Widget>[
+                      AppRoundIconButton(
+                        icon: Icons.chevron_left_rounded,
+                        onPressed: () => Navigator.of(context).maybePop(),
                       ),
-                      if (profile == null)
-                        Padding(
-                          padding: EdgeInsets.all(AppSpacing.xxl),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                        )
-                      else
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.page,
-                            AppSpacing.md,
-                            AppSpacing.page,
-                            AppSpacing.xl,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              EmployeeSummaryCard(profile: profile),
-                              const SizedBox(height: AppSpacing.sm),
-                              EmployeeStatsGrid(profile: profile),
-                              const SizedBox(height: AppSpacing.md),
-                              WorkTimeCard(profile: profile),
-                              const SizedBox(height: AppSpacing.sm),
-                              AttendanceLogCard(entries: profile.attendance),
-                              const SizedBox(height: AppSpacing.md),
-                              Text(
-                                AppStrings.staffActivity,
-                                style: AppTypography.sectionTitle,
-                              ),
-                              const SizedBox(height: 10),
-                              EmployeeActivityCard(actions: profile.actions),
-                            ],
-                          ),
-                        ),
                     ],
                   ),
-          );
-        },
-      ),
+                  if (profile == null)
+                    Padding(
+                      padding: EdgeInsets.all(AppSpacing.xxl),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.secondary,
+                        ),
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.page,
+                        AppSpacing.md,
+                        AppSpacing.page,
+                        AppSpacing.xl,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          EmployeeSummaryCard(profile: profile),
+                          const SizedBox(height: AppSpacing.sm),
+                          EmployeeStatsGrid(profile: profile),
+                          const SizedBox(height: AppSpacing.md),
+                          WorkTimeCard(profile: profile),
+                          const SizedBox(height: AppSpacing.sm),
+                          AttendanceLogCard(entries: profile.attendance),
+                          const SizedBox(height: AppSpacing.md),
+                          Text(
+                            AppStrings.staffActivity,
+                            style: AppTypography.sectionTitle,
+                          ),
+                          const SizedBox(height: 10),
+                          EmployeeActivityCard(actions: profile.actions),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

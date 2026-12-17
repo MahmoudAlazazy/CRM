@@ -97,8 +97,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
             ),
           ),
           AppBottomNavBar(
-                tabs: navTabsFor(AppScope.sessionOf(context).session),
-                active: AppNavTab.conversations),
+            tabs: navTabsFor(AppScope.sessionOf(context).session),
+            active: AppNavTab.conversations,
+          ),
         ],
       ),
     );

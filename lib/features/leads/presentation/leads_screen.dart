@@ -127,8 +127,8 @@ class _LeadsScreenState extends State<LeadsScreen> {
             ),
           ),
           AppBottomNavBar(
-                tabs: navTabsFor(AppScope.sessionOf(context).session),
-                active: AppNavTab.leads,
+            tabs: navTabsFor(AppScope.sessionOf(context).session),
+            active: AppNavTab.leads,
             onSelect: (AppNavTab tab) {
               if (tab == AppNavTab.home) {
                 Navigator.of(context).maybePop();

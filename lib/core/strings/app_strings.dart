@@ -518,4 +518,57 @@ abstract final class AppStrings {
     }
     return '${ArabicDigits.of(count)} مواعيد';
   }
+
+  // ---------------------------------------------------------------------------
+  // المشاريع والوحدات
+  // ---------------------------------------------------------------------------
+  static const String projectsTitle = 'المشاريع والوحدات';
+  static const String projectsSubtitle =
+      'كل المشاريع اللي الشركة بتبيعها في مكان واحد.';
+  static const String projectsEyebrow = 'العقارات';
+  static const String projectsImportExcel = 'استيراد من Excel';
+  static const String projectsNew = 'مشروع جديد';
+  static const String projectsMinPrice = 'أقل سعر';
+  static const String projectsAvailable = 'متاح';
+  static const String projectsReserved = 'محجوز';
+  static const String projectsSold = 'مباع';
+  static const String projectsSoldShare = 'اتباع من المشروع';
+  static const String unitsTitle = 'الوحدات';
+  static const String unitsFilterAll = 'الكل';
+  static const String unitsFilterAvailable = 'متاحة';
+  static const String unitsFilterReserved = 'محجوزة';
+  static const String unitsFilterSold = 'مباعة';
+  static const String unitsEmpty = 'مفيش وحدات بالحالة دي';
+  static const String unitFloor = 'الدور';
+  static const String unitArea = 'المساحة';
+  static const String unitPrice = 'السعر';
+  static const String unitDownPayment = 'المقدم';
+  static const String unitInstallment = 'التقسيط';
+  static const String unitMeter = 'م';
+  static const String unitYear = 'سنة';
+  static const String unitReservedBy = 'محجوزة لـ';
+  static const String matchTitle = 'مطابقة الوحدات مع عميل';
+  static const String matchEyebrow = 'مطابقة';
+  static const String matchSubtitle =
+      'اختار عميل والسيستم يرتب الوحدات اللي تناسبه.';
+  static const String matchCustomer = 'العميل';
+  static const String matchCustomerHint = 'اختار العميل';
+  static const String matchPercent = 'نسبة التطابق';
+  static const String matchSend = 'ابعتها للعميل';
+  static const String matchSent = 'اتبعتت';
+  static const String matchCompare = 'قارن الوحدات اللي اتبعتت';
+  static const String matchSentToast = 'الوحدة اتبعتت للعميل على واتساب';
+
+  /// "2,450,000 ج" — prices stay Western digits and grouped.
+  static String money(int value) {
+    final String digits = value.toString();
+    final StringBuffer out = StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) {
+        out.write(',');
+      }
+      out.write(digits[i]);
+    }
+    return '$out ج';
+  }
 }

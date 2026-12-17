@@ -42,81 +42,81 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
     return PermissionGate(
       screen: AppScreen.leadProfile,
       child: Scaffold(
-      backgroundColor: AppColors.background,
-      body: FutureBuilder<LeadProfile>(
-        future: _profile,
-        builder: (BuildContext context, AsyncSnapshot<LeadProfile> snapshot) {
-          final LeadProfile? profile = snapshot.data;
-          if (profile == null) {
-            return Center(
-              child: CircularProgressIndicator(color: AppColors.secondary),
-            );
-          }
+        backgroundColor: AppColors.background,
+        body: FutureBuilder<LeadProfile>(
+          future: _profile,
+          builder: (BuildContext context, AsyncSnapshot<LeadProfile> snapshot) {
+            final LeadProfile? profile = snapshot.data;
+            if (profile == null) {
+              return Center(
+                child: CircularProgressIndicator(color: AppColors.secondary),
+              );
+            }
 
-          return Column(
-            children: <Widget>[
-              AppTopBar(
-                title: AppStrings.leadProfileTitle,
-                leadingIcon: Icons.chevron_left_rounded,
-                onLeading: () => Navigator.of(context).maybePop(),
-                trailingIcon: Icons.notifications_none_rounded,
-                onTrailing: () {},
-                roundedBottom: false,
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      LeadProfileHero(profile: profile),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.page,
-                          15,
-                          AppSpacing.page,
-                          AppSpacing.lg,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            LeadActionsRow(
-                              onCall: () => showCallResultSheet(
-                                context,
-                                leadName: profile.lead.name,
+            return Column(
+              children: <Widget>[
+                AppTopBar(
+                  title: AppStrings.leadProfileTitle,
+                  leadingIcon: Icons.chevron_left_rounded,
+                  onLeading: () => Navigator.of(context).maybePop(),
+                  trailingIcon: Icons.notifications_none_rounded,
+                  onTrailing: () {},
+                  roundedBottom: false,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        LeadProfileHero(profile: profile),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.page,
+                            15,
+                            AppSpacing.page,
+                            AppSpacing.lg,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              LeadActionsRow(
+                                onCall: () => showCallResultSheet(
+                                  context,
+                                  leadName: profile.lead.name,
+                                ),
+                                onWhatsapp: () {},
+                                onTask: () {},
                               ),
-                              onWhatsapp: () {},
-                              onTask: () {},
-                            ),
-                            const SizedBox(height: 10),
-                            LeadInterestCard(facts: profile.facts),
-                            const SizedBox(height: 10),
-                            MatchingUnitsCard(
-                              summary: profile.matchingUnitsSummary,
-                              onTap: () {},
-                            ),
-                            const SizedBox(height: 10),
-                            ContactLogCard(entries: profile.contactLog),
-                          ],
+                              const SizedBox(height: 10),
+                              LeadInterestCard(facts: profile.facts),
+                              const SizedBox(height: 10),
+                              MatchingUnitsCard(
+                                summary: profile.matchingUnitsSummary,
+                                onTap: () {},
+                              ),
+                              const SizedBox(height: 10),
+                              ContactLogCard(entries: profile.contactLog),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              AppBottomNavBar(
-                tabs: navTabsFor(AppScope.sessionOf(context).session),
-                active: AppNavTab.leads,
-                onSelect: (AppNavTab tab) {
-                  if (tab == AppNavTab.home) {
-                    Navigator.of(context)
-                        .popUntil((Route<dynamic> route) => route.isFirst);
-                  }
-                },
-              ),
-            ],
-          );
-        },
-      ),
+                AppBottomNavBar(
+                  tabs: navTabsFor(AppScope.sessionOf(context).session),
+                  active: AppNavTab.leads,
+                  onSelect: (AppNavTab tab) {
+                    if (tab == AppNavTab.home) {
+                      Navigator.of(context)
+                          .popUntil((Route<dynamic> route) => route.isFirst);
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

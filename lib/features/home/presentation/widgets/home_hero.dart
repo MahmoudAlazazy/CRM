@@ -41,12 +41,7 @@ class HomeHero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const Row(
-                  children: <Widget>[
-                    _NotificationBell(),
-                    Spacer(),
-                  ],
-                ),
+                const Row(children: <Widget>[_NotificationBell(), Spacer()]),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   overview.dateLabel,
@@ -137,11 +132,7 @@ class _AgendaButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Icon(
-                Icons.event_rounded,
-                size: 17,
-                color: AppColors.secondary,
-              ),
+              Icon(Icons.event_rounded, size: 17, color: AppColors.secondary),
             ],
           ),
         ),

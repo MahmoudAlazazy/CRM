@@ -6,11 +6,7 @@ import '../theme/app_typography.dart';
 
 /// The Sakna mark: a domed building outline.
 class BrandMark extends StatelessWidget {
-  BrandMark({
-    this.size = 40,
-    this.color,
-    super.key,
-  });
+  BrandMark({this.size = 40, this.color, super.key});
 
   final double size;
   final Color? color;

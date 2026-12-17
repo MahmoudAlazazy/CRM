@@ -116,9 +116,7 @@ class _ThemeCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.caption.copyWith(
                   fontSize: 10.5,
-                  color: isActive
-                      ? AppColors.accent
-                      : palette.textSecondary,
+                  color: isActive ? AppColors.accent : palette.textSecondary,
                 ),
               ),
             ],

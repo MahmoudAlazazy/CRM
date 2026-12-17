@@ -78,7 +78,9 @@ class AppBottomNavBar extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _items
-              .where((_NavItem item) => tabs == null || tabs!.contains(item.tab))
+              .where(
+                (_NavItem item) => tabs == null || tabs!.contains(item.tab),
+              )
               .map(
                 (_NavItem item) => _NavButton(
                   item: item,
@@ -102,9 +104,7 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = isActive
-        ? AppColors.accent
-        : AppColors.textSecondary;
+    final Color color = isActive ? AppColors.accent : AppColors.textSecondary;
 
     return InkWell(
       onTap: onTap,

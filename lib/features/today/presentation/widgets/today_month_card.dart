@@ -95,15 +95,9 @@ class _Number extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            value,
-            style: AppTypography.metricSmall.copyWith(fontSize: 16),
-          ),
+          Text(value, style: AppTypography.metricSmall.copyWith(fontSize: 16)),
           const SizedBox(height: 1),
-          Text(
-            label,
-            style: AppTypography.caption.copyWith(fontSize: 10.5),
-          ),
+          Text(label, style: AppTypography.caption.copyWith(fontSize: 10.5)),
         ],
       ),
     );

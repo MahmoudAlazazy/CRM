@@ -9,10 +9,8 @@ class MockSessionRepository implements SessionRepository {
   DemoAccount? _account;
 
   @override
-  Future<Session> current() async => Session(
-    role: _account?.role ?? AppRole.sales,
-    account: _account,
-  );
+  Future<Session> current() async =>
+      Session(role: _account?.role ?? AppRole.sales, account: _account);
 
   @override
   Future<Session?> signIn(String email, String password) async {

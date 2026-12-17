@@ -58,7 +58,8 @@ class TodayFilterBar extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: <Widget>[
-          for (final TodayTaskFilter filter in TodayTaskFilter.values) ...<Widget>[
+          for (final TodayTaskFilter filter
+              in TodayTaskFilter.values) ...<Widget>[
             _FilterPill(
               label: filter.label,
               isActive: filter == selected,

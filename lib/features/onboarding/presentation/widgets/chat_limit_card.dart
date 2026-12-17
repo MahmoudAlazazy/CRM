@@ -18,10 +18,7 @@ class ChatLimitCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            AppStrings.assignmentChatsTitle,
-            style: AppTypography.cardTitle,
-          ),
+          Text(AppStrings.assignmentChatsTitle, style: AppTypography.cardTitle),
           const SizedBox(height: 10),
           AppTextField(
             label: AppStrings.assignmentChatsLabel,

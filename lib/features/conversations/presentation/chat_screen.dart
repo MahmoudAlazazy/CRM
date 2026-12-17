@@ -233,94 +233,97 @@ class _ChatScreenState extends State<ChatScreen> {
     return PermissionGate(
       screen: AppScreen.chat,
       child: Scaffold(
-      backgroundColor: AppColors.background,
-      body: Column(
-        children: <Widget>[
-          AppTopBar(
-            title: widget.conversation.leadName,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
-            trailingIcon: Icons.phone_in_talk_outlined,
-            onTrailing: () {},
-          ),
-          ChatActionBar(
-            stageLabel: _stage,
-            onStage: session.can(AppPermission.conversationsChangeStage)
-                ? _changeStage
-                : () => _blocked(AppScreen.changeStage),
-            onAssign: session.can(AppPermission.conversationsAssign)
-                ? () => _assign(isAssistant: false)
-                : () => _blocked(AppScreen.assign),
-            onAssistant: () => _assign(isAssistant: true),
-            onSnooze: _snooze,
-            onClose: _close,
-          ),
-          if (_snoozeLabel != null || _isClosed)
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.fromLTRB(
-                AppSpacing.page,
-                AppSpacing.xs,
-                AppSpacing.page,
-                0,
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              decoration: BoxDecoration(
-                color: _isClosed ? AppColors.neutralTint : AppColors.blueTint,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                _isClosed ? 'المحادثة مقفولة' : _snoozeLabel!,
-                style: AppTypography.captionStrong.copyWith(fontSize: 11),
-              ),
+        backgroundColor: AppColors.background,
+        body: Column(
+          children: <Widget>[
+            AppTopBar(
+              title: widget.conversation.leadName,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
+              trailingIcon: Icons.phone_in_talk_outlined,
+              onTrailing: () {},
             ),
-          Expanded(
-            child: FutureBuilder<ConversationThread>(
-              future: _thread,
-              builder:
-                  (
-                    BuildContext context,
-                    AsyncSnapshot<ConversationThread> snapshot,
-                  ) {
-                    final ConversationThread? thread = snapshot.data;
-                    if (thread == null) {
-                      return Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.secondary,
+            ChatActionBar(
+              stageLabel: _stage,
+              onStage: session.can(AppPermission.conversationsChangeStage)
+                  ? _changeStage
+                  : () => _blocked(AppScreen.changeStage),
+              onAssign: session.can(AppPermission.conversationsAssign)
+                  ? () => _assign(isAssistant: false)
+                  : () => _blocked(AppScreen.assign),
+              onAssistant: () => _assign(isAssistant: true),
+              onSnooze: _snooze,
+              onClose: _close,
+            ),
+            if (_snoozeLabel != null || _isClosed)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(
+                  AppSpacing.page,
+                  AppSpacing.xs,
+                  AppSpacing.page,
+                  0,
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: _isClosed ? AppColors.neutralTint : AppColors.blueTint,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  _isClosed ? 'المحادثة مقفولة' : _snoozeLabel!,
+                  style: AppTypography.captionStrong.copyWith(fontSize: 11),
+                ),
+              ),
+            Expanded(
+              child: FutureBuilder<ConversationThread>(
+                future: _thread,
+                builder:
+                    (
+                      BuildContext context,
+                      AsyncSnapshot<ConversationThread> snapshot,
+                    ) {
+                      final ConversationThread? thread = snapshot.data;
+                      if (thread == null) {
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.secondary,
+                          ),
+                        );
+                      }
+                      final List<ChatEntry> entries = <ChatEntry>[
+                        ...thread.entries,
+                        ..._added,
+                      ];
+                      return ListView(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.page,
+                          AppSpacing.xs,
+                          AppSpacing.page,
+                          AppSpacing.sm,
                         ),
+                        children: <Widget>[
+                          for (final ChatEntry entry in entries)
+                            ChatEntryBubble(entry: entry),
+                        ],
                       );
-                    }
-                    final List<ChatEntry> entries = <ChatEntry>[
-                      ...thread.entries,
-                      ..._added,
-                    ];
-                    return ListView(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.page,
-                        AppSpacing.xs,
-                        AppSpacing.page,
-                        AppSpacing.sm,
-                      ),
-                      children: <Widget>[
-                        for (final ChatEntry entry in entries)
-                          ChatEntryBubble(entry: entry),
-                      ],
-                    );
-                  },
+                    },
+              ),
             ),
-          ),
-          ChatComposer(
-            controller: _controller,
-            isNote: _isNote,
-            onModeChanged: (bool value) => setState(() => _isNote = value),
-            onSend: _send,
-            onSuggestReply: _suggestReply,
-            onSummarize: _summarize,
-            onCannedReplies: _pickCanned,
-            onAttach: () {},
-          ),
-        ],
-      ),
+            ChatComposer(
+              controller: _controller,
+              isNote: _isNote,
+              onModeChanged: (bool value) => setState(() => _isNote = value),
+              onSend: _send,
+              onSuggestReply: _suggestReply,
+              onSummarize: _summarize,
+              onCannedReplies: _pickCanned,
+              onAttach: () {},
+            ),
+          ],
+        ),
       ),
     );
   }

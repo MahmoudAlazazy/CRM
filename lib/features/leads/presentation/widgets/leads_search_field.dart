@@ -23,11 +23,7 @@ class LeadsSearchField extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(
-            Icons.search_rounded,
-            size: 20,
-            color: AppColors.secondary,
-          ),
+          Icon(Icons.search_rounded, size: 20, color: AppColors.secondary),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: TextField(
