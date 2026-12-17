@@ -787,4 +787,10 @@ abstract final class AppStrings {
       'الدخول كدعم بيحصل بموافقة الشركة وبيتسجل في سجل النشاط.';
   static const String consoleActivate = 'تفعيل الحساب';
   static const String consoleSuspend = 'إيقاف الحساب';
+
+  static const String consolePlansTitle = 'الباقات';
+  static const String consolePlansBody =
+      'الباقات اللي بنبيع بيها، وكل باقة فيها إيه، وكام شركة مشتركة فيها.';
+  static String consolePlanCompanies(int count) => '$count شركة';
+  static const String consolePlanPrice = 'السعر لسه بيتحدد';
 }

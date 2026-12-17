@@ -16,3 +16,16 @@ class Subscriber {
   final int numbers;
   final bool trial;
 }
+
+/// One plan the platform sells.
+class Plan {
+  const Plan({
+    required this.name,
+    required this.companies,
+    required this.features,
+  });
+
+  final String name;
+  final int companies;
+  final List<String> features;
+}

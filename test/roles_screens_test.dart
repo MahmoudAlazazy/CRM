@@ -26,6 +26,7 @@ import 'package:sakna_crm/features/ai/presentation/ai_usage_screen.dart';
 import 'package:sakna_crm/features/automation/presentation/automation_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
+import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
@@ -354,6 +355,19 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/49-console-companies.png'),
+    );
+  });
+
+  testWidgets('50 console plans', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.systemOwner,
+      const ConsolePlansScreen(),
+      switchRoleAfterSignIn: true,
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/50-console-plans.png'),
     );
   });
 }

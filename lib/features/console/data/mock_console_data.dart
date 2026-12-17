@@ -49,4 +49,37 @@ abstract final class MockConsoleData {
       trial: false,
     ),
   ];
+
+  static const List<Plan> plans = <Plan>[
+    Plan(
+      name: 'الأساسية',
+      companies: 14,
+      features: <String>[
+        'مستخدمين لـ 10',
+        'رقم واتساب واحد',
+        'العملاء والمحادثات',
+        'الأجندة والمعاينات',
+      ],
+    ),
+    Plan(
+      name: 'النمو',
+      companies: 19,
+      features: <String>[
+        'مستخدمين لـ 30',
+        '3 أرقام واتساب',
+        'الرسائل الجماعية والأوتوميشن',
+        'الرد الآلي ومساعد السيلز',
+      ],
+    ),
+    Plan(
+      name: 'المؤسسات',
+      companies: 5,
+      features: <String>[
+        'مستخدمين بلا حد',
+        'أرقام واتساب بلا حد',
+        'التقارير المتقدمة',
+        'دعم مخصص',
+      ],
+    ),
+  ];
 }
