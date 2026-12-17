@@ -832,4 +832,16 @@ abstract final class AppStrings {
   static const String settingsRolesBody =
       'كل دور يقدر يعمل إيه. اضغط على أي مربع عشان تدّي الصلاحية أو تشيلها.';
   static const String settingsNewRole = 'دور جديد';
+
+  static const String settingsChannelsBody =
+      'كل أرقام الواتساب المربوطة وحالة كل رقم.';
+  static const String settingsChannelConnected = 'متصل';
+  static const String settingsChannelBroken = 'فاصل';
+  static const String settingsChannelRescan = 'اعمل مسح الكود تاني';
+  static const String settingsChannelMore = 'قنوات تانية';
+  static const String settingsChannelFacebook = 'فيسبوك';
+  static const String settingsChannelInstagram = 'إنستجرام';
+  static const String settingsChannelWebForm = 'فورم الموقع';
+  static const String settingsChannelOfficial = 'الواتساب الرسمي';
+  static const String settingsChannelSoon = 'قريبًا';
 }

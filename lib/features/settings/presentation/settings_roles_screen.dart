@@ -28,7 +28,8 @@ class _SettingsRolesScreenState extends State<SettingsRolesScreen> {
 
   static const List<(String, List<bool>)> _permissions = <(String, List<bool>)>[
     ('يشوف كل العملاء', <bool>[true, true, false, false]),
-    ('يشوف عملائه بس', <bool>[true, true, true, true]),
+    ('يشوف عملاء فريقه', <bool>[true, true, true, false]),
+    ('يشوف عملائه بس', <bool>[false, false, false, true]),
     ('يشوف رقم العميل', <bool>[true, true, true, true]),
     ('يصدّر العملاء', <bool>[true, true, false, false]),
     ('يمسح عميل', <bool>[true, false, false, false]),

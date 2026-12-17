@@ -28,6 +28,7 @@ import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.
 import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_roles_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_staff_screen.dart';
@@ -409,6 +410,18 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/54-settings-roles.png'),
+    );
+  });
+
+  testWidgets('55 settings channels', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const SettingsChannelsScreen(),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/55-settings-channels.png'),
     );
   });
 }
