@@ -29,6 +29,8 @@ import 'package:sakna_crm/features/console/presentation/console_companies_screen
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_audit_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_billing_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_fields_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_notifications_screen.dart';
@@ -471,6 +473,22 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/60-settings-notifications.png'),
+    );
+  });
+
+  testWidgets('61 settings audit', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsAuditScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/61-settings-audit.png'),
+    );
+  });
+
+  testWidgets('62 settings billing', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsBillingScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/62-settings-billing.png'),
     );
   });
 }

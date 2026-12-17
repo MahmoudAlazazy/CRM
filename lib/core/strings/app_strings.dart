@@ -877,4 +877,12 @@ abstract final class AppStrings {
     'الموبايل',
     'الإيميل',
   ];
+
+  static const String settingsAuditBody =
+      'مين غيّر إيه في الإعدادات وإمتى: تغيير قاعدة توزيع، أو دعوة موظف، أو تصدير، أو تغيير صلاحية.';
+  static const String settingsBillingPlan = 'الباقة الحالية';
+  static const String settingsBillingRenewal = 'بتتجدد في 1 يناير';
+  static const String settingsBillingUsage = 'استهلاك الحساب الشهر ده';
+  static const String settingsBillingUpgrade = 'ترقية الباقة';
+  static const String settingsBillingInvoices = 'الفواتير';
 }
