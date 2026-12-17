@@ -67,7 +67,7 @@ class _SetupFooter extends StatelessWidget {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.background,
         border: Border(top: BorderSide(color: AppColors.divider)),
       ),

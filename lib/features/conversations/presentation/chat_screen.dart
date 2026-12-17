@@ -284,7 +284,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   ) {
                     final ConversationThread? thread = snapshot.data;
                     if (thread == null) {
-                      return const Center(
+                      return Center(
                         child: CircularProgressIndicator(
                           color: AppColors.secondary,
                         ),

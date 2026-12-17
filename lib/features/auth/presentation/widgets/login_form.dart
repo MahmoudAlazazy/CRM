@@ -53,13 +53,13 @@ class _LoginFormState extends State<LoginForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const Text(
+        Text(
           AppStrings.loginTitle,
           textAlign: TextAlign.start,
           style: AppTypography.screenTitle,
         ),
         const SizedBox(height: AppSpacing.xxs),
-        const Text(
+        Text(
           AppStrings.loginSubtitle,
           textAlign: TextAlign.start,
           style: AppTypography.body,
@@ -79,7 +79,7 @@ class _LoginFormState extends State<LoginForm> {
           obscureText: true,
           leadingIcon: Icons.lock_outline_rounded,
           controller: _password,
-          trailing: const Icon(
+          trailing: Icon(
             Icons.visibility_outlined,
             size: 18,
             color: AppColors.textSecondary,
@@ -122,7 +122,7 @@ class _LoginFormState extends State<LoginForm> {
           onPressed: widget.onRegister,
         ),
         const SizedBox(height: LoginForm._gapBeforeNotice),
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Icon(

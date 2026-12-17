@@ -16,6 +16,7 @@ import '../../auth/domain/app_role.dart';
 import '../../auth/domain/demo_account.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../auth/presentation/widgets/role_picker.dart';
+import 'widgets/theme_switcher.dart';
 
 /// حسابي: the signed-in account plus the demo role switch.
 class AccountScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             roleLabel: session.role.label,
                           ),
                           const SizedBox(height: AppSpacing.md),
-                          const Text(
+                          Text(
                             AppStrings.accountRoleDemo,
                             style: AppTypography.sectionTitle,
                           ),

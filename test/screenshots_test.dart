@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
+import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/app_role.dart';
@@ -98,7 +99,7 @@ void main() {
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.build(),
+          theme: AppTheme.build(AppPalette.burgundy),
           locale: const Locale('ar'),
           supportedLocales: const <Locale>[Locale('ar')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -395,7 +396,7 @@ void main() {
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.build(),
+          theme: AppTheme.build(AppPalette.burgundy),
           locale: const Locale('ar'),
           supportedLocales: const <Locale>[Locale('ar')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

@@ -83,20 +83,20 @@ class ConversationTile extends StatelessWidget {
                       foreground: AppColors.secondary,
                     ),
                     const SizedBox(width: 6),
-                    const AppStatusChip(
+                    AppStatusChip(
                       label: AppStrings.channelWhatsapp,
                       background: AppColors.neutralTint,
                       foreground: AppColors.textSecondary,
                     ),
                     const Spacer(),
                     if (conversation.isSnoozed)
-                      const Icon(
+                      Icon(
                         Icons.snooze_rounded,
                         size: 16,
                         color: AppColors.sandText,
                       ),
                     if (conversation.isClosed)
-                      const Icon(
+                      Icon(
                         Icons.lock_outline_rounded,
                         size: 16,
                         color: AppColors.textMuted,

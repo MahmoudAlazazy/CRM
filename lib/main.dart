@@ -7,6 +7,8 @@ import 'features/auth/data/mock_session_repository.dart';
 import 'features/auth/domain/usecases/get_session.dart';
 import 'features/auth/domain/usecases/set_role.dart';
 import 'features/auth/domain/usecases/sign_in.dart';
+import 'core/theme/app_theme_controller.dart';
+import 'core/theme/app_theme_scope.dart';
 import 'features/auth/presentation/session_controller.dart';
 import 'features/conversations/data/mock_conversation_repository.dart';
 import 'features/conversations/domain/usecases/get_conversation_thread.dart';
@@ -53,9 +55,13 @@ void main() {
     signIn: SignIn(sessionRepository),
   )..load();
 
+  final AppThemeController theme = AppThemeController()..load();
+
   runApp(
-    AppScope(
-      session: session,
+    AppThemeScope(
+      controller: theme,
+      child: AppScope(
+        session: session,
       dependencies: const AppDependencies(
         getHomeOverview: GetHomeOverview(homeRepository),
         getLeads: GetLeads(leadsRepository),
@@ -68,7 +74,8 @@ void main() {
         getEmployeeProfile: GetEmployeeProfile(staffRepository),
         getTodayWork: GetTodayWork(todayRepository),
       ),
-      child: const SaknaApp(),
+        child: const SaknaApp(),
+      ),
     ),
   );
 }

@@ -68,7 +68,7 @@ class CompanyDetailsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             AppStrings.companyTeamSizeLabel,
             style: AppTypography.label,
           ),
@@ -115,7 +115,7 @@ class _AddBranchButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.add_rounded,
                 size: 16,
                 color: AppColors.secondary,

@@ -1,13 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_palette.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
 /// Assembles the Material 3 theme from the design tokens.
 abstract final class AppTheme {
-  static ThemeData build() {
-    const ColorScheme scheme = ColorScheme.light(
+  static ThemeData build(AppPalette palette) {
+    AppColors.apply(palette);
+
+    ColorScheme scheme = ColorScheme.light(
       primary: AppColors.primary,
       onPrimary: AppColors.textOnPrimary,
       secondary: AppColors.secondary,
@@ -26,17 +29,18 @@ abstract final class AppTheme {
     );
 
     return base.copyWith(
+      extensions: <ThemeExtension<dynamic>>[palette],
       textTheme: base.textTheme.apply(
         fontFamily: AppTypography.fontFamily,
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textPrimary,
       ),
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: AppColors.divider,
         thickness: 1,
         space: 1,
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),

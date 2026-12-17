@@ -25,7 +25,7 @@ class EmployeeActivityCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           for (int i = 0; i < actions.length; i++) ...<Widget>[
-            if (i > 0) const Divider(height: 1, color: AppColors.divider),
+            if (i > 0) Divider(height: 1, color: AppColors.divider),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 9),
               child: Row(
@@ -34,11 +34,11 @@ class EmployeeActivityCard extends StatelessWidget {
                     height: 30,
                     width: 30,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.mint,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.history_rounded,
                       size: 16,
                       color: AppColors.secondary,

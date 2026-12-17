@@ -20,7 +20,7 @@ class GoalSummaryPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.mint,
         borderRadius: AppRadius.cardBorder,
       ),

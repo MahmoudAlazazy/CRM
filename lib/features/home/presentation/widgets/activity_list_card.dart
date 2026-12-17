@@ -109,7 +109,7 @@ class _ActivityRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
-            const Icon(
+            Icon(
               Icons.chevron_left_rounded,
               size: 20,
               color: AppColors.textMuted,

@@ -36,7 +36,7 @@ class AppPrimaryButton extends StatelessWidget {
           textStyle: AppTypography.button,
         ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 height: 20,
                 width: 20,
                 child: CircularProgressIndicator(
@@ -73,7 +73,7 @@ class AppOutlinedButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.surface,
           foregroundColor: AppColors.textPrimary,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
           shape: const RoundedRectangleBorder(
             borderRadius: AppRadius.buttonBorder,
           ),

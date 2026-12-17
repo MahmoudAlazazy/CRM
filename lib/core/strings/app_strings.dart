@@ -341,6 +341,7 @@ abstract final class AppStrings {
   static const String accountCompany = 'الشركة';
   static const String accountPhone = 'الموبايل';
   static const String accountLastSeen = 'آخر ظهور';
+  static const String accountAppearance = 'المظهر';
   static const String accountRoleDemo = 'تجريبي: تغيير الدور';
   static const String accountRoleDemoBody =
       'الشاشات والصلاحيات بتتغير على حسب الدور. ده للعرض بس، من غير باك إند.';

@@ -19,7 +19,7 @@ class LeadsResults extends StatelessWidget {
           textAlign: TextAlign.start,
           style: AppTypography.caption.copyWith(fontSize: 11),
         ),
-        const Text(
+        Text(
           AppStrings.allLeads,
           textAlign: TextAlign.start,
           style: AppTypography.sectionTitle,

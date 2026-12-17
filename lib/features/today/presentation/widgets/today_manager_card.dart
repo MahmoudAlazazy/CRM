@@ -20,7 +20,7 @@ class TodayManagerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.mint,
         borderRadius: AppRadius.cardBorder,
       ),
@@ -33,11 +33,11 @@ class TodayManagerCard extends StatelessWidget {
                 height: 30,
                 width: 30,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.surface,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.campaign_outlined,
                   size: 16,
                   color: AppColors.secondary,

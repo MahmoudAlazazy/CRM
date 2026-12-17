@@ -65,7 +65,7 @@ class _EmployeeProfileScreenState extends State<EmployeeProfileScreen> {
                         ],
                       ),
                       if (profile == null)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.all(AppSpacing.xxl),
                           child: Center(
                             child: CircularProgressIndicator(
@@ -92,7 +92,7 @@ class _EmployeeProfileScreenState extends State<EmployeeProfileScreen> {
                               const SizedBox(height: AppSpacing.sm),
                               AttendanceLogCard(entries: profile.attendance),
                               const SizedBox(height: AppSpacing.md),
-                              const Text(
+                              Text(
                                 AppStrings.staffActivity,
                                 style: AppTypography.sectionTitle,
                               ),

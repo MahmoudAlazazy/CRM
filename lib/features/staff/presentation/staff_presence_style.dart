@@ -19,25 +19,25 @@ class PresenceStyle {
   static PresenceStyle of(EmployeePresence presence) {
     switch (presence) {
       case EmployeePresence.available:
-        return const PresenceStyle(
+        return PresenceStyle(
           label: AppStrings.staffAvailable,
           background: AppColors.mintChip,
           foreground: AppColors.secondary,
         );
       case EmployeePresence.busy:
-        return const PresenceStyle(
+        return PresenceStyle(
           label: AppStrings.staffBusy,
           background: AppColors.sandChip,
           foreground: AppColors.sandText,
         );
       case EmployeePresence.onBreak:
-        return const PresenceStyle(
+        return PresenceStyle(
           label: AppStrings.staffBreak,
           background: AppColors.blueTint,
           foreground: AppColors.blueText,
         );
       case EmployeePresence.offline:
-        return const PresenceStyle(
+        return PresenceStyle(
           label: AppStrings.staffOffline,
           background: AppColors.neutralTint,
           foreground: AppColors.textSecondary,

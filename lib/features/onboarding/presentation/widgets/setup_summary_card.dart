@@ -42,7 +42,7 @@ class SetupSummaryCard extends StatelessWidget {
               child: Column(
                 children: <Widget>[
                   if (index > 0)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(bottom: AppSpacing.xs),
                       child: Divider(
                         height: 1,

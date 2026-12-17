@@ -59,11 +59,11 @@ class NotAllowedScreen extends StatelessWidget {
                       height: 92,
                       width: 92,
                       alignment: Alignment.center,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppColors.mintTint,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.lock_outline_rounded,
                         size: 42,
                         color: AppColors.secondary,

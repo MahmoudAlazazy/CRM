@@ -216,7 +216,7 @@ class _OptionRow extends StatelessWidget {
                 ),
               ),
               if (isSelected)
-                const Icon(
+                Icon(
                   Icons.check_circle_rounded,
                   size: 18,
                   color: AppColors.secondary,

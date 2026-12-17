@@ -9,7 +9,7 @@ import '../../../../core/widgets/app_text_field.dart';
 
 /// Working hours, used later by the assignment rules and the auto reply.
 class CompanyScheduleCard extends StatelessWidget {
-  const CompanyScheduleCard({
+  CompanyScheduleCard({
     required this.fromController,
     required this.toController,
     super.key,
@@ -20,7 +20,7 @@ class CompanyScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Widget clock = Icon(
+    Widget clock = Icon(
       Icons.schedule_rounded,
       size: 18,
       color: AppColors.textSecondary,
@@ -31,7 +31,7 @@ class CompanyScheduleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Text(
+          Text(
             AppStrings.companyScheduleTitle,
             style: AppTypography.cardTitle,
           ),

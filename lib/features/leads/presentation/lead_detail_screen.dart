@@ -48,7 +48,7 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
         builder: (BuildContext context, AsyncSnapshot<LeadProfile> snapshot) {
           final LeadProfile? profile = snapshot.data;
           if (profile == null) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: AppColors.secondary),
             );
           }

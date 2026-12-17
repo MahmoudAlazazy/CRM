@@ -99,7 +99,7 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
                         ],
                       ),
                       if (work == null || tasks == null)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.all(AppSpacing.xxl),
                           child: Center(
                             child: CircularProgressIndicator(

@@ -35,7 +35,7 @@ class AppFilterChip extends StatelessWidget {
                 style: AppTypography.bodyStrong.copyWith(fontSize: 12.5),
               ),
               const SizedBox(width: 4),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 17,
                 color: AppColors.secondary,

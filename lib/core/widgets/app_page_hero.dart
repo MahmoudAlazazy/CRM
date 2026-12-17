@@ -31,7 +31,7 @@ class AppPageHero extends StatelessWidget {
     final double topInset = MediaQuery.paddingOf(context).top;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: AppRadius.headerBottom,
       ),

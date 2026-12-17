@@ -58,7 +58,7 @@ class AppPickerField extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xxs),
-                  const Icon(
+                  Icon(
                     Icons.keyboard_arrow_down_rounded,
                     size: 20,
                     color: AppColors.textSecondary,

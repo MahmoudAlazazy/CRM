@@ -76,7 +76,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       builder: (BuildContext context, AsyncSnapshot<SetupOptions> snapshot) {
         final SetupOptions? options = snapshot.data;
         if (options == null) {
-          return const Scaffold(
+          return Scaffold(
             backgroundColor: AppColors.background,
             body: Center(
               child: CircularProgressIndicator(color: AppColors.secondary),
@@ -175,7 +175,7 @@ class _RegisterCard extends StatelessWidget {
             controller: name,
             height: 44,
             labelGap: 8,
-            trailing: const Icon(
+            trailing: Icon(
               Icons.person_outline_rounded,
               size: 18,
               color: AppColors.textSecondary,
@@ -189,7 +189,7 @@ class _RegisterCard extends StatelessWidget {
             height: 44,
             labelGap: 8,
             keyboardType: TextInputType.emailAddress,
-            trailing: const Icon(
+            trailing: Icon(
               Icons.mail_outline_rounded,
               size: 18,
               color: AppColors.textSecondary,
@@ -203,7 +203,7 @@ class _RegisterCard extends StatelessWidget {
             height: 44,
             labelGap: 8,
             keyboardType: TextInputType.phone,
-            trailing: const Icon(
+            trailing: Icon(
               Icons.phone_outlined,
               size: 18,
               color: AppColors.textSecondary,
@@ -217,7 +217,7 @@ class _RegisterCard extends StatelessWidget {
             height: 44,
             labelGap: 8,
             obscureText: true,
-            trailing: const Icon(
+            trailing: Icon(
               Icons.lock_outline_rounded,
               size: 18,
               color: AppColors.textSecondary,

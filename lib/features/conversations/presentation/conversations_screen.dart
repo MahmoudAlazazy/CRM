@@ -68,7 +68,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                   ) {
                     final List<Conversation>? all = snapshot.data;
                     if (all == null) {
-                      return const Center(
+                      return Center(
                         child: CircularProgressIndicator(
                           color: AppColors.secondary,
                         ),

@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (BuildContext context, AsyncSnapshot<HomeOverview> snapshot) {
           final HomeOverview? overview = snapshot.data;
           if (overview == null) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: AppColors.secondary),
             );
           }
@@ -130,7 +130,7 @@ class _ActivitySectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        const Text(
+        Text(
           AppStrings.lastActivityTitle,
           style: AppTypography.sectionTitle,
         ),
@@ -143,7 +143,7 @@ class _ActivitySectionHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 2),
-        const Icon(
+        Icon(
           Icons.chevron_left_rounded,
           size: 18,
           color: AppColors.secondary,

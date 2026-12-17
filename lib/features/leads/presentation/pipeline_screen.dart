@@ -143,7 +143,7 @@ class _PipelineScreenState extends State<PipelineScreen> {
                   ) {
                     final List<PipelineColumn>? data = snapshot.data;
                     if (data == null) {
-                      return const Center(
+                      return Center(
                         child: CircularProgressIndicator(
                           color: AppColors.secondary,
                         ),

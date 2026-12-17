@@ -31,7 +31,7 @@ class MonthlyGoalCard extends StatelessWidget {
                   color: AppColors.mintTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.gps_fixed_rounded,
                   size: 19,
                   color: AppColors.secondary,

@@ -6,21 +6,23 @@ import '../theme/app_typography.dart';
 
 /// The Sakna mark: a domed building outline.
 class BrandMark extends StatelessWidget {
-  const BrandMark({
+  BrandMark({
     this.size = 40,
-    this.color = AppColors.textOnPrimary,
+    this.color,
     super.key,
   });
 
   final double size;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: size,
       width: size,
-      child: CustomPaint(painter: _BrandMarkPainter(color)),
+      child: CustomPaint(
+        painter: _BrandMarkPainter(color ?? AppColors.textOnPrimary),
+      ),
     );
   }
 }

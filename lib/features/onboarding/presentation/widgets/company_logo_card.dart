@@ -26,7 +26,7 @@ class CompanyLogoCard extends StatelessWidget {
               color: AppColors.mintTint,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.apartment_rounded,
               size: 19,
               color: AppColors.secondary,

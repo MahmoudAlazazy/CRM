@@ -85,7 +85,7 @@ class _LeadsScreenState extends State<LeadsScreen> {
                               ) {
                                 final List<Lead>? leads = snapshot.data;
                                 if (leads == null) {
-                                  return const Padding(
+                                  return Padding(
                                     padding: EdgeInsets.only(
                                       top: AppSpacing.xxl,
                                     ),

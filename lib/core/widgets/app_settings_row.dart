@@ -54,7 +54,7 @@ class AppSettingsRow extends StatelessWidget {
               ),
             ),
             trailing ??
-                const Icon(
+                Icon(
                   Icons.chevron_left_rounded,
                   size: 20,
                   color: AppColors.textMuted,

@@ -13,7 +13,7 @@ class LeadsHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: AppRadius.headerBottom,
       ),
@@ -40,13 +40,13 @@ class LeadsHero extends StatelessWidget {
                   style: AppTypography.eyebrow.copyWith(fontSize: 11),
                 ),
                 const SizedBox(height: 2),
-                const Text(
+                Text(
                   AppStrings.leadsHeadline,
                   textAlign: TextAlign.start,
                   style: AppTypography.heroTitle,
                 ),
                 const SizedBox(height: 2),
-                const Text(
+                Text(
                   AppStrings.leadsSubtitle,
                   textAlign: TextAlign.start,
                   style: AppTypography.bodyOnPrimary,

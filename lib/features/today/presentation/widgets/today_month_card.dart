@@ -47,13 +47,13 @@ class TodayMonthCard extends StatelessWidget {
               horizontal: AppSpacing.xs,
               vertical: 9,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.infoRow,
               borderRadius: AppRadius.fieldBorder,
             ),
             child: Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.emoji_events_outlined,
                   size: 17,
                   color: AppColors.secondary,

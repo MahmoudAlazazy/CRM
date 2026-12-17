@@ -90,7 +90,7 @@ class TodayTaskCard extends StatelessWidget {
                           ),
                           if (isLate) ...<Widget>[
                             const SizedBox(width: 3),
-                            const Icon(
+                            Icon(
                               Icons.error_outline_rounded,
                               size: 12,
                               color: AppColors.danger,
@@ -110,7 +110,7 @@ class TodayTaskCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.xs),
                 _CheckBox(checked: task.isDone, onTap: onToggle),
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.chevron_left_rounded,
                   size: 20,
                   color: AppColors.textMuted,
@@ -147,7 +147,7 @@ class _CheckBox extends StatelessWidget {
           ),
         ),
         child: checked
-            ? const Icon(
+            ? Icon(
                 Icons.check_rounded,
                 size: 13,
                 color: AppColors.textOnPrimary,
@@ -174,28 +174,28 @@ class _KindStyle {
   static _KindStyle of(TodayTaskKind kind) {
     switch (kind) {
       case TodayTaskKind.reply:
-        return const _KindStyle(
+        return _KindStyle(
           label: AppStrings.todayTaskReply,
           icon: Icons.chat_bubble_outline_rounded,
           tint: AppColors.mintTint,
           foreground: AppColors.secondary,
         );
       case TodayTaskKind.followUp:
-        return const _KindStyle(
+        return _KindStyle(
           label: AppStrings.todayTaskFollowUp,
           icon: Icons.autorenew_rounded,
           tint: AppColors.sandTint,
           foreground: AppColors.sandText,
         );
       case TodayTaskKind.viewing:
-        return const _KindStyle(
+        return _KindStyle(
           label: AppStrings.todayTaskViewing,
           icon: Icons.event_outlined,
           tint: AppColors.neutralTint,
           foreground: AppColors.textSecondary,
         );
       case TodayTaskKind.system:
-        return const _KindStyle(
+        return _KindStyle(
           label: AppStrings.todayTaskSystem,
           icon: Icons.smart_toy_outlined,
           tint: AppColors.mintTint,

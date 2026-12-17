@@ -44,7 +44,7 @@ class StagesPreviewCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: AppSpacing.xs),
                 child: Text(
                   AppStrings.stagesCardTitle,
@@ -114,7 +114,7 @@ class _StageChip extends StatelessWidget {
             height: 20,
             width: 20,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.mintTint,
               shape: BoxShape.circle,
             ),

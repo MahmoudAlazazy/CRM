@@ -94,7 +94,7 @@ class _CallResultSheetState extends State<CallResultSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Text(
+                          Text(
                             AppStrings.callResultTitle,
                             textAlign: TextAlign.start,
                             style: AppTypography.sheetTitle,
@@ -129,7 +129,7 @@ class _CallResultSheetState extends State<CallResultSheet> {
                   ),
                   child: Row(
                     children: <Widget>[
-                      const Icon(
+                      Icon(
                         Icons.phone_in_talk_outlined,
                         size: 15,
                         color: AppColors.secondary,
@@ -147,7 +147,7 @@ class _CallResultSheetState extends State<CallResultSheet> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text(
+                Text(
                   AppStrings.callResultQuestion,
                   textAlign: TextAlign.start,
                   style: AppTypography.label,
@@ -162,7 +162,7 @@ class _CallResultSheetState extends State<CallResultSheet> {
                 const SizedBox(height: AppSpacing.sm),
                 Row(
                   children: <Widget>[
-                    const Text(
+                    Text(
                       AppStrings.callFollowUpQuestion,
                       style: AppTypography.label,
                     ),

@@ -5,10 +5,10 @@ import '../theme/app_spacing.dart';
 
 /// White rounded container used by every surface in the app.
 class AppCard extends StatelessWidget {
-  const AppCard({
+  AppCard({
     required this.child,
     this.padding = const EdgeInsets.all(AppSpacing.cardPadding),
-    this.color = AppColors.surface,
+    this.color,
     this.radius = AppRadius.card,
     this.border,
     this.shadows = AppShadows.card,
@@ -17,7 +17,7 @@ class AppCard extends StatelessWidget {
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Color color;
+  final Color? color;
   final double radius;
   final BoxBorder? border;
   final List<BoxShadow> shadows;
@@ -27,7 +27,7 @@ class AppCard extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? AppColors.surface,
         borderRadius: BorderRadius.circular(radius),
         border: border,
         boxShadow: shadows,

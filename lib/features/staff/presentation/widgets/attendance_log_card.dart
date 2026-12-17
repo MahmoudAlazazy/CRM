@@ -37,7 +37,7 @@ class AttendanceLogCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           for (int i = 0; i < entries.length; i++) ...<Widget>[
-            if (i > 0) const Divider(height: 1, color: AppColors.divider),
+            if (i > 0) Divider(height: 1, color: AppColors.divider),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 9),
               child: Row(

@@ -43,7 +43,7 @@ class GoalCardPreview extends StatelessWidget {
                   horizontal: 8,
                   vertical: 4,
                 ),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.mintChip,
                   borderRadius: AppRadius.chipBorder,
                 ),
@@ -58,7 +58,7 @@ class GoalCardPreview extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const ClipRRect(
+          ClipRRect(
             borderRadius: BorderRadius.all(Radius.circular(4)),
             child: LinearProgressIndicator(
               value: illustrativePercent / 100,

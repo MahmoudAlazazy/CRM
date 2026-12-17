@@ -30,7 +30,7 @@ class TeamSeatsCard extends StatelessWidget {
               color: AppColors.mintTint,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.people_alt_outlined,
               size: 19,
               color: AppColors.secondary,

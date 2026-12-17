@@ -33,7 +33,7 @@ class MatchingUnitsCard extends StatelessWidget {
                   color: AppColors.mintTint,
                   borderRadius: BorderRadius.circular(11),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.auto_awesome_rounded,
                   size: 18,
                   color: AppColors.secondary,
@@ -53,7 +53,7 @@ class MatchingUnitsCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_left_rounded,
                 size: 20,
                 color: AppColors.secondary,

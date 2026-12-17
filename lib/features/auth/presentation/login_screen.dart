@@ -95,7 +95,7 @@ class _LoginHero extends StatelessWidget {
     final double topInset = MediaQuery.paddingOf(context).top;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: AppRadius.headerBottom,
       ),
@@ -113,7 +113,7 @@ class _LoginHero extends StatelessWidget {
               AppSpacing.page,
               89,
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Text(

@@ -27,7 +27,7 @@ class LateReplyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Text(
+          Text(
             AppStrings.assignmentLateTitle,
             style: AppTypography.cardTitle,
           ),

@@ -34,7 +34,7 @@ class WhatsappLinkCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Expanded(
+              Expanded(
                 child: Text(
                   AppStrings.whatsappCardTitle,
                   style: AppTypography.cardTitle,
@@ -95,7 +95,7 @@ class WhatsappLinkCard extends StatelessWidget {
                     height: 20,
                     width: 20,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.mintTint,
                       shape: BoxShape.circle,
                     ),
@@ -134,7 +134,7 @@ class WhatsappLinkCard extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.check_rounded,
                       size: 16,
                       color: AppColors.secondary,

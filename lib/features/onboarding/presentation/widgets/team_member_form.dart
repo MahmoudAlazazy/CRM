@@ -36,7 +36,7 @@ class TeamMemberForm extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Expanded(
+              Expanded(
                 child: Text(
                   AppStrings.teamNewMemberTitle,
                   style: AppTypography.cardTitle,
@@ -108,7 +108,7 @@ class TeamMemberForm extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.add_rounded,
                       size: 16,
                       color: AppColors.secondary,

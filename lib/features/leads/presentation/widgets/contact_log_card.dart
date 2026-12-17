@@ -19,7 +19,7 @@ class ContactLogCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Text(
+          Text(
             AppStrings.contactLogTitle,
             textAlign: TextAlign.start,
             style: AppTypography.cardTitle,
@@ -53,7 +53,7 @@ class _ContactLogRow extends StatelessWidget {
               margin: const EdgeInsets.only(top: 5),
               height: 8,
               width: 8,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.secondary,
                 shape: BoxShape.circle,
               ),

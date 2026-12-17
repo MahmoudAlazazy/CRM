@@ -85,7 +85,7 @@ class ChatComposer extends StatelessWidget {
                 IconButton(
                   onPressed: onAttach,
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.attach_file_rounded,
                     size: 18,
                     color: AppColors.textSecondary,
@@ -113,7 +113,7 @@ class ChatComposer extends StatelessWidget {
                 IconButton(
                   onPressed: onSuggestReply,
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.auto_fix_high_rounded,
                     size: 18,
                     color: AppColors.secondary,
@@ -125,7 +125,7 @@ class ChatComposer extends StatelessWidget {
                   child: InkWell(
                     onTap: onSend,
                     customBorder: const CircleBorder(),
-                    child: const SizedBox(
+                    child: SizedBox(
                       height: 34,
                       width: 34,
                       child: Icon(
