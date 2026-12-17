@@ -36,6 +36,10 @@ import 'package:sakna_crm/features/reports/presentation/report_team_screen.dart'
 import 'package:sakna_crm/features/reports/presentation/report_leaderboard_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_distribution_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_loss_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_viewings_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_followups_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_broadcast_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_csat_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_sources_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_audit_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_billing_screen.dart';
@@ -569,6 +573,38 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/70-report-loss.png'),
+    );
+  });
+
+  testWidgets('71 report viewings', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportViewingsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/71-report-viewings.png'),
+    );
+  });
+
+  testWidgets('72 report follow ups', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportFollowUpsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/72-report-followups.png'),
+    );
+  });
+
+  testWidgets('73 report broadcast', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportBroadcastScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/73-report-broadcast.png'),
+    );
+  });
+
+  testWidgets('74 report csat', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportCsatScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/74-report-csat.png'),
     );
   });
 }

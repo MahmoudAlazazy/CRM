@@ -977,4 +977,52 @@ abstract final class AppStrings {
   static const String reportLossReasons = 'الأسباب';
   static const String reportLossTotal = '200 عميل خسرناه';
   static String reportLossCount(int count) => '$count عميل';
+
+  static const String reportViewings = 'تقرير المعاينات';
+  static const String reportViewingsBody =
+      'اتحجز كام معاينة، وحصل منهم كام، وكام عميل ما جاش، ونسبة اللي دخلوا تفاوض بعد المعاينة.';
+  static const String reportViewingsTotals = 'المعاينات';
+  static const String reportViewingBooked = 'اتحجز';
+  static const String reportViewingHappened = 'حصل';
+  static const String reportViewingNoShow = 'ما جاش';
+  static const String reportViewingToNegotiation = 'دخل تفاوض بعد المعاينة';
+  static String reportViewingPercent(String percent) => '$percent من اللي حضروا';
+  static String reportViewingCount(int count) => '$count عميل';
+  static const String reportByProject = 'بالمشروع';
+  static const List<String> reportViewingHeads = <String>[
+    'اتحجز',
+    'حصل',
+    'ما جاش',
+  ];
+
+  static const String reportFollowUps = 'تقرير المتابعات المتأخرة';
+  static const String reportFollowUpsBody =
+      'مين عنده متابعات فاتت ميعادها، وعنده كام، وأقدم واحدة بقالها قد إيه، ومع أنهي عملاء.';
+  static const String reportOverdue = 'المتابعات المتأخرة';
+  static const String reportOverdueTotal = '18 متابعة متأخرة';
+  static String reportOverdueOldest(String days) => 'أقدم واحدة بقالها $days';
+  static String reportOverdueCustomers(String names) => 'عملاء: $names';
+
+  static const String reportBroadcast = 'تقرير الرسائل الجماعية';
+  static const String reportBroadcastBody =
+      'أداء كل رسالة جماعية: اتبعتت لكام، والنسبة اللي قريت والنسبة اللي ردّت، وكام واحد طلب إيقاف.';
+  static const String reportBroadcastList = 'الرسائل';
+  static String reportBroadcastSent(int count) => 'اتبعتت لـ $count';
+  static const String reportBroadcastRead = 'قريت';
+  static const String reportBroadcastReplied = 'ردّوا';
+  static const String reportBroadcastStopped = 'طلبوا إيقاف';
+
+  static const String reportCsat = 'تقرير تقييم العملاء';
+  static const String reportCsatBody =
+      'متوسط تقييم العملاء بعد التعاقد، وكام تقييم أقل من 3، والتقييم مقسم على الموظفين.';
+  static const String reportCsatAverage = 'متوسط التقييم';
+  static const String reportCsatOutOf5 = 'من 5';
+  static const String reportCsatLow = 'تقييم أقل من 3';
+  static String reportCsatCount(int count) => '$count تقييم';
+  static const String reportCsatPerEmployee = 'لكل موظف';
+  static const List<String> reportCsatHeads = <String>[
+    'التقييم',
+    'التقييمات',
+    'أقل من 3',
+  ];
 }

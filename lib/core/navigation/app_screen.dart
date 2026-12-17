@@ -65,6 +65,10 @@ enum AppScreen {
   reportLeaderboard,
   reportDistribution,
   reportLoss,
+  reportViewings,
+  reportFollowUps,
+  reportBroadcast,
+  reportCsat,
   account,
 }
 
@@ -129,7 +133,11 @@ extension AppScreenPermission on AppScreen {
     AppScreen.reportTeam ||
     AppScreen.reportLeaderboard ||
     AppScreen.reportDistribution ||
-    AppScreen.reportLoss => AppPermission.reportsView,
+    AppScreen.reportLoss ||
+    AppScreen.reportViewings ||
+    AppScreen.reportFollowUps ||
+    AppScreen.reportBroadcast ||
+    AppScreen.reportCsat => AppPermission.reportsView,
   };
 
   String get label => switch (this) {
@@ -193,6 +201,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.reportLeaderboard => 'تقرير الترتيب',
     AppScreen.reportDistribution => 'تقرير التوزيع',
     AppScreen.reportLoss => 'تقرير أسباب الخسارة',
+    AppScreen.reportViewings => 'تقرير المعاينات',
+    AppScreen.reportFollowUps => 'تقرير المتابعات المتأخرة',
+    AppScreen.reportBroadcast => 'تقرير الرسائل الجماعية',
+    AppScreen.reportCsat => 'تقرير تقييم العملاء',
     AppScreen.account => 'حسابي',
   };
 }

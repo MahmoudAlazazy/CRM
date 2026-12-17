@@ -15,10 +15,10 @@ class ReportDistributionScreen extends StatelessWidget {
   const ReportDistributionScreen({super.key});
 
   static const List<(String, List<String>)> _rows = <(String, List<String>)>[
-    ('منى إبراهيم', <String>['312', '14', '28']),
-    ('أحمد حسن', <String>['286', '9', '35']),
-    ('كريم فؤاد', <String>['264', '22', '18']),
-    ('هدى سمير', <String>['198', '7', '12']),
+    ('منى إبراهيم', <String>['336', '28', '28']),
+    ('أحمد حسن', <String>['312', '22', '35']),
+    ('كريم فؤاد', <String>['286', '31', '18']),
+    ('هدى سمير', <String>['246', '15', '12']),
   ];
 
   @override
