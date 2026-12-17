@@ -6,6 +6,27 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ![Sakna CRM](design/mobile/10-home.png)
 
+## App screens (built so far)
+
+Rendered from the Flutter app at 390×844. This is the implementation, not the design; the design gallery below is the approved reference.
+
+| # | Screen | File |
+|---|---|---|
+| 1 | Login | [`01-login.png`](app/screens/01-login.png) |
+| 2 | Home | [`02-home.png`](app/screens/02-home.png) |
+| 3 | Leads | [`03-leads.png`](app/screens/03-leads.png) |
+| 4 | Lead profile | [`04-lead-profile.png`](app/screens/04-lead-profile.png) |
+| 5 | Call result | [`05-call-result.png`](app/screens/05-call-result.png) |
+| 6 | Conversations | [`06-conversations.png`](app/screens/06-conversations.png) |
+| 7 | Conversation | [`07-chat.png`](app/screens/07-chat.png) |
+| 8 | Change stage | [`08-change-stage.png`](app/screens/08-change-stage.png) |
+| 9 | Assign and add assistant | [`09-assign.png`](app/screens/09-assign.png) |
+| 10 | Lead card | [`10-lead-card.png`](app/screens/10-lead-card.png) |
+| 11 | Loss reason | [`11-loss-reason.png`](app/screens/11-loss-reason.png) |
+
+<img src="app/screens/01-login.png" width="170"> <img src="app/screens/02-home.png" width="170"> <img src="app/screens/03-leads.png" width="170"> <img src="app/screens/04-lead-profile.png" width="170"> <img src="app/screens/05-call-result.png" width="170"> <img src="app/screens/06-conversations.png" width="170">
+<img src="app/screens/07-chat.png" width="170"> <img src="app/screens/08-change-stage.png" width="170"> <img src="app/screens/09-assign.png" width="170"> <img src="app/screens/10-lead-card.png" width="170"> <img src="app/screens/11-loss-reason.png" width="170">
+
 ## Mobile app screens (18)
 
 Designed at 390×844, right-to-left Arabic. A new user registers, walks through seven setup steps, and lands in the workspace.
