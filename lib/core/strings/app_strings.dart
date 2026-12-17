@@ -605,6 +605,27 @@ abstract final class AppStrings {
   static const String notificationsMarkAll = 'علّم الكل كمقروء';
   static const String notificationsAllRead = 'كل الإشعارات اتقرت.';
 
+  // ---------------------------------------------------------------------------
+  // ملاحظات العميل وحجز معاينة
+  // ---------------------------------------------------------------------------
+  static const String notesTitle = 'ملاحظات العميل';
+  static const String notesBody =
+      'كل الملاحظات اللي اتكتبت على العميل، ومين كتبها وامتى.';
+  static const String notesAdd = 'ملاحظة جديدة';
+  static const String notesHint = 'اكتب ملاحظة للفريق، العميل مش هيشوفها';
+  static const String notesSave = 'احفظ الملاحظة';
+  static const String notesEmptyTitle = 'مفيش ملاحظات لسه';
+  static const String notesEmptyBody =
+      'أول ملاحظة تكتبها هتظهر هنا لكل الفريق.';
+  static const String bookingTitle = 'حجز معاينة';
+  static const String bookingAttendees = 'اللي هيحضروا';
+  static const String bookingAttendeesHint = 'اختار اللي هيحضروا';
+  static const String bookingSendConfirmation = 'ابعت للعميل تأكيد على واتساب';
+  static const String bookingRemindDay = 'فكّر العميل قبلها بيوم';
+  static const String bookingRemindEmployee = 'فكّر الموظف قبلها بساعة';
+  static const String bookingSave = 'احجز المعاينة';
+  static const String bookingSaved = 'المعاينة اتحجزت واتسجلت في المحادثة';
+
   static const String drawerSearch = 'ابحث عن عميل أو وحدة أو رسالة';
   static const String drawerLanguage = 'اللغة: العربية';
   static const String drawerRestart = 'ابدأ العرض من الأول';

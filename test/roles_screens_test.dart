@@ -18,6 +18,8 @@ import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
+import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
+import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
 import 'package:sakna_crm/features/notifications/presentation/notifications_screen.dart';
 import 'package:sakna_crm/features/projects/domain/project.dart';
@@ -245,6 +247,30 @@ void main() {
       matchesGoldenFile('goldens/39-side-drawer.png'),
     );
   });
+
+  testWidgets('40 customer notes', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.sales,
+      const CustomerNotesScreen(customerName: 'مريم عادل'),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/40-customer-notes.png'),
+    );
+  });
+
+  testWidgets('41 book appointment', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.sales,
+      const BookAppointmentScreen(customerName: 'مريم عادل'),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/41-book-appointment.png'),
+    );
+  });
 }
 
 const Project _demoProject = Project(
@@ -312,10 +338,7 @@ Widget _drawerDemo() {
                       label: 'الرسائل الجماعية',
                       icon: Icons.campaign_outlined,
                     ),
-                    DrawerLink(
-                      label: 'الأوتوميشن',
-                      icon: Icons.bolt_outlined,
-                    ),
+                    DrawerLink(label: 'الأوتوميشن', icon: Icons.bolt_outlined),
                     DrawerLink(
                       label: 'الذكاء الاصطناعي',
                       icon: Icons.auto_awesome_outlined,

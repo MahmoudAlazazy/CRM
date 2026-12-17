@@ -34,6 +34,8 @@ enum AppScreen {
   unitMatch,
   excelImport,
   notifications,
+  customerNotes,
+  bookAppointment,
   account,
 }
 
@@ -68,6 +70,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.unitMatch => AppPermission.unitsView,
     AppScreen.excelImport => AppPermission.leadsEdit,
     AppScreen.notifications => AppPermission.dashboardView,
+    AppScreen.customerNotes => AppPermission.conversationsView,
+    AppScreen.bookAppointment => AppPermission.agendaManage,
   };
 
   String get label => switch (this) {
@@ -100,6 +104,8 @@ extension AppScreenPermission on AppScreen {
     AppScreen.unitMatch => 'مطابقة الوحدات',
     AppScreen.excelImport => 'استيراد عملاء',
     AppScreen.notifications => 'الإشعارات',
+    AppScreen.customerNotes => 'ملاحظات العميل',
+    AppScreen.bookAppointment => 'حجز معاينة',
     AppScreen.account => 'حسابي',
   };
 }

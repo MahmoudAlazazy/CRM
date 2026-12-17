@@ -8,7 +8,9 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ## App screens (built so far)
 
-22 screens built and rendered from the Flutter app at 390x844, right-to-left Arabic. These are the implementation; the design galleries further down are the approved reference.
+27 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
+
+Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, and the customer notes and book-a-viewing screens.
 
 | # | Screen | File |
 |---|---|---|
@@ -93,47 +95,47 @@ The first screens of the conversations group, on the same design system.
 
 ## What is still to build
 
-The screen inventory comes from the CRM guide, which describes 71 screens one by one. 18 are built; 53 remain.
+The screen inventory comes from the CRM guide, which describes 71 screens one by one. 27 are built; 44 remain.
 
 | Group | Screens | Built | Remaining |
 |---|---:|---:|---:|
 | Sign-in and setup | 7 | 7 | 0 |
-| Structure and navigation | 4 | 3 | 1 |
-| Conversations | 12 | 4 | 8 |
-| Customers | 3 | 2 | 1 |
+| Structure and navigation | 4 | 4 | 0 |
+| Conversations | 12 | 6 | 6 |
+| Customers | 3 | 3 | 0 |
 | Stages | 2 | 2 | 0 |
-| Agenda | 2 | 0 | 2 |
-| Projects and units | 3 | 0 | 3 |
+| Agenda | 2 | 2 | 0 |
+| Projects and units | 3 | 3 | 0 |
 | Bulk messaging | 5 | 0 | 5 |
 | Automation | 1 | 0 | 1 |
 | AI | 4 | 0 | 4 |
 | Reports | 14 | 0 | 14 |
 | Settings | 11 | 0 | 11 |
 | Owner console | 3 | 0 | 3 |
-| **Total** | **71** | **18** | **53** |
+| **Total** | **71** | **27** | **44** |
 
-Three screens are built beyond the guide, from the design set: monthly goals in setup, call result, and the lead card.
+Four screens are built beyond the guide, from the design set: monthly goals in setup, call result, the lead card, and the account tab.
 
 ## Design system
 
-| Token | Value | Use |
-|---|---|---|
-| Dark green | `#0B3122` | Sidebar, hero banners, headings on light |
-| Green | `#105A4B` | Primary buttons, active nav, progress fill |
-| Mint | `#EFFFFC` | Soft panels, avatars, icon tiles |
-| Gold | `#D5A749` | Accent marks, current-step highlight |
-| Background | `#F2F3F5` | Page canvas |
-| Surface | `#FFFFFF` | Cards and panels |
-| Ink | `#142C24` | Primary text |
-| Muted | `#52635D` | Secondary text and labels |
+Four looks ship in the app; the user picks one under "المظهر" in the account tab and the choice is remembered. The default is the sky blue.
 
-16px card radius, 24px grid gap, 32px page margin, designed at 390×844.
+| Token | Burgundy | Graphite | Sky | Green |
+|---|---|---|---|---|
+| Primary | `#6E1D2F` | `#0F0F12` | `#17648F` | `#0B3122` |
+| Secondary | `#8E2A3E` | `#4C4E5A` | `#3C667F` | `#105A4B` |
+| Gold | `#D9A05B` | `#C9CBD1` | `#F0B24A` | `#F1CC79` |
+| Surface | `#FFFFFF` | `#1C1C21` | `#FFFFFF` | `#FFFFFF` |
+| Background | `#FBF5F2` | `#14141A` | `#F4FAFF` | `#F2F3F5` |
+| Muted text | `#8A6A70` | `#9A9AA6` | `#4A7893` | `#64746E` |
+
+Every colour comes from `AppPalette`; widgets read the tokens and never hard-code a value. Muted text is kept at 4.5:1 or better against its card in all four looks. 16px card radius, 24px grid gap, 32px page margin, designed at 390×844.
 
 ## Status
 
-- Build: 18 of 71 screens from the CRM guide are built and rendering.
+- Build: 27 of 71 screens from the CRM guide are built and rendering, plus 4 screens beyond the guide.
 - Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
-- Flutter app: in progress.
+- Flutter app: in progress (agenda, projects, units, customer import and the four themes are in).
 - Backend: not started.
 
 All names, phone numbers, budgets and units in the screens are sample data for design review.
