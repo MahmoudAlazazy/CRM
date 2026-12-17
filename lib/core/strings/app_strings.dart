@@ -791,14 +791,38 @@ abstract final class AppStrings {
   static const String consolePlansTitle = 'الباقات';
   static const String consolePlansBody =
       'الباقات اللي بنبيع بيها، وكل باقة فيها إيه، وكام شركة مشتركة فيها.';
-  static String consolePlanCompanies(int count) => '$count شركة';
+
+  /// 3 to 10 take the plural, everything else the singular.
+  static String consolePlanCompanies(int count) =>
+      count >= 3 && count <= 10 ? '$count شركات' : '$count شركة';
   static const String consolePlanPrice = 'السعر لسه بيتحدد';
 
   static const String consoleSignupsTitle = 'التسجيلات';
   static const String consoleSignupsBody =
       'رحلة الشركات الجديدة من أول ما بتزور صفحة التسجيل لحد ما بتدفع، وفي أنهي خطوة بيقفوا.';
   static String consoleDropOff(String percent) =>
-      'بيكمّل $percent من اللي قبله';
+      'بيسيب $percent من اللي قبله';
   static const String consoleSignupsHint =
-      'أكبر وقفة عند ربط واتساب: 45% بس بيكمّلوا بعده. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
+      'أكبر وقفة عند ربط واتساب: 45% بيسيبوا عندها. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
+
+  static const String settingsTitle = 'الإعدادات';
+  static const String settingsBody = 'بيانات الشركة الأساسية وأقسام الإعدادات.';
+  static const String settingsName = 'اسم الشركة';
+  static const String settingsFieldLabel = 'المجال';
+  static const String settingsTimezone = 'المنطقة الزمنية';
+  static const String settingsLanguage = 'اللغة';
+  static const String settingsWorkHours = 'مواعيد الشغل';
+  static const String settingsHolidays = 'الإجازات';
+  static const String settingsSections = 'الأقسام';
+  static const String settingsCompany = 'الشركة';
+  static const String settingsStaff = 'الموظفين';
+  static const String settingsRoles = 'الأدوار والصلاحيات';
+  static const String settingsChannels = 'القنوات';
+  static const String settingsRouting = 'قواعد التوزيع';
+  static const String settingsStages = 'المراحل';
+  static const String settingsFields = 'الحقول المخصصة';
+  static const String settingsReplies = 'الردود الجاهزة والمهام';
+  static const String settingsNotifications = 'الإشعارات';
+  static const String settingsAudit = 'سجل المراجعة';
+  static const String settingsBilling = 'الاشتراك';
 }

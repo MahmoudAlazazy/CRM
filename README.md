@@ -8,9 +8,9 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ## App screens (built so far)
 
-36 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
+37 of the 71 guide screens are built and rendered from the Flutter app at 390x844, right-to-left Arabic, plus four screens that go beyond the guide (monthly goals, call result, lead card, account). These are the implementation; the design galleries further down are the approved reference.
 
-Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, the customer notes and book-a-viewing screens, bulk messaging (campaign list and the four-step composer), the four AI screens (auto-reply agent with a conversation trial, knowledge base, sales assistant switches, monthly usage), the automation rules screen, and the system-owner console (companies, plans, signups).
+Added since the first batch: the agenda (weekly view and the new-appointment form), projects and units (project list, unit table with status filter, matching units to a customer), the Excel customer import, the notification centre, the side drawer, the customer notes and book-a-viewing screens, bulk messaging (campaign list and the four-step composer), the four AI screens (auto-reply agent with a conversation trial, knowledge base, sales assistant switches, monthly usage), the automation rules screen, the system-owner console (companies, plans, signups), and the company settings hub.
 
 | # | Screen | File |
 |---|---|---|
@@ -46,6 +46,7 @@ Added since the first batch: the agenda (weekly view and the new-appointment for
 | 30 | Company console | [`30-console-companies.png`](app/screens/30-console-companies.png) |
 | 31 | Plans | [`31-console-plans.png`](app/screens/31-console-plans.png) |
 | 32 | Signups | [`32-console-signups.png`](app/screens/32-console-signups.png) |
+| 33 | Company settings | [`33-settings-company.png`](app/screens/33-settings-company.png) |
 
 <img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-goals.png" width="170">
 <img src="app/screens/07-assignment.png" width="170"> <img src="app/screens/08-ready.png" width="170"> <img src="app/screens/09-login.png" width="170"> <img src="app/screens/10-home.png" width="170"> <img src="app/screens/11-leads.png" width="170"> <img src="app/screens/12-lead-profile.png" width="170">
