@@ -778,7 +778,7 @@ abstract final class AppStrings {
   static const String consoleUsersNumbers = 'المستخدمين والأرقام';
   static const String consoleState = 'الحالة';
   static const String consoleTrial = 'تجربة';
-  static const String consoleActive = 'مفعّلة';
+  static const String consoleActive = 'نشطة';
   static String consoleUsersNumbersValue(int users, int numbers) =>
       '$users مستخدم · $numbers رقم';
   static String consoleDetails(String name) => 'تفاصيل $name';
