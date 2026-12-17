@@ -25,6 +25,7 @@ import 'package:sakna_crm/features/ai/presentation/ai_knowledge_screen.dart';
 import 'package:sakna_crm/features/ai/presentation/ai_usage_screen.dart';
 import 'package:sakna_crm/features/automation/presentation/automation_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
+import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
@@ -80,6 +81,7 @@ void main() {
     AppRole role,
     Widget screen, {
     String email = 'manager@company.com',
+    bool switchRoleAfterSignIn = false,
   }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -94,6 +96,9 @@ void main() {
     );
 
     await session.signInWith(email, 'sakna123');
+    if (switchRoleAfterSignIn) {
+      await session.switchRole(role);
+    }
 
     await tester.pumpWidget(
       AppScope(
@@ -336,6 +341,19 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/48-automation.png'),
+    );
+  });
+
+  testWidgets('49 console companies', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.systemOwner,
+      const ConsoleCompaniesScreen(),
+      switchRoleAfterSignIn: true,
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/49-console-companies.png'),
     );
   });
 }

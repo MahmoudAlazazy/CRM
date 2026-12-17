@@ -762,4 +762,29 @@ abstract final class AppStrings {
   static const String automationStarts = 'الحاجات اللي ممكن تبدأ قاعدة';
   static const String automationConditions = 'الشروط';
   static const String automationActions = 'الأفعال';
+
+  static const String consoleTitle = 'الشركات المشتركة';
+  static const String consoleBody =
+      'لوحة أصحاب السيستم. الشركات المشتركة نفسها مش بتشوفها.';
+  static const String consoleCompaniesCount = 'شركة مشتركة';
+  static const String consoleTrialCount = 'في فترة التجربة';
+  static const String consoleUsersCount = 'مستخدم';
+  static const String consoleNumbersCount = 'رقم واتساب';
+  static const String consoleTable = 'الشركات';
+  static const String consolePlan = 'الباقة';
+  static const String consoleField = 'المجال';
+  static const String consoleUsersNumbers = 'المستخدمين والأرقام';
+  static const String consoleState = 'الحالة';
+  static const String consoleTrial = 'تجربة';
+  static const String consoleActive = 'مفعّلة';
+  static String consoleUsersNumbersValue(int users, int numbers) =>
+      '$users مستخدم · $numbers رقم';
+  static String consoleDetails(String name) => 'تفاصيل $name';
+  static const String consoleChangePlan = 'تغيير الباقة';
+  static const String consoleExtendTrial = 'مد فترة التجربة';
+  static const String consoleSupportLogin = 'دخول كدعم';
+  static const String consoleSupportHint =
+      'الدخول كدعم بيحصل بموافقة الشركة وبيتسجل في سجل النشاط.';
+  static const String consoleActivate = 'تفعيل الحساب';
+  static const String consoleSuspend = 'إيقاف الحساب';
 }
