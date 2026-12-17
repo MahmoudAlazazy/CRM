@@ -57,6 +57,10 @@ enum AppScreen {
   settingsNotifications,
   settingsAudit,
   settingsBilling,
+  reportFunnel,
+  reportSources,
+  reportConversations,
+  reportResponse,
   account,
 }
 
@@ -114,6 +118,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsNotifications ||
     AppScreen.settingsAudit ||
     AppScreen.settingsBilling => AppPermission.settingsManage,
+    AppScreen.reportFunnel ||
+    AppScreen.reportSources ||
+    AppScreen.reportConversations ||
+    AppScreen.reportResponse => AppPermission.reportsView,
   };
 
   String get label => switch (this) {
@@ -169,6 +177,10 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsNotifications => 'الإشعارات',
     AppScreen.settingsAudit => 'سجل المراجعة',
     AppScreen.settingsBilling => 'الاشتراك',
+    AppScreen.reportFunnel => 'تقرير المراحل',
+    AppScreen.reportSources => 'تقرير الإعلانات والمصادر',
+    AppScreen.reportConversations => 'تقرير المحادثات',
+    AppScreen.reportResponse => 'تقرير سرعة الرد',
     AppScreen.account => 'حسابي',
   };
 }

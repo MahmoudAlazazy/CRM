@@ -885,4 +885,54 @@ abstract final class AppStrings {
   static const String settingsBillingUsage = 'استهلاك الحساب الشهر ده';
   static const String settingsBillingUpgrade = 'ترقية الباقة';
   static const String settingsBillingInvoices = 'الفواتير';
+
+  // Reports.
+  static const List<String> reportFilters = <String>[
+    'الشهر',
+    'الفريق',
+    'القناة',
+  ];
+  static const String reportExport = 'تصدير';
+  static const String reportMonth = 'نوفمبر';
+  static const String reportFunnel = 'تقرير المراحل';
+  static const String reportFunnelBody =
+      'كام عميل وصل لكل مرحلة، ونسبة اللي بيعدّوا من مرحلة للي بعدها، ومتوسط الأيام اللي العميل بيقعدها في كل مرحلة.';
+  static const String reportStages = 'المراحل';
+  static const String reportFirstStage = 'أول مرحلة';
+  static String reportPassRate(String percent) => 'بيكمّل $percent';
+  static String reportAvgDays(String days) => 'متوسط $days';
+
+  static const String reportSources = 'تقرير الإعلانات والمصادر';
+  static const String reportSourcesBody =
+      'كل مصدر جاب كام ليد، وكام منهم اتأهل وعمل معاينة واتعاقد.';
+  static const String reportBySource = 'بالمصدر';
+  static const List<String> reportSourceHeads = <String>[
+    'ليدز',
+    'اتأهل',
+    'معاينة',
+    'تعاقد',
+  ];
+  static const String reportByCampaign = 'بالحملة';
+  static String reportCampaignLeads(int count) => '$count ليد';
+  static String reportCampaignDeals(int count) => '$count تعاقد';
+
+  static const String reportConversations = 'تقرير المحادثات';
+  static const String reportConversationsBody =
+      'اتفتح كام محادثة واتقفل كام، وأكتر أيام وساعات بتيجي فيها رسايل.';
+  static const String reportOpenedClosed = 'المحادثات';
+  static const String reportOpened = 'اتفتح';
+  static const String reportClosed = 'اتقفل';
+  static const String reportOpenNow = 'مفتوح دلوقتي';
+  static const String reportBusiestHours = 'أكتر الساعات';
+  static const String reportPeak = 'الذروة 3 م';
+  static const String reportBusiestDays = 'أكتر الأيام: التلات والأربع.';
+
+  static const String reportResponse = 'تقرير سرعة الرد';
+  static const String reportResponseBody =
+      'متوسط أول رد ووقت الإغلاق لكل موظف، وكام عميل اترد عليه في أول 5 دقايق، وكام عميل استنى أكتر من ساعة.';
+  static const String reportPerEmployee = 'لكل موظف';
+  static const String reportFirstReply = 'أول رد';
+  static const String reportCloseTime = 'وقت الإغلاق';
+  static const String reportWithin5 = 'اترد في 5 دقايق';
+  static const String reportOverHour = 'استنى أكتر من ساعة';
 }

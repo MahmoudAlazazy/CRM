@@ -29,6 +29,10 @@ import 'package:sakna_crm/features/console/presentation/console_companies_screen
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_conversations_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_funnel_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_response_screen.dart';
+import 'package:sakna_crm/features/reports/presentation/report_sources_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_audit_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_billing_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
@@ -489,6 +493,42 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/62-settings-billing.png'),
+    );
+  });
+
+  testWidgets('63 report funnel', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportFunnelScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/63-report-funnel.png'),
+    );
+  });
+
+  testWidgets('64 report sources', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportSourcesScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/64-report-sources.png'),
+    );
+  });
+
+  testWidgets('65 report conversations', (WidgetTester tester) async {
+    await pumpRole(
+      tester,
+      AppRole.companyOwner,
+      const ReportConversationsScreen(),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/65-report-conversations.png'),
+    );
+  });
+
+  testWidgets('66 report response', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const ReportResponseScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/66-report-response.png'),
     );
   });
 }
