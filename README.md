@@ -8,7 +8,7 @@ The screens below are the approved design. The Flutter app is being built from t
 
 ## App screens (built so far)
 
-19 screens built and rendered from the Flutter app at 390x844, right-to-left Arabic. These are the implementation; the design galleries further down are the approved reference.
+22 screens built and rendered from the Flutter app at 390x844, right-to-left Arabic. These are the implementation; the design galleries further down are the approved reference.
 
 | # | Screen | File |
 |---|---|---|
@@ -17,25 +17,28 @@ The screens below are the approved design. The Flutter app is being built from t
 | 3 | Industry | [`03-industry.png`](app/screens/03-industry.png) |
 | 4 | Connect WhatsApp | [`04-whatsapp.png`](app/screens/04-whatsapp.png) |
 | 5 | Team | [`05-team.png`](app/screens/05-team.png) |
-| 6 | Lead assignment | [`06-assignment.png`](app/screens/06-assignment.png) |
-| 7 | Ready | [`07-ready.png`](app/screens/07-ready.png) |
-| 8 | Login | [`08-login.png`](app/screens/08-login.png) |
-| 9 | Home | [`09-home.png`](app/screens/09-home.png) |
-| 10 | Leads | [`10-leads.png`](app/screens/10-leads.png) |
-| 11 | Lead profile | [`11-lead-profile.png`](app/screens/11-lead-profile.png) |
-| 12 | Call result | [`12-call-result.png`](app/screens/12-call-result.png) |
-| 13 | Conversations | [`13-conversations.png`](app/screens/13-conversations.png) |
-| 14 | Conversation | [`14-chat.png`](app/screens/14-chat.png) |
-| 15 | Change stage | [`15-change-stage.png`](app/screens/15-change-stage.png) |
-| 16 | Assign and add assistant | [`16-assign.png`](app/screens/16-assign.png) |
-| 17 | Pipeline board | [`17-pipeline.png`](app/screens/17-pipeline.png) |
-| 18 | Lead card | [`18-lead-card.png`](app/screens/18-lead-card.png) |
-| 19 | Loss reason | [`19-loss-reason.png`](app/screens/19-loss-reason.png) |
+| 6 | Monthly goals | [`06-goals.png`](app/screens/06-goals.png) |
+| 7 | Lead assignment | [`07-assignment.png`](app/screens/07-assignment.png) |
+| 8 | Ready | [`08-ready.png`](app/screens/08-ready.png) |
+| 9 | Login | [`09-login.png`](app/screens/09-login.png) |
+| 10 | Home | [`10-home.png`](app/screens/10-home.png) |
+| 11 | Leads | [`11-leads.png`](app/screens/11-leads.png) |
+| 12 | Lead profile | [`12-lead-profile.png`](app/screens/12-lead-profile.png) |
+| 13 | Call result | [`13-call-result.png`](app/screens/13-call-result.png) |
+| 14 | Conversations | [`14-conversations.png`](app/screens/14-conversations.png) |
+| 15 | Conversation | [`15-chat.png`](app/screens/15-chat.png) |
+| 16 | Change stage | [`16-change-stage.png`](app/screens/16-change-stage.png) |
+| 17 | Assign and add assistant | [`17-assign.png`](app/screens/17-assign.png) |
+| 18 | Pipeline board | [`18-pipeline.png`](app/screens/18-pipeline.png) |
+| 19 | Lead card | [`19-lead-card.png`](app/screens/19-lead-card.png) |
+| 20 | Loss reason | [`20-loss-reason.png`](app/screens/20-loss-reason.png) |
+| 21 | Employee profile | [`21-employee-profile.png`](app/screens/21-employee-profile.png) |
+| 22 | Today's work | [`22-today-work.png`](app/screens/22-today-work.png) |
 
-<img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-assignment.png" width="170">
-<img src="app/screens/07-ready.png" width="170"> <img src="app/screens/08-login.png" width="170"> <img src="app/screens/09-home.png" width="170"> <img src="app/screens/10-leads.png" width="170"> <img src="app/screens/11-lead-profile.png" width="170"> <img src="app/screens/12-call-result.png" width="170">
-<img src="app/screens/13-conversations.png" width="170"> <img src="app/screens/14-chat.png" width="170"> <img src="app/screens/15-change-stage.png" width="170"> <img src="app/screens/16-assign.png" width="170"> <img src="app/screens/17-pipeline.png" width="170"> <img src="app/screens/18-lead-card.png" width="170">
-<img src="app/screens/19-loss-reason.png" width="170"> 
+<img src="app/screens/01-register.png" width="170"> <img src="app/screens/02-company.png" width="170"> <img src="app/screens/03-industry.png" width="170"> <img src="app/screens/04-whatsapp.png" width="170"> <img src="app/screens/05-team.png" width="170"> <img src="app/screens/06-goals.png" width="170">
+<img src="app/screens/07-assignment.png" width="170"> <img src="app/screens/08-ready.png" width="170"> <img src="app/screens/09-login.png" width="170"> <img src="app/screens/10-home.png" width="170"> <img src="app/screens/11-leads.png" width="170"> <img src="app/screens/12-lead-profile.png" width="170">
+<img src="app/screens/13-call-result.png" width="170"> <img src="app/screens/14-conversations.png" width="170"> <img src="app/screens/15-chat.png" width="170"> <img src="app/screens/16-change-stage.png" width="170"> <img src="app/screens/17-assign.png" width="170"> <img src="app/screens/18-pipeline.png" width="170">
+<img src="app/screens/19-lead-card.png" width="170"> <img src="app/screens/20-loss-reason.png" width="170"> <img src="app/screens/21-employee-profile.png" width="170"> <img src="app/screens/22-today-work.png" width="170"> 
 
 ## Mobile app screens (18)
 
@@ -90,13 +93,13 @@ The first screens of the conversations group, on the same design system.
 
 ## What is still to build
 
-The screen inventory comes from the CRM guide, which describes 71 screens one by one. 17 are built; 54 remain.
+The screen inventory comes from the CRM guide, which describes 71 screens one by one. 18 are built; 53 remain.
 
 | Group | Screens | Built | Remaining |
 |---|---:|---:|---:|
 | Sign-in and setup | 7 | 7 | 0 |
-| Structure and navigation | 4 | 1 | 3 |
-| Conversations | 12 | 5 | 7 |
+| Structure and navigation | 4 | 3 | 1 |
+| Conversations | 12 | 4 | 8 |
 | Customers | 3 | 2 | 1 |
 | Stages | 2 | 2 | 0 |
 | Agenda | 2 | 0 | 2 |
@@ -107,7 +110,9 @@ The screen inventory comes from the CRM guide, which describes 71 screens one by
 | Reports | 14 | 0 | 14 |
 | Settings | 11 | 0 | 11 |
 | Owner console | 3 | 0 | 3 |
-| **Total** | **71** | **17** | **54** |
+| **Total** | **71** | **18** | **53** |
+
+Three screens are built beyond the guide, from the design set: monthly goals in setup, call result, and the lead card.
 
 ## Design system
 
@@ -126,7 +131,7 @@ The screen inventory comes from the CRM guide, which describes 71 screens one by
 
 ## Status
 
-- Build: 17 of 71 screens from the CRM guide are built and rendering.
+- Build: 18 of 71 screens from the CRM guide are built and rendering.
 - Specification coverage: of 59 items, 14 are fully covered, 12 are partially covered, and 33 are missing. These figures come from a separate audit kept outside this repository.
 - Flutter app: in progress.
 - Backend: not started.
