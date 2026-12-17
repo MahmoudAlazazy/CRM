@@ -114,6 +114,13 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
                       },
                     ),
                     const SizedBox(height: AppSpacing.md),
+                    if (!_loading && _customer.isEmpty)
+                      AppCard(
+                        child: Text(
+                          AppStrings.matchEmpty,
+                          style: AppTypography.caption.copyWith(fontSize: 11),
+                        ),
+                      ),
                     if (_loading)
                       Center(
                         child: CircularProgressIndicator(

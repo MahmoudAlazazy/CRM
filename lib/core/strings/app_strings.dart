@@ -558,6 +558,7 @@ abstract final class AppStrings {
   static const String matchSent = 'اتبعتت';
   static const String matchCompare = 'قارن الوحدات اللي اتبعتت';
   static const String matchSentToast = 'الوحدة اتبعتت للعميل على واتساب';
+  static const String matchEmpty = 'اختار عميل من فوق عشان نشوف الوحدات اللي تناسبه.';
 
   /// "2,450,000 ج" — prices stay Western digits and grouped.
   static String money(int value) {
