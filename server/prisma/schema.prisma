@@ -51,6 +51,7 @@ model Tenant {
   auditEvents AuditEvent[]
   counters    TenantCounter[]
   invitations Invitation[]
+  teams       Team[]
   goals       Goal[]
 
   @@map("tenants")
@@ -87,6 +88,7 @@ model PasswordResetCode {
   userId      String    @map("user_id") @db.Uuid
   email       String
   codeHash    String    @map("code_hash")
+  teamId      String?   @map("team_id") @db.Uuid
   expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
   consumedAt  DateTime? @map("consumed_at") @db.Timestamptz(6)
   attempts    Int       @default(0) @db.SmallInt
@@ -183,6 +185,9 @@ model Membership {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   role   Role   @relation(fields: [tenantId, roleId], references: [tenantId, id], onDelete: Restrict)
+
+  teamsManaged   Team[]       @relation("TeamManager")
+  teamMemberships TeamMember[]
 
   ownedLeads     Lead[]     @relation("LeadOwner")
   createdLeads   Lead[]     @relation("LeadCreator")
@@ -1063,4 +1068,38 @@ model Goal {
   @@unique([tenantId, id])
   @@index([tenantId, periodStart])
   @@map("goals")
+}
+
+/// A sales team: a name, a manager, and the people in it.
+model Team {
+  id                  String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId            String    @map("tenant_id") @db.Uuid
+  name                String
+  managerMembershipId String?   @map("manager_membership_id") @db.Uuid
+  createdBy           String?   @map("created_by") @db.Uuid
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt           DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  tenant  Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  manager Membership?  @relation("TeamManager", fields: [managerMembershipId], references: [id], onDelete: SetNull)
+  members TeamMember[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@map("teams")
+}
+
+model TeamMember {
+  teamId       String   @map("team_id") @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  membershipId String   @map("membership_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  team       Team       @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@id([teamId, membershipId])
+  @@index([membershipId])
+  @@map("team_members")
 }

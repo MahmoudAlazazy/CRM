@@ -26,6 +26,7 @@ import { NotesModule } from './modules/notes/notes.module';
 import { HealthModule } from './modules/health/health.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { DealsModule } from './modules/deals/deals.module';
+import { TeamsModule } from './modules/teams/teams.module';
 import { DemoDataModule } from './modules/demo-data/demo-data.module';
 import { GoalsModule } from './modules/goals/goals.module';
 import { BillingModule } from './modules/billing/billing.module';
@@ -62,6 +63,7 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
     HealthModule,
     BillingModule,
     DealsModule,
+    TeamsModule,
     DashboardModule,
     DemoDataModule,
     GoalsModule,
