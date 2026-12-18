@@ -6,6 +6,8 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/di/app_scope.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
@@ -24,6 +26,35 @@ class SettingsFieldsScreen extends StatelessWidget {
         ('الغرض', 'قائمة', 'سكن، استثمار', false),
         ('ميعاد المتابعة', 'تاريخ', '', false),
       ];
+
+  Future<void> _addField(BuildContext context) async {
+    final Future<void> Function(String)? createField =
+        AppScope.of(context).createField;
+    if (createField == null) {
+      return;
+    }
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: AppStrings.settingsNewField,
+      labels: <String>['اسم الحقل'],
+      hints: <String>['مثال: الميزانية'],
+    );
+    if (values == null || (values['اسم الحقل'] ?? '').isEmpty) {
+      return;
+    }
+    try {
+      await createField(values['اسم الحقل']!);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتضاف الحقل.')),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نضيف الحقل دلوقتي.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +87,7 @@ class SettingsFieldsScreen extends StatelessWidget {
                     AppPrimaryButton(
                       label: AppStrings.settingsNewField,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: () => _addField(context),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     for (final (String, String, String, bool) field in _fields)

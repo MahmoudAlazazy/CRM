@@ -16,7 +16,7 @@ export const ACCOUNTS = {
   nileOwner: 'owner@nile-estates.dev',
 } as const;
 
-export const DEMO_TENANT = 'سكنى للعقارات';
+export const DEMO_TENANT = 'سكنا للعقارات';
 export const NILE_TENANT = 'النيل للعقارات';
 
 export interface Harness {

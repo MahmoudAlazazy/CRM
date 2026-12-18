@@ -32,6 +32,21 @@ class ApiTeamRepository {
     });
   }
 
+  /// Adds a canned reply the team can reuse.
+  Future<void> createReply({required String title, required String body}) async {
+    await _client.post('/settings/replies', body: <String, Object?>{
+      'title': title.trim(),
+      'body': body.trim(),
+    });
+  }
+
+  /// Adds an extra field to the lead record.
+  Future<void> createField(String labelAr) async {
+    await _client.post('/settings/fields', body: <String, Object?>{
+      'labelAr': labelAr.trim(),
+    });
+  }
+
   /// Creates a task on today's list.
   Future<void> createTask(String title) async {
     await _client.post('/tasks', body: <String, Object?>{'title': title.trim()});

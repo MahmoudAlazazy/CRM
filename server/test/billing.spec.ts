@@ -166,7 +166,7 @@ describe('billing', () => {
       .expect(200);
 
     expect(response.body.data.length).toBeGreaterThanOrEqual(3);
-    const demo = response.body.data.find((tenant: any) => tenant.name === 'سكنى للعقارات');
+    const demo = response.body.data.find((tenant: any) => tenant.name === 'سكنا للعقارات');
     expect(demo.planCode).toBe('trial');
     expect(demo.subscriptionStatus).toBe('trial');
     expect(demo.trialEndsAt).toBeTruthy();
@@ -301,7 +301,7 @@ describe('subscription requests', () => {
       .expect(200);
     const row = queue.body.data.find((item: any) => item.id === created.body.data.id);
     expect(row).toBeDefined();
-    expect(row.tenantName).toBe('سكنى للعقارات');
+    expect(row.tenantName).toBe('سكنا للعقارات');
     expect(row.planCode).toBe('growth');
     expect(Number(row.priceMonthly)).toBe(5000);
   });

@@ -37,6 +37,7 @@ model Tenant {
 
   memberships Membership[]
   branches    Branch[]
+  replyTemplates ReplyTemplate[]
   roles       Role[]
   pipelines   Pipeline[]
   leads       Lead[]
@@ -853,4 +854,22 @@ model FileBlob {
 
   @@index([tenantId])
   @@map("file_blobs")
+}
+
+/// A canned reply the team can drop into a conversation.
+model ReplyTemplate {
+  id        String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  title     String
+  body      String
+  shortcut  String?
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, deletedAt])
+  @@map("reply_templates")
 }

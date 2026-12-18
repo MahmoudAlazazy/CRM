@@ -6,6 +6,8 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/di/app_scope.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
@@ -39,6 +41,37 @@ class SettingsRepliesScreen extends StatelessWidget {
     'مش جاهز',
     'معاينة اتحددت',
   ];
+
+  Future<void> _addReply(BuildContext context) async {
+    final Future<void> Function(String, String)? createReply =
+        AppScope.of(context).createReply;
+    if (createReply == null) {
+      return;
+    }
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: AppStrings.settingsNewReply,
+      labels: <String>['عنوان الرد', 'نص الرد'],
+      hints: <String>['ترحيب', 'أهلاً بحضرتك…'],
+    );
+    if (values == null ||
+        (values['عنوان الرد'] ?? '').isEmpty ||
+        (values['نص الرد'] ?? '').isEmpty) {
+      return;
+    }
+    try {
+      await createReply(values['عنوان الرد']!, values['نص الرد']!);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتحفظ الرد.')),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نحفظ الرد دلوقتي.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +143,7 @@ class SettingsRepliesScreen extends StatelessWidget {
                     AppOutlinedButton(
                       label: AppStrings.settingsNewReply,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: () => _addReply(context),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(

@@ -24,7 +24,7 @@ describe('auth', () => {
     expect(body.refreshToken).toEqual(expect.any(String));
     expect(body.expiresIn).toBeGreaterThan(0);
     expect(body.membership.roleKey).toBe('sales');
-    expect(body.tenant.name).toBe('سكنى للعقارات');
+    expect(body.tenant.name).toBe('سكنا للعقارات');
     expect(body.user.email).toBe(ACCOUNTS.sales);
     expect(body.user).not.toHaveProperty('passwordHash');
   });
@@ -132,7 +132,7 @@ describe('auth', () => {
 
     expect(response.body.data.user.email).toBe(ACCOUNTS.manager);
     expect(response.body.data.membership.roleKey).toBe('team_manager');
-    expect(response.body.data.tenant.name).toBe('سكنى للعقارات');
+    expect(response.body.data.tenant.name).toBe('سكنا للعقارات');
     expect(response.body.data.permissions).toContain('leads.edit');
     expect(response.body.data.permissions).not.toContain('billing.view');
     expect(response.body.meta.tenantId).toBe(session.tenantId);

@@ -45,6 +45,8 @@ class AppDependencies {
     this.inviteStaff,
     this.createStage,
     this.addTask,
+    this.createReply,
+    this.createField,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -79,6 +81,8 @@ class AppDependencies {
   final Future<void> Function(String email, String roleKey)? inviteStaff;
   final Future<void> Function(String name)? createStage;
   final Future<void> Function(String title)? addTask;
+  final Future<void> Function(String title, String body)? createReply;
+  final Future<void> Function(String labelAr)? createField;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;
