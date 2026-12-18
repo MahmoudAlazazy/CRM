@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { AuthContext } from '../../common/types/auth-context';
@@ -12,18 +12,18 @@ class CreateWorkflowDto {
   @IsString() @MinLength(2) @MaxLength(120) name: string;
   @IsOptional() @IsBoolean() enabled?: boolean;
   @IsIn(TRIGGERS) trigger: string;
+  @IsOptional() @IsObject() triggerConfig?: Record<string, unknown>;
   @IsOptional() @IsObject() conditions?: Record<string, unknown>;
   @IsArray() actions: Record<string, unknown>[];
-  @IsOptional() @IsInt() position?: number;
 }
 
 class UpdateWorkflowDto {
   @IsOptional() @IsString() @MinLength(2) @MaxLength(120) name?: string;
   @IsOptional() @IsBoolean() enabled?: boolean;
   @IsOptional() @IsIn(TRIGGERS) trigger?: string;
+  @IsOptional() @IsObject() triggerConfig?: Record<string, unknown>;
   @IsOptional() @IsObject() conditions?: Record<string, unknown>;
   @IsOptional() @IsArray() actions?: Record<string, unknown>[];
-  @IsOptional() @IsInt() position?: number;
 }
 
 @ApiTags('Workflows')

@@ -274,8 +274,18 @@ export class WorkflowsService {
       }
       case 'create_task': {
         const dueAt = new Date(Date.now() + (action.dueInDays ?? 1) * 24 * 60 * 60 * 1000);
+        // The lead's owner, then the rule's target, then the company owner:
+        // a task always has someone responsible for it.
+        const owner = await tx.membership.findFirst({
+          where: {
+            tenantId: ctx.tenantId,
+            status: 'active',
+            role: { key: 'company_owner' },
+          },
+          select: { id: true },
+        });
         const assignee =
-          action.assignTo ?? lead.ownerMembershipId ?? ctx.membershipId;
+          lead.ownerMembershipId || action.assignTo || owner?.id;
         if (!assignee) throw new Error('مفيش موظف مسؤول عن الليد.');
         const task = await tx.task.create({
           data: {
@@ -285,7 +295,7 @@ export class WorkflowsService {
             status: 'open',
             dueAt,
             assignedMembershipId: assignee,
-            createdBy: ctx.membershipId,
+            createdBy: ctx.membershipId || null,
             leadId: lead.id,
           },
         });

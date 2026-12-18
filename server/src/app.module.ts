@@ -14,6 +14,7 @@ import { TasksModule } from './modules/tasks/tasks.module';
 import { BranchesModule } from './modules/branches/branches.module';
 import { ConversationsModule } from './modules/conversations/conversations.module';
 import { WorkflowsModule } from './modules/workflows/workflows.module';
+import { SchedulerModule } from './modules/scheduler/scheduler.module';
 import { ProjectsModule } from './modules/projects/projects.module';
 import { SettingsExtrasModule } from './modules/settings_extras/settings-extras.module';
 import { FilesModule } from './modules/files/files.module';
@@ -42,6 +43,7 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
     BranchesModule,
     ConversationsModule,
     WorkflowsModule,
+    SchedulerModule,
     ProjectsModule,
     SettingsExtrasModule,
     FilesModule,
