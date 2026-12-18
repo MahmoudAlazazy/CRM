@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/api/api_client.dart';
 import '../../../../core/di/app_scope.dart';
 import '../../../../core/strings/app_strings.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/arabic_digits.dart';
 import '../../../../core/widgets/app_info_panel.dart';
 import '../../../../core/widgets/setup_header.dart';
@@ -140,11 +142,24 @@ class _ReadyScreenState extends State<ReadyScreen> {
       onFooter: _createAccount,
       children: <Widget>[
         SetupSummaryCard(entries: _entries),
-        if (_error != null)
+        if (_error != null) ...<Widget>[
           AppInfoPanel(
             icon: Icons.error_outline_rounded,
             title: _error!,
           ),
+          Center(
+            child: TextButton(
+              onPressed: _submitting ? null : () => Navigator.of(context).maybePop(),
+              child: Text(
+                'رجوع',
+                style: AppTypography.bodyStrong.copyWith(
+                  fontSize: 12.5,
+                  color: AppColors.sandText,
+                ),
+              ),
+            ),
+          ),
+        ],
         const AppInfoPanel(
           icon: Icons.info_outline_rounded,
           title: AppStrings.readyNote,

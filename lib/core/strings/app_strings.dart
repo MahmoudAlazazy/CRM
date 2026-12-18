@@ -324,7 +324,7 @@ abstract final class AppStrings {
   static const String readyNoTeam = 'لم تُضف موظفين';
   static const String readyNote =
       'بعد الربط الحقيقي، الرسائل بتظهر في المحادثات وبتتوزع حسب القاعدة اللي اخترتها.';
-  static const String readyAction = 'ادخل على الداشبورد';
+  static const String readyAction = 'إنشاء الحساب';
 
   static String readyStagesCount(String count) => '$count مراحل';
 

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart' show debugPrint;
 
 /// A failure returned by the API, in the contract's shape:
 /// `{ "error": { "code", "message", "fields", "requestId" } }`.
@@ -102,13 +103,21 @@ class ApiClient {
       if (auth && accessToken != null) 'authorization': 'Bearer $accessToken',
     };
 
+    if (baseUrl.isEmpty) {
+      throw const ApiUnreachable(
+        'التطبيق مش متظبّط على عنوان السيرفر. اتصل بالدعم أو أعد تثبيت النسخة الصح.',
+      );
+    }
+
     http.Response response;
     try {
       response = await _dispatch(method, uri, headers, body).timeout(_timeout);
     } on TimeoutException {
-      throw const ApiUnreachable('انتهت مدة الاتصال بالخادم');
+      throw const ApiUnreachable('السيرفر مش بيرد دلوقتي. جرّب تاني بعد شوية.');
     } catch (error) {
-      throw ApiUnreachable('تعذّر الاتصال بالخادم: $error');
+      // The technical detail belongs in the logs, not on a screen.
+      debugPrint('API unreachable: $method $uri -> $error');
+      throw const ApiUnreachable('تعذّر الاتصال بالسيرفر. راجع الإنترنت وجرّب تاني.');
     }
 
     if (response.statusCode == 401 && auth && !retried && onUnauthorized != null) {

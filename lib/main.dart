@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'core/api/api_client.dart';
+import 'core/config/app_config.dart';
 import 'core/di/app_scope.dart';
 import 'core/storage/token_store.dart';
 import 'core/theme/app_theme_controller.dart';
@@ -39,12 +40,10 @@ import 'features/today/data/mock_today_repository.dart';
 import 'features/today/domain/usecases/get_today_work.dart';
 
 /// Composition root: the only place that knows which implementations exist.
-/// Where the API lives. Override at build time:
-/// `flutter run --dart-define=SAKNA_API_URL=http://10.0.2.2:3000/api/v1`.
-const String _apiBaseUrl = String.fromEnvironment(
-  'SAKNA_API_URL',
-  defaultValue: 'http://127.0.0.1:3000/api/v1',
-);
+/// The API address comes from the build (`--dart-define=SAKNA_API_URL=...`), never
+/// from a constant in the code: see [AppConfig]. For a device on the same Wi-Fi as
+/// the development machine use `http://<machine-ip>:3000/api/v1`; for the deployed
+/// server use its public https address.
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,7 +56,7 @@ Future<void> main() async {
     ),
   );
 
-  final ApiClient apiClient = ApiClient(baseUrl: _apiBaseUrl);
+  final ApiClient apiClient = ApiClient(baseUrl: AppConfig.apiBaseUrl);
   final ApiSessionRepository sessionRepository = ApiSessionRepository(
     client: apiClient,
     tokenStore: SecureTokenStore(),
