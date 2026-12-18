@@ -2,13 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../strings/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
+import '../theme/app_theme.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'app_buttons.dart';
+import 'setup_header.dart';
 
-/// Frame shared by the setup screens: green header, scrolling body and a
-/// fixed footer action with the design-preview note.
-class SetupScaffold extends StatelessWidget {
+/// Frame shared by the setup screens: sky header, scrolling body and a fixed
+/// footer action.
+///
+/// Setup always renders in the light sky look the user picked for the signup
+/// flow, whatever look the app itself is set to: the palette is applied while a
+/// setup screen is mounted and put back when the flow ends.
+class SetupScaffold extends StatefulWidget {
   const SetupScaffold({
     required this.header,
     required this.children,
@@ -27,7 +34,35 @@ class SetupScaffold extends StatelessWidget {
   final bool footerLoading;
 
   @override
+  State<SetupScaffold> createState() => _SetupScaffoldState();
+}
+
+class _SetupScaffoldState extends State<SetupScaffold> {
+  AppPalette? _previous;
+
+  @override
+  void initState() {
+    super.initState();
+    _previous = AppColors.palette;
+    AppColors.apply(AppPalette.sky);
+  }
+
+  @override
+  void dispose() {
+    if (_previous != null) AppColors.apply(_previous!);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    return Theme(
+      data: AppTheme.build(AppPalette.sky),
+      child: _buildBody(context),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    final Widget header = widget.header;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Column(
@@ -44,7 +79,7 @@ class SetupScaffold extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  for (final Widget child in children)
+                  for (final Widget child in widget.children)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: child,
@@ -54,9 +89,9 @@ class SetupScaffold extends StatelessWidget {
             ),
           ),
           _SetupFooter(
-            label: footerLabel,
-            onPressed: onFooter,
-            isLoading: footerLoading,
+            label: widget.footerLabel,
+            onPressed: widget.onFooter,
+            isLoading: widget.footerLoading,
           ),
         ],
       ),
