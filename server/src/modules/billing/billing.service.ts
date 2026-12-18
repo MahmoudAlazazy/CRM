@@ -352,7 +352,10 @@ export class BillingService {
   }
 
   /** A company asks for a plan; nothing changes until the platform approves. */
-  async requestPlan(ctx: AuthContext, dto: { planId?: string; planCode?: string; note?: string }) {
+  async requestPlan(
+    ctx: AuthContext,
+    dto: { planId?: string; planCode?: string; note?: string; billingCycle?: string },
+  ) {
     const plan = dto.planId
       ? await this.prisma.plan.findUnique({ where: { id: dto.planId } })
       : dto.planCode
@@ -375,7 +378,11 @@ export class BillingService {
           planId: plan.id,
           requestedBy: ctx.userId,
           status: 'pending',
-          note: dto.note ?? null,
+          note:
+            dto.note ??
+            (dto.billingCycle
+              ? `طلب من التطبيق — دورة ${dto.billingCycle === 'yearly' ? 'سنوية' : 'شهرية'}`
+              : null),
         },
       });
       await this.audit.record(tx, ctx, {

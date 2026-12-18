@@ -11,6 +11,7 @@ import {
 } from '../../common/http/pagination';
 import { normalizePhone } from '../../common/phone';
 import { AuditService } from '../audit/audit.service';
+import { WorkflowsService } from '../workflows/workflows.service';
 import { CreateLeadDto, ListLeadsQueryDto, UpdateLeadDto } from './dto/lead.dto';
 
 const LEAD_INCLUDE = {
@@ -26,6 +27,7 @@ export class LeadsService {
   constructor(
     private readonly tenant: TenantService,
     private readonly audit: AuditService,
+    private readonly workflows: WorkflowsService,
   ) {}
 
   async list(ctx: AuthContext, query: ListLeadsQueryDto) {
@@ -148,6 +150,9 @@ export class LeadsService {
       });
 
       return { ...this.serialize(lead), duplicateCandidates: duplicates };
+    }).then(async (created) => {
+      await this.workflows.dispatch(ctx, 'lead.created', created.id);
+      return created;
     });
   }
 
@@ -232,7 +237,15 @@ export class LeadsService {
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const lead = await this.findLead(tx, ctx, leadId);
       const stage = await this.resolveStage(tx, ctx, stageId);
-      if (lead.stageId === stage.id) return this.serialize(await tx.lead.findUniqueOrThrow({ where: { id: lead.id }, include: LEAD_INCLUDE }));
+      if (lead.stageId === stage.id) {
+        return {
+          serialized: this.serialize(
+            await tx.lead.findUniqueOrThrow({ where: { id: lead.id }, include: LEAD_INCLUDE }),
+          ),
+          stageKey: stage.key,
+          unchanged: true,
+        };
+      }
 
       const updated = await tx.lead.update({
         where: { tenantId_id: { tenantId: ctx.tenantId, id: lead.id } },
@@ -258,7 +271,14 @@ export class LeadsService {
         before: { stageId: lead.stageId },
         after: { stageId: stage.id },
       });
-      return this.serialize(updated);
+      return { serialized: this.serialize(updated), stageKey: stage.key, unchanged: false };
+    }).then(async (result) => {
+      if (!result.unchanged) {
+        await this.workflows.dispatch(ctx, 'lead.stage_changed', result.serialized.id, {
+          stageKey: result.stageKey,
+        });
+      }
+      return result.serialized;
     });
   }
 

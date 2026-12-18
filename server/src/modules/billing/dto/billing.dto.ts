@@ -236,6 +236,11 @@ export class AssignSubscriptionDto {
 }
 
 export class RequestPlanDto {
+  @ApiPropertyOptional({ enum: ['monthly', 'yearly'], description: 'Billing cycle the company picked' })
+  @IsOptional()
+  @IsIn(['monthly', 'yearly'])
+  billingCycle?: string;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
