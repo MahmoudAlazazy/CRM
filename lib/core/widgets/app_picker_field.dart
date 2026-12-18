@@ -12,6 +12,7 @@ class AppPickerField extends StatelessWidget {
     required this.hint,
     this.onTap,
     this.labelGap = 13,
+    this.height = AppSpacing.fieldHeight - 4,
     super.key,
   });
 
@@ -20,6 +21,10 @@ class AppPickerField extends StatelessWidget {
   final String hint;
   final VoidCallback? onTap;
   final double labelGap;
+
+  /// The field box height. A picker standing next to a text field passes the
+  /// same value, so a row of two fields lines up exactly.
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,7 @@ class AppPickerField extends StatelessWidget {
             onTap: onTap,
             borderRadius: AppRadius.fieldBorder,
             child: Container(
-              height: AppSpacing.fieldHeight - 4,
+              height: height,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               decoration: BoxDecoration(
                 borderRadius: AppRadius.fieldBorder,

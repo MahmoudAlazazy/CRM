@@ -98,7 +98,12 @@ class _PlansScreenState extends State<PlansScreen> {
               subtitle: AppStrings.plansSubtitle,
             ),
             footerLabel: 'حاول تاني',
-            onFooter: () => setState(() => _plans = _load()),
+            onFooter: () {
+              final Future<List<PlanOption>> retry = _load();
+              setState(() {
+                _plans = retry;
+              });
+            },
             children: const <Widget>[
               AppInfoPanel(
                 icon: Icons.error_outline_rounded,

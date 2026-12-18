@@ -52,6 +52,8 @@ class CompanyDetailsCard extends StatelessWidget {
                   label: AppStrings.companyTimezoneLabel,
                   value: timezone,
                   hint: AppStrings.pickerChoose,
+                  height: 44,
+                  labelGap: 8,
                   onTap: onPickTimezone,
                 ),
               ),
@@ -76,6 +78,8 @@ class CompanyDetailsCard extends StatelessWidget {
                 child: AppPickerField(
                   value: teamSize,
                   hint: AppStrings.pickerChoose,
+                  height: 44,
+                  labelGap: 8,
                   onTap: onPickTeamSize,
                 ),
               ),
@@ -103,7 +107,7 @@ class _AddBranchButton extends StatelessWidget {
         onTap: onPressed,
         borderRadius: AppRadius.fieldBorder,
         child: Container(
-          height: AppSpacing.fieldHeight - 4,
+          height: 44,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: AppRadius.fieldBorder,
