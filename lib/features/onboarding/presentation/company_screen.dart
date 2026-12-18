@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/strings/app_strings.dart';
@@ -92,6 +95,26 @@ class _CompanyScreenState extends State<CompanyScreen> {
     );
   }
 
+  Uint8List? _logo;
+  int _branches = 1;
+
+  Future<void> _pickLogo() async {
+    final XFile? picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 88,
+    );
+    if (picked == null) {
+      return;
+    }
+    final Uint8List bytes = await picked.readAsBytes();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _logo = bytes);
+  }
+
   @override
   Widget build(BuildContext context) {
     return SetupScaffold(
@@ -106,7 +129,11 @@ class _CompanyScreenState extends State<CompanyScreen> {
       footerLabel: AppStrings.continueAction,
       onFooter: _continue,
       children: <Widget>[
-        const CompanyLogoCard(hasLogo: false),
+        CompanyLogoCard(
+          hasLogo: _logo != null,
+          preview: _logo,
+          onPick: _pickLogo,
+        ),
         CompanyDetailsCard(
           nameController: _name,
           cityController: _city,
@@ -114,7 +141,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
           teamSize: _teamSize,
           onPickTimezone: _pickTimezone,
           onPickTeamSize: _pickTeamSize,
-          onAddBranch: () => setState(() {}),
+          onAddBranch: () => setState(() => _branches += 1),
         ),
         CompanyScheduleCard(fromController: _from, toController: _to),
       ],

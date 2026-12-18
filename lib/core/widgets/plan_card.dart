@@ -164,8 +164,8 @@ class PlanCard extends StatelessWidget {
               // The bar, running past the card's sides with darker ends.
               Positioned(
                 top: h * _barTop,
-                left: -12,
-                right: -12,
+                left: 0,
+                right: 0,
                 height: h * _barHeight,
                 child: Row(
                   children: <Widget>[
