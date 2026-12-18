@@ -1,8 +1,8 @@
-import '../../leads/data/mock_leads_data.dart';
-import '../domain/home_overview.dart';
-import '../domain/home_repository.dart';
+import 'package:sakna_crm/features/leads/data/mock_leads_data.dart';
+import 'package:sakna_crm/features/home/domain/home_overview.dart';
+import 'package:sakna_crm/features/home/domain/home_repository.dart';
 
-/// In-memory demo data. No network calls in phase 1.
+/// Fixed home data for widget tests. The app itself never uses it.
 class MockHomeRepository implements HomeRepository {
   const MockHomeRepository();
 

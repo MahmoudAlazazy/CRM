@@ -28,7 +28,7 @@ import 'package:sakna_crm/features/conversations/data/mock_conversation_reposito
 import 'package:sakna_crm/features/conversations/domain/usecases/get_conversation_thread.dart';
 import 'package:sakna_crm/features/conversations/domain/usecases/get_conversations.dart';
 import 'package:sakna_crm/features/conversations/presentation/chat_screen.dart';
-import 'package:sakna_crm/features/home/data/mock_home_repository.dart';
+import 'support/mock_home_repository.dart';
 import 'package:sakna_crm/features/home/domain/usecases/get_home_overview.dart';
 import 'package:sakna_crm/features/leads/data/mock_leads_data.dart';
 import 'package:sakna_crm/features/leads/data/mock_leads_repository.dart';

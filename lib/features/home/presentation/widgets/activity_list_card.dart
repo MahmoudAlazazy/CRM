@@ -19,6 +19,20 @@ class ActivityListCard extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Column(
         children: <Widget>[
+          if (activities.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.cardPadding,
+                vertical: 18,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  'مفيش نشاط لسه — أول ما يتحرك عميل هيظهر هنا.',
+                  style: AppTypography.caption,
+                ),
+              ),
+            ),
           for (int index = 0; index < activities.length; index++) ...<Widget>[
             if (index > 0)
               const Padding(
