@@ -873,3 +873,50 @@ model ReplyTemplate {
   @@index([tenantId, deletedAt])
   @@map("reply_templates")
 }
+
+/// A development the company sells from.
+model Project {
+  id          String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  name        String
+  city        String?
+  developer   String?
+  description String?
+  status      String    @default("active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  units Unit[]
+
+  @@index([tenantId])
+  @@map("projects")
+}
+
+/// One sellable unit inside a project.
+model Unit {
+  id               String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId         String    @map("tenant_id") @db.Uuid
+  projectId        String    @map("project_id") @db.Uuid
+  code             String
+  unitType         String?   @map("unit_type")
+  bedrooms         Int?
+  bathrooms        Int?
+  areaSqm          Decimal?  @map("area_sqm") @db.Decimal(8, 2)
+  price            Decimal   @db.Decimal(14, 2)
+  downPayment      Decimal?  @map("down_payment") @db.Decimal(14, 2)
+  installmentYears Int?      @map("installment_years")
+  status           String    @default("available")
+  floor            String?
+  notes            String?
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([projectId])
+  @@map("units")
+}
