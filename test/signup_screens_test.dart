@@ -295,8 +295,13 @@ void main() {
     expect(find.text('حاول تاني'), findsOneWidget);
   });
 
-  Future<void> shot(WidgetTester tester, Widget screen, String name) async {
-    await pump(tester, screen);
+  Future<void> shot(
+    WidgetTester tester,
+    Widget screen,
+    String name, {
+    ApiBillingRepository? billing,
+  }) async {
+    await pump(tester, screen, billing: billing);
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
@@ -341,6 +346,7 @@ void main() {
       tester,
       const PlansScreen(draft: _draft, options: _options),
       '09-plans-error',
+      billing: _FakeBilling(fail: true),
     );
   });
 
