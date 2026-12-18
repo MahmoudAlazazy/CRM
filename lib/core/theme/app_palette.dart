@@ -209,7 +209,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     dangerTint: Color(0xFFFCE9E7),
   );
 
-  /// Deep sky blue — the app's default look (user decision, 2026-12-18).
+  /// Deep sky blue — an optional dark look; the light sky is the default.
   /// Same token structure as every other palette, only the values are dark.
   static const AppPalette skyDark = AppPalette(
     id: AppThemeId.skyDark,
@@ -291,10 +291,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   static const List<AppPalette> all = <AppPalette>[
+    sky,
     skyDark,
     burgundy,
     graphite,
-    sky,
     green,
   ];
 
@@ -303,7 +303,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// The palette in force right now. Set by the theme controller and used by
   /// pure style helpers that have no [BuildContext].
-  static AppPalette current = skyDark;
+  static AppPalette current = sky;
 
   /// The palette in force for [context].
   static AppPalette of(BuildContext context) =>
