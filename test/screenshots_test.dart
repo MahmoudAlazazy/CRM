@@ -2,8 +2,12 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_company_screen.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_theme.dart';
@@ -83,6 +87,8 @@ void main() {
     WidgetTester tester,
     Widget screen, {
     bool darkStatusBar = false,
+    AppPalette palette = AppPalette.burgundy,
+    AppDependencies? dependencies,
   }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -91,7 +97,7 @@ void main() {
     await tester.pumpWidget(
       AppScope(
         session: session,
-        dependencies: const AppDependencies(
+        dependencies: dependencies ?? const AppDependencies(
           getHomeOverview: GetHomeOverview(MockHomeRepository()),
           getLeads: GetLeads(MockLeadsRepository()),
           getLeadProfile: GetLeadProfile(MockLeadsRepository()),
@@ -113,7 +119,7 @@ void main() {
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.build(AppPalette.burgundy),
+          theme: AppTheme.build(palette),
           locale: const Locale('ar'),
           supportedLocales: const <Locale>[Locale('ar')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -439,6 +445,48 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/23-not-allowed.png'),
+    );
+  });
+
+  testWidgets('settings company on the sky palette with a logo and branches', (
+    WidgetTester tester,
+  ) async {
+    final Uint8List logo = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mMQT+knCTGMahjVMHw1AADy2goQyMFvJAAAAABJRU5ErkJggg==',
+    );
+    await pumpScreen(
+      tester,
+      const SettingsCompanyScreen(),
+      palette: AppPalette.sky,
+      dependencies: AppDependencies(
+        getHomeOverview: const GetHomeOverview(MockHomeRepository()),
+        getLeads: const GetLeads(MockLeadsRepository()),
+        getLeadProfile: const GetLeadProfile(MockLeadsRepository()),
+        getConversations: const GetConversations(MockConversationRepository()),
+        getConversationThread: const GetConversationThread(
+          MockConversationRepository(),
+        ),
+        getPipeline: const GetPipeline(MockLeadsRepository()),
+        getSetupOptions: const GetSetupOptions(MockOnboardingRepository()),
+        completeOnboarding: const CompleteOnboarding(MockOnboardingRepository()),
+        getEmployeeProfile: const GetEmployeeProfile(MockStaffRepository()),
+        getTodayWork: const GetTodayWork(MockTodayRepository()),
+        getAgenda: const GetAgenda(MockAgendaRepository()),
+        createAppointment: const CreateAppointment(MockAgendaRepository()),
+        getProjects: const GetProjects(MockProjectsRepository()),
+        getUnits: const GetUnits(MockProjectsRepository()),
+        getUnitMatches: const GetUnitMatches(MockProjectsRepository()),
+        sendUnitMatch: const SendUnitMatch(MockProjectsRepository()),
+        loadLogo: () async => logo,
+        loadBranches: () async => <(String, String)>[
+          ('01', 'الفرع الرئيسي — القاهرة'),
+          ('02', 'فرع سوهاج'),
+        ],
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/company-sky.png'),
     );
   });
 }
