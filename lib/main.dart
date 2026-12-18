@@ -32,6 +32,8 @@ import 'features/leads/domain/usecases/get_pipeline.dart';
 import 'features/onboarding/data/api_billing_repository.dart';
 import 'features/onboarding/data/api_onboarding_repository.dart';
 import 'features/onboarding/domain/usecases/get_plans.dart';
+import 'features/settings/domain/usecases/get_billing_overview.dart';
+import 'features/settings/domain/usecases/request_plan.dart';
 import 'features/onboarding/domain/usecases/complete_onboarding.dart';
 import 'features/onboarding/domain/usecases/get_setup_options.dart';
 import 'features/projects/data/mock_projects_repository.dart';
@@ -69,6 +71,8 @@ Future<void> main() async {
   final ApiLeadsRepository leadsRepository = ApiLeadsRepository(apiClient);
   final ApiPasswordResetRepository passwordResetRepository =
       ApiPasswordResetRepository(apiClient);
+  final ApiBillingRepository billingRepository =
+      ApiBillingRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
   const MockConversationRepository conversationRepository =
       MockConversationRepository();

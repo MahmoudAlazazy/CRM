@@ -5,6 +5,8 @@ import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
 import '../../features/auth/domain/usecases/request_password_reset.dart';
 import '../../features/auth/domain/usecases/reset_password.dart';
+import '../../features/settings/domain/usecases/get_billing_overview.dart';
+import '../../features/settings/domain/usecases/request_plan.dart';
 import '../../features/projects/domain/usecases/get_projects.dart';
 import '../../features/projects/domain/usecases/get_unit_matches.dart';
 import '../../features/projects/domain/usecases/get_units.dart';
@@ -47,6 +49,8 @@ class AppDependencies {
     required this.sendUnitMatch,
     this.requestPasswordReset,
     this.resetPassword,
+    this.getBillingOverview,
+    this.requestPlan,
   });
 
   final GetHomeOverview getHomeOverview;
@@ -72,6 +76,10 @@ class AppDependencies {
   /// Forgot / reset password, public endpoints used before sign-in.
   final RequestPasswordReset? requestPasswordReset;
   final ResetPassword? resetPassword;
+
+  /// The settings billing screen: the company's subscription and plan requests.
+  final GetBillingOverview? getBillingOverview;
+  final RequestPlan? requestPlan;
 }
 
 /// Provides the use cases and the active session down the widget tree.

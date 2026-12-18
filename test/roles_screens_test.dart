@@ -5,6 +5,12 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
+import 'package:sakna_crm/core/api/api_client.dart';
+import 'package:sakna_crm/features/onboarding/data/api_billing_repository.dart';
+import 'package:sakna_crm/features/settings/domain/billing_overview.dart';
+import 'package:sakna_crm/features/settings/domain/usecases/get_billing_overview.dart';
+import 'package:sakna_crm/features/settings/domain/usecases/request_plan.dart';
+
 import 'package:sakna_crm/core/strings/app_strings.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/widgets/app_card.dart';
@@ -104,6 +110,39 @@ Future<void> pumpRoleForMeasure(WidgetTester tester, Widget screen) async {
   await tester.pumpAndSettle();
 }
 
+/// The billing screen reads the server; the picture uses the seeded demo company.
+class _FakeBillingOverview extends ApiBillingRepository {
+  _FakeBillingOverview() : super(ApiClient(baseUrl: ''));
+
+  @override
+  Future<BillingOverview> fetchOverview() async => const BillingOverview(
+        planName: 'النمو',
+        planCode: 'growth',
+        status: 'active',
+        daysLeft: null,
+        usage: <UsageRow>[
+          UsageRow('المستخدمين', 24, 30),
+          UsageRow('العملاء', 1240, 5000),
+        ],
+        plans: <BillingPlan>[
+          BillingPlan(
+            code: 'growth',
+            name: 'النمو',
+            tagline: 'فريق بيسخن والأتمتة شغالة',
+            monthlyPrice: 5000,
+            yearlyPrice: 50000,
+            currency: 'EGP',
+          ),
+        ],
+      );
+
+  @override
+  Future<void> requestPlan({
+    required String planCode,
+    required String billingCycle,
+  }) async {}
+}
+
 void main() {
   setUpAll(loadAppFonts);
 
@@ -134,7 +173,7 @@ void main() {
     await tester.pumpWidget(
       AppScope(
         session: session,
-        dependencies: const AppDependencies(
+        dependencies: AppDependencies(
           getHomeOverview: GetHomeOverview(MockHomeRepository()),
           getLeads: GetLeads(MockLeadsRepository()),
           getLeadProfile: GetLeadProfile(MockLeadsRepository()),
@@ -153,6 +192,8 @@ void main() {
           getUnits: GetUnits(MockProjectsRepository()),
           getUnitMatches: GetUnitMatches(MockProjectsRepository()),
           sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
+          getBillingOverview: GetBillingOverview(_FakeBillingOverview()),
+          requestPlan: RequestPlan(_FakeBillingOverview()),
         ),
         child: AppThemeScope(
           controller: AppThemeController(initial: AppThemeId.burgundy),

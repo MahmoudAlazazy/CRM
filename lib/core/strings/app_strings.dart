@@ -941,7 +941,18 @@ abstract final class AppStrings {
   static const String settingsBillingRenewal = 'بتتجدد في 1 يناير';
   static const String settingsBillingUsage = 'استهلاك الحساب الشهر ده';
   static const String settingsBillingUpgrade = 'ترقية الباقة';
-  static const String settingsBillingInvoices = 'الفواتير';
+  static const String billingUnavailable = 'الاشتراك مش متاح في النسخة دي.';
+  static const String billingRetry = 'حاول تاني';
+  static const String billingNoPlans = 'مفيش باقات متاحة دلوقتي.';
+  static const String billingActive = 'الاشتراك شغال.';
+  static const String billingChoosePlan = 'اختار الباقة';
+  static const String billingCurrentPlan = 'الباقة الحالية';
+  static const String billingRequestMonthly = 'اطلب شهري';
+  static const String billingRequestYearly = 'اطلب سنوي';
+  static String billingTrialDays(int days) =>
+      'تجربة — باقي ${ArabicDigits.of(days)} يوم';
+  static String billingRequestSent(String plan) =>
+      'طلبك على باقة $plan وصل لصاحب المنصة، وهيتفعّل بعد الموافقة.';
 
   // Reports.
   static const List<String> reportFilters = <String>[

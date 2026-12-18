@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/api/api_client.dart';
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -9,18 +11,118 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../domain/billing_overview.dart';
+import '../domain/usecases/get_billing_overview.dart';
+import '../domain/usecases/request_plan.dart';
 
-/// Guide screen: الاشتراك — the current plan, renewal and this month's usage.
-class SettingsBillingScreen extends StatelessWidget {
+/// Guide screen: الاشتراك — the current plan, the renewal and this month's usage.
+///
+/// Every number here comes from `GET /billing`: the plan name, the counters and
+/// their limits, and the catalogue. A plan change is a request the platform
+/// owner approves, never a silent switch.
+class SettingsBillingScreen extends StatefulWidget {
   const SettingsBillingScreen({super.key});
 
-  static const List<(String, String, double)> _usage =
-      <(String, String, double)>[
-        ('المستخدمين', '24 / 30', 0.8),
-        ('أرقام الواتساب', '6 / 10', 0.6),
-        ('العملاء', '1,240 / 5,000', 0.25),
-        ('ردود الذكاء الاصطناعي', '1,284 / 3,000', 0.43),
-      ];
+  @override
+  State<SettingsBillingScreen> createState() => _SettingsBillingScreenState();
+}
+
+class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
+  BillingOverview? _overview;
+  String? _error;
+  String? _notice;
+  bool _loading = true;
+  bool _sending = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    final GetBillingOverview? useCase = AppScope.of(context).getBillingOverview;
+    if (useCase == null) {
+      setState(() {
+        _loading = false;
+        _error = AppStrings.billingUnavailable;
+      });
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final BillingOverview overview = await useCase();
+      if (!mounted) return;
+      setState(() {
+        _overview = overview;
+        _loading = false;
+      });
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error.message;
+        _loading = false;
+      });
+    } on ApiUnreachable catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error.message;
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _requestPlan(BillingPlan plan, bool yearly) async {
+    final RequestPlan? useCase = AppScope.of(context).requestPlan;
+    if (useCase == null) {
+      setState(() => _error = AppStrings.billingUnavailable);
+      return;
+    }
+    setState(() {
+      _sending = true;
+      _error = null;
+      _notice = null;
+    });
+    try {
+      await useCase(
+        planCode: plan.code,
+        billingCycle: yearly ? 'yearly' : 'monthly',
+      );
+      if (!mounted) return;
+      setState(() => _notice = AppStrings.billingRequestSent(plan.name));
+      Navigator.of(context).maybePop();
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.message);
+    } on ApiUnreachable catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.message);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _openPlans() async {
+    final BillingOverview? overview = _overview;
+    if (overview == null || overview.plans.isEmpty) {
+      setState(() => _error = AppStrings.billingNoPlans);
+      return;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      builder: (BuildContext context) => _PlanSheet(
+        plans: overview.plans,
+        currentCode: overview.planCode,
+        sending: _sending,
+        onRequest: _requestPlan,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,114 +134,270 @@ class SettingsBillingScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             AppPageHeader(
-            barTitle: AppStrings.settingsBarTitle,
-            eyebrow: AppStrings.settingsEyebrow,
-            headline: AppStrings.settingsBilling,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
+              barTitle: AppStrings.settingsBarTitle,
+              eyebrow: AppStrings.settingsEyebrow,
+              headline: AppStrings.settingsBilling,
+              leadingIcon: Icons.chevron_left_rounded,
+              onLeading: () => Navigator.of(context).maybePop(),
             ),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.page,
-                  AppSpacing.sm,
-                  AppSpacing.page,
-                  AppSpacing.xl,
+            Expanded(child: _body(context)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    if (_loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final BillingOverview? overview = _overview;
+    if (overview == null) {
+      return _errorBlock();
+    }
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.sm,
+        AppSpacing.page,
+        AppSpacing.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          AppCard(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  AppStrings.settingsBillingPlan,
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 10.5,
+                    color: AppColors.textMuted,
+                  ),
                 ),
+                const SizedBox(height: 2),
+                Text(
+                  overview.planName,
+                  style: AppTypography.cardTitle.copyWith(
+                    fontSize: 18,
+                    color: AppColors.accent,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  overview.isTrial
+                      ? AppStrings.billingTrialDays(overview.daysLeft ?? 0)
+                      : AppStrings.billingActive,
+                  style: AppTypography.caption.copyWith(fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            AppStrings.settingsBillingUsage,
+            style: AppTypography.sectionTitle.copyWith(fontSize: 14),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          AppCard(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                for (int i = 0; i < overview.usage.length; i++) ...<Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          overview.usage[i].label,
+                          style: AppTypography.caption.copyWith(fontSize: 11),
+                        ),
+                      ),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          overview.usage[i].text,
+                          style: AppTypography.captionStrong.copyWith(
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: overview.usage[i].ratio,
+                      minHeight: 6,
+                      backgroundColor: AppColors.progressTrack,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.accent,
+                      ),
+                    ),
+                  ),
+                  if (i != overview.usage.length - 1) const SizedBox(height: 10),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppPrimaryButton(
+            label: AppStrings.settingsBillingUpgrade,
+            icon: Icons.arrow_upward_rounded,
+            isLoading: _sending,
+            onPressed: _openPlans,
+          ),
+          if (_notice != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              _notice!,
+              style: AppTypography.caption.copyWith(color: AppColors.primary),
+            ),
+          ],
+          if (_error != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              _error!,
+              style: AppTypography.caption.copyWith(color: AppColors.danger),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _errorBlock() {
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.page),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            _error ?? AppStrings.billingUnavailable,
+            textAlign: TextAlign.center,
+            style: AppTypography.body,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppOutlinedButton(
+            label: AppStrings.billingRetry,
+            onPressed: _load,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The catalogue, one card per plan, with the request action on each.
+class _PlanSheet extends StatelessWidget {
+  const _PlanSheet({
+    required this.plans,
+    required this.currentCode,
+    required this.sending,
+    required this.onRequest,
+  });
+
+  final List<BillingPlan> plans;
+  final String currentCode;
+  final bool sending;
+  final void Function(BillingPlan plan, bool yearly) onRequest;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          AppSpacing.md,
+          AppSpacing.page,
+          AppSpacing.md,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Text(
+              AppStrings.billingChoosePlan,
+              style: AppTypography.sectionTitle.copyWith(fontSize: 16),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Flexible(
+              child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    AppCard(
-                      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          Text(
-                            AppStrings.settingsBillingPlan,
-                            style: AppTypography.caption.copyWith(
-                              fontSize: 10.5,
-                              color: AppColors.textMuted,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'النمو',
-                            style: AppTypography.cardTitle.copyWith(
-                              fontSize: 18,
-                              color: AppColors.accent,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            AppStrings.settingsBillingRenewal,
-                            style: AppTypography.caption.copyWith(fontSize: 11),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      AppStrings.settingsBillingUsage,
-                      style: AppTypography.sectionTitle.copyWith(fontSize: 14),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    AppCard(
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          for (int i = 0; i < _usage.length; i++) ...<Widget>[
+                    for (final BillingPlan plan in plans) ...<Widget>[
+                      AppCard(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
                             Row(
                               children: <Widget>[
                                 Expanded(
                                   child: Text(
-                                    _usage[i].$1,
-                                    style: AppTypography.caption.copyWith(
-                                      fontSize: 11,
+                                    plan.name,
+                                    style: AppTypography.cardTitle.copyWith(
+                                      fontSize: 15,
                                     ),
                                   ),
                                 ),
-                                Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: Text(
-                                    _usage[i].$2,
-                                    style: AppTypography.captionStrong.copyWith(
-                                      fontSize: 11,
-                                    ),
+                                Text(
+                                  '${plan.monthlyPrice} ${plan.currency}',
+                                  style: AppTypography.captionStrong.copyWith(
+                                    fontSize: 12,
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 4),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: LinearProgressIndicator(
-                                value: _usage[i].$3,
-                                minHeight: 6,
-                                backgroundColor: AppColors.progressTrack,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppColors.accent,
+                            if (plan.tagline.isNotEmpty) ...<Widget>[
+                              const SizedBox(height: 2),
+                              Text(
+                                plan.tagline,
+                                style: AppTypography.caption.copyWith(
+                                  fontSize: 11,
                                 ),
                               ),
-                            ),
-                            if (i != _usage.length - 1)
-                              const SizedBox(height: 10),
+                            ],
+                            const SizedBox(height: AppSpacing.xs),
+                            if (plan.code == currentCode)
+                              Text(
+                                AppStrings.billingCurrentPlan,
+                                style: AppTypography.caption.copyWith(
+                                  fontSize: 11,
+                                  color: AppColors.accent,
+                                ),
+                              )
+                            else
+                              Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: AppPrimaryButton(
+                                      label: AppStrings.billingRequestMonthly,
+                                      isLoading: sending,
+                                      onPressed: () => onRequest(plan, false),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: AppOutlinedButton(
+                                      label: AppStrings.billingRequestYearly,
+                                      onPressed: sending
+                                          ? null
+                                          : () => onRequest(plan, true),
+                                    ),
+                                  ),
+                                ],
+                              ),
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    AppPrimaryButton(
-                      label: AppStrings.settingsBillingUpgrade,
-                      icon: Icons.arrow_upward_rounded,
-                      onPressed: () {},
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    AppOutlinedButton(
-                      label: AppStrings.settingsBillingInvoices,
-                      icon: Icons.receipt_long_outlined,
-                      onPressed: () {},
-                    ),
+                      const SizedBox(height: AppSpacing.xs),
+                    ],
                   ],
                 ),
               ),
