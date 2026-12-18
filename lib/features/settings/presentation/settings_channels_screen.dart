@@ -141,7 +141,22 @@ class SettingsChannelsScreen extends StatelessWidget {
                     AppPrimaryButton(
                       label: AppStrings.settingsChannelRescan,
                       icon: Icons.qr_code_scanner_rounded,
-                      onPressed: () {},
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (BuildContext dialogContext) => AlertDialog(
+                          title: const Text('ربط واتساب مش متاح دلوقتي'),
+                          content: const Text(
+                            'ربط الرقم محتاج خدمة واتساب شغالة على السيرفر ٢٤ ساعة، '
+                            'ولسه متعملتش. لما تتركب، الزرار ده هيولّد QR حقيقي.',
+                          ),
+                          actions: <Widget>[
+                            TextButton(
+                              onPressed: () => Navigator.of(dialogContext).pop(),
+                              child: const Text('تمام'),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(

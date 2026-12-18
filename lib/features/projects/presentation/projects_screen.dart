@@ -31,6 +31,27 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     _projects ??= AppScope.of(context).getProjects();
   }
 
+  /// Says plainly what a screen still needs, instead of a button that does
+  /// nothing when tapped.
+  void _notReady(BuildContext context, String what) {
+    showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        title: Text(what),
+        content: const Text(
+          'المشاريع في التطبيق لسه بتقرأ من بيانات تجريبية، ومفيش endpoints '
+          'للمشاريع والوحدات في السيرفر. محتاجة جدولين وCRUD قبل ما الزرار يشتغل.',
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('تمام'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return PermissionGate(
@@ -65,13 +86,13 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                     AppPrimaryButton(
                       label: AppStrings.projectsNew,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: () => _notReady(context, 'إضافة مشروع'),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     AppOutlinedButton(
                       label: AppStrings.projectsImportExcel,
                       icon: Icons.upload_file_outlined,
-                      onPressed: () {},
+                      onPressed: () => _notReady(context, 'استيراد المشاريع من Excel'),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     FutureBuilder<List<Project>>(

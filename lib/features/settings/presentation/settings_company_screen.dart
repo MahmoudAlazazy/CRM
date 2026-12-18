@@ -455,9 +455,13 @@ class _Field extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        Text(
-          value,
-          style: AppTypography.captionStrong.copyWith(fontSize: 11.5),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.captionStrong.copyWith(fontSize: 11.5),
+          ),
         ),
       ],
     );
