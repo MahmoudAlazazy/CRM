@@ -336,6 +336,10 @@ tool/                   design-token export, the screenshot checker
 web/design-tokens/      CSS variables and JSON for the web console
 ```
 
+## Testing shortcuts that must come out before launch
+
+- **`VERIFICATION_BYPASS_CODE`** — when this environment variable is set (production currently runs it as `123456`), the server accepts that exact code in place of the emailed one on `POST /auth/register/verify` and on the password-reset verify step. It exists only because mail delivery is not switched on yet: it logs a `[verification-bypass]` warning every time it is used, it never logs the code, and unset means the normal hashed-code check with no change in behaviour. **Remove the variable from the host before launch.**
+
 ## Known gaps
 
 - **Screens still on fixtures:** projects and units, conversations, automation and the AI assistant. The rest reads the API.

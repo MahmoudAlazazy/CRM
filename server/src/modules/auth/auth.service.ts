@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { User } from '@prisma/client';
 import { createHash, randomBytes, randomInt, randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
@@ -29,6 +29,8 @@ const LOCK_MINUTES = 15;
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly tenant: TenantService,
@@ -403,7 +405,8 @@ export class AuthService {
       throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
     }
 
-    if (this.resetCodeHash(user.id, dto.code.trim()) !== record.codeHash) {
+    const resetCode = dto.code.trim();
+    if (!this.bypassUsed(resetCode) && this.resetCodeHash(user.id, resetCode) !== record.codeHash) {
       await this.prisma.passwordResetCode.update({
         where: { id: record.id },
         data: { attempts: { increment: 1 } },
@@ -451,6 +454,19 @@ export class AuthService {
   private deliveryState(result: { sent: boolean; recipientNotAllowed?: boolean }): string {
     if (result.sent) return 'sent';
     return env.mailSandboxMode ? 'sandbox' : 'failed';
+  }
+
+  /**
+   * TESTING ONLY: a fixed code that stands in for the real one while mail is
+   * not deliverable. It is off unless VERIFICATION_BYPASS_CODE is set, it is
+   * logged (never with the code itself) every time it is used, and it must be
+   * removed before launch — see README.
+   */
+  private bypassUsed(code: string): boolean {
+    const bypass = env.verificationBypassCode;
+    if (!bypass || code !== bypass) return false;
+    this.logger.warn('[verification-bypass] a fixed verification code was accepted');
+    return true;
   }
 
   private resetCodeHash(userId: string, code: string): string {
@@ -503,7 +519,8 @@ export class AuthService {
     if (record.attempts >= env.signupMaxAttempts) {
       throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
     }
-    if (this.signupCodeHash(record.email, dto.code.trim()) !== record.codeHash) {
+    const signupCode = dto.code.trim();
+    if (!this.bypassUsed(signupCode) && this.signupCodeHash(record.email, signupCode) !== record.codeHash) {
       await this.prisma.signupVerification.update({
         where: { id: record.id },
         data: { attempts: { increment: 1 } },

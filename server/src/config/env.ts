@@ -35,6 +35,12 @@ export const env = {
   passwordResetMaxAttempts: int('PASSWORD_RESET_MAX_ATTEMPTS', 5),
   signupCodeTtlMinutes: int('SIGNUP_CODE_TTL_MINUTES', 10),
   signupMaxAttempts: int('SIGNUP_MAX_ATTEMPTS', 5),
+  /**
+   * TESTING ONLY. When set, this exact code is accepted in place of a real
+   * emailed verification code (signup and password reset). Unset means the
+   * normal behaviour, unchanged. It must be removed before launch — see README.
+   */
+  verificationBypassCode: (process.env.VERIFICATION_BYPASS_CODE ?? '').trim(),
 };
 
 export function assertEnvironment(): void {
