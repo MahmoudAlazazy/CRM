@@ -1,0 +1,6 @@
+# Shorebird code push. `shorebird init` writes the real app_id here and keeps
+# this file in pubspec.yaml assets; commit the file it produces.
+#
+# The placeholder below is never used by a normal `flutter build`; it only
+# matters for builds made with the Shorebird CLI, which happens after `init`.
+app_id: REPLACE_WITH_SHOREBIRD_APP_ID
