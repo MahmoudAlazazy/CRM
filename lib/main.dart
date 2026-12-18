@@ -34,6 +34,7 @@ import 'features/leads/domain/usecases/get_pipeline.dart';
 import 'features/onboarding/data/api_billing_repository.dart';
 import 'features/onboarding/data/api_onboarding_repository.dart';
 import 'features/onboarding/domain/usecases/get_plans.dart';
+import 'features/ai/data/api_knowledge_repository.dart';
 import 'features/automation/data/api_workflows_repository.dart';
 import 'features/console/data/api_console_repository.dart';
 import 'features/settings/data/api_team_repository.dart';
@@ -85,6 +86,7 @@ Future<void> main() async {
   final ApiTeamRepository teamRepository = ApiTeamRepository(apiClient);
   final ApiConsoleRepository consoleRepository = ApiConsoleRepository(apiClient);
   final ApiWorkflowsRepository workflowsRepository = ApiWorkflowsRepository(apiClient);
+  final ApiKnowledgeRepository knowledgeRepository = ApiKnowledgeRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
   final ApiConversationRepository conversationRepository =
       ApiConversationRepository(apiClient);
@@ -152,6 +154,7 @@ Future<void> main() async {
           console: consoleRepository,
           conversations: conversationRepository,
           workflows: workflowsRepository,
+          knowledge: knowledgeRepository,
           createProject: projectsRepository.createProject,
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),

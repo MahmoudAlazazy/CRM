@@ -166,9 +166,9 @@ void main() {
     await pump(tester, await signedIn('owner@company.com'));
     // «الأتمتة» is the one that still has no server route; the settings and
     // report sections now open their real screens.
-    await tester.ensureVisible(find.text('الأتمتة'));
+    await tester.ensureVisible(find.text('المساعد'));
     await tester.pump();
-    await tester.tap(find.text('الأتمتة'));
+    await tester.tap(find.text('المساعد'));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
     expect(find.byType(ComingSoonScreen), findsOneWidget);
     expect(find.text('الشاشة دي لسه مش متوصّلة بالخادم'), findsOneWidget);

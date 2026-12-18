@@ -6,6 +6,9 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/di/app_scope.dart';
+import '../data/api_knowledge_repository.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_info_panel.dart';
@@ -14,8 +17,65 @@ import '../data/mock_ai_data.dart';
 import '../domain/ai_models.dart';
 
 /// Guide screen: قاعدة المعرفة — the files and answers the AI replies from.
-class AiKnowledgeScreen extends StatelessWidget {
+class AiKnowledgeScreen extends StatefulWidget {
   const AiKnowledgeScreen({super.key});
+
+  @override
+  State<AiKnowledgeScreen> createState() => _AiKnowledgeScreenState();
+}
+
+class _AiKnowledgeScreenState extends State<AiKnowledgeScreen> {
+  List<KnowledgeArticle> _articles = <KnowledgeArticle>[];
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_started) {
+      _started = true;
+      _load();
+    }
+  }
+
+  Future<void> _load() async {
+    final ApiKnowledgeRepository? repo = AppScope.of(context).knowledge;
+    if (repo == null) return;
+    try {
+      final List<KnowledgeArticle> rows = await repo.list();
+      if (!mounted) return;
+      setState(() => _articles = rows);
+    } catch (_) {
+      // The demo rows stay when the server cannot answer.
+    }
+  }
+
+  /// Adds an article: the question the team keeps answering, and its answer.
+  Future<void> _addArticle() async {
+    final ApiKnowledgeRepository? repo = AppScope.of(context).knowledge;
+    if (repo == null) return;
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: 'مقال جديد',
+      labels: <String>['العنوان', 'المحتوى'],
+      hints: <String>['مثال: مواعيد المعاينة', 'المواعيد من ١٠ ص إلى ٦ م…'],
+    );
+    final String title = (values?['العنوان'] ?? '').trim();
+    final String body = (values?['المحتوى'] ?? '').trim();
+    if (title.isEmpty || body.isEmpty) return;
+    try {
+      await repo.create(title: title, body: body);
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتضاف المقال.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نضيف المقال دلوقتي.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +106,9 @@ class AiKnowledgeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     AppPrimaryButton(
-                      label: AppStrings.aiKnowledgeUpload,
-                      icon: Icons.upload_file_rounded,
-                      onPressed: () {},
+                      label: 'مقال جديد',
+                      icon: Icons.add_rounded,
+                      onPressed: _addArticle,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
@@ -63,16 +123,57 @@ class AiKnowledgeScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: <Widget>[
-                          for (final KnowledgeFile file
-                              in MockAiData.files) ...<Widget>[
-                            _FileRow(file: file),
-                            if (file != MockAiData.files.last)
+                          for (final KnowledgeArticle article in _articles) ...<Widget>[
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          article.title,
+                                          style: AppTypography.captionStrong
+                                              .copyWith(fontSize: 12),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          article.body,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTypography.caption.copyWith(
+                                            fontSize: 10.5,
+                                            color: AppColors.textMuted,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                                    onPressed: () async {
+                                      await AppScope.of(context)
+                                          .knowledge
+                                          ?.remove(article.id);
+                                      await _load();
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (article != _articles.last)
                               Divider(
                                 height: 1,
                                 thickness: 1,
                                 color: AppColors.divider,
                               ),
                           ],
+                          if (_articles.isEmpty)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 10),
+                              child: Text('مفيش مقالات لسه. ابدأ بمقال واحد.'),
+                            ),
                         ],
                       ),
                     ),

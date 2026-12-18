@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../auth/domain/app_permission.dart';
+import '../../automation/presentation/automation_screen.dart';
+import '../../ai/presentation/ai_knowledge_screen.dart';
 import '../../settings/presentation/settings_audit_screen.dart';
 import '../../settings/presentation/settings_company_screen.dart';
 import '../../settings/presentation/settings_roles_screen.dart';
@@ -169,10 +171,22 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
     icon: Icons.auto_awesome_outlined,
     tint: HubTint.purple,
     sections: <HubSection>[
-      HubSection.soon('الأتمتة', Icons.bolt_outlined, 'الأتمتة والذكاء الاصطناعي', AppPermission.automationManage),
+      HubSection(
+        label: 'الأتمتة',
+        icon: Icons.bolt_outlined,
+        eyebrow: 'الأتمتة والذكاء الاصطناعي',
+        permission: AppPermission.automationManage,
+        builder: () => const AutomationScreen(),
+      ),
       HubSection.soon('الرد الآلي', Icons.smart_toy_outlined, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
       HubSection.soon('المساعد', Icons.support_agent_rounded, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
-      HubSection.soon('قاعدة المعرفة', Icons.menu_book_outlined, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
+      HubSection(
+        label: 'قاعدة المعرفة',
+        icon: Icons.menu_book_outlined,
+        eyebrow: 'الأتمتة والذكاء الاصطناعي',
+        permission: AppPermission.aiManage,
+        builder: () => const AiKnowledgeScreen(),
+      ),
       HubSection.soon('استهلاك الذكاء', Icons.data_usage_rounded, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
     ],
   ),

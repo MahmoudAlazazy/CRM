@@ -992,3 +992,19 @@ model PaymentAttempt {
   @@index([providerRef])
   @@map("payment_attempts")
 }
+
+/// One article the team teaches the assistant: a question answered once.
+model KnowledgeArticle {
+  id        String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  title     String
+  body      String
+  tags      String[]  @default([])
+  createdBy String?   @map("created_by") @db.Uuid
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([tenantId])
+  @@map("knowledge_articles")
+}
