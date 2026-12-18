@@ -118,7 +118,7 @@ class _SetupFooter extends StatelessWidget {
       ),
       padding: EdgeInsets.fromLTRB(
         AppSpacing.page,
-        AppSpacing.xxs,
+        0,
         AppSpacing.page,
         bottomInset > 12 ? bottomInset - 12 : AppSpacing.sm,
       ),
