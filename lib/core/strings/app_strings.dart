@@ -27,8 +27,7 @@ abstract final class AppStrings {
   // Forgot / reset password.
   static const String forgotEyebrow = 'استعادة الحساب';
   static const String forgotTitle = 'نسيت كلمة المرور؟';
-  static const String forgotSubtitle =
-      'اكتب بريد حسابك، وهنبعتلك كود من ٦ أرقام تعيّن بيه كلمة سر جديدة.';
+  static const String forgotSubtitle = 'اكتب بريد حسابك، وهنبعتلك كود من ٦ أرقام.';
   static const String forgotHint =
       'الكود صالح ٣٠ دقيقة ولمرة واحدة. لو البريد مش مسجّل عندنا، مش هيوصلك حاجة.';
   static const String forgotAction = 'ابعت الكود';
@@ -40,7 +39,12 @@ abstract final class AppStrings {
   static const String forgotUnavailable = 'الخدمة مش متاحة في النسخة دي.';
   static const String resetEyebrow = 'استعادة الحساب';
   static const String resetTitle = 'كود التحقق';
-  static const String resetSubtitle = 'بعتنالك كود على';
+  static const String resetSubtitle = 'الكود صالح ٣٠ دقيقة ولمرة واحدة.';
+  static const String resetSentTo = 'الكود اتبعت على';
+  static const String resetResend = 'ابعته تاني';
+  static String resetResendIn(int seconds) =>
+      'ابعته تاني بعد ${ArabicDigits.of(seconds)} ثانية';
+  static const String resetResent = 'بعتنالك كود جديد على نفس البريد.';
   static const String resetCodeLabel = 'كود التحقق';
   static const String resetCodeInvalid = 'الكود ٦ أرقام.';
   static const String resetPasswordLabel = 'كلمة المرور الجديدة';

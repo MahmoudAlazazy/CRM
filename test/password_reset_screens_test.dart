@@ -230,6 +230,27 @@ void main() {
     expect(find.text('تم تعيين كلمة المرور'), findsOneWidget);
   });
 
+  testWidgets('the resend link waits for its countdown, then asks for a new code',
+      (WidgetTester tester) async {
+    final _FakeReset fake = _FakeReset();
+    await pump(
+      tester,
+      const ResetPasswordScreen(email: 'owner@sakna.dev'),
+      repository: fake,
+    );
+    expect(find.textContaining('ابعته تاني بعد'), findsOneWidget);
+    expect(fake.requestedEmail, isNull);
+
+    await tester.pump(const Duration(seconds: 61));
+    expect(find.text('ابعته تاني'), findsOneWidget);
+
+    await tester.tap(find.text('ابعته تاني'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(fake.requestedEmail, 'owner@sakna.dev');
+    expect(find.textContaining('ابعته تاني بعد'), findsOneWidget);
+  });
+
   testWidgets('screenshot: forgot password', (WidgetTester tester) async {
     await pump(tester, const ForgotPasswordScreen());
     await tester.pumpAndSettle();
