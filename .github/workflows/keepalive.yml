@@ -1,0 +1,37 @@
+# Keeps the free Render instance awake: it sleeps after ~15 minutes of no
+# traffic, and a sleeping instance takes 60-90s to answer again.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Wake the API
+        run: |
+          url="https://sakna-api.onrender.com/api/v1/health"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 120 "$url" || true)
+            echo "attempt $attempt -> HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "the API is awake"
+              exit 0
+            fi
+            sleep 30
+          done
+          # A sleeping or restarting instance is expected now and then: the next
+          # run ten minutes from now tries again, so this run stays green.
+          echo "the API did not answer 200 this run; the next run will try again"
+          exit 0
