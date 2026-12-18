@@ -6,6 +6,26 @@ import '../../settings/presentation/settings_audit_screen.dart';
 import '../../settings/presentation/settings_company_screen.dart';
 import '../../settings/presentation/settings_roles_screen.dart';
 import '../../settings/presentation/settings_staff_screen.dart';
+import '../../console/presentation/console_companies_screen.dart';
+import '../../notifications/presentation/notifications_screen.dart';
+import '../../reports/presentation/report_attendance_screen.dart';
+import '../../reports/presentation/report_broadcast_screen.dart';
+import '../../reports/presentation/report_conversations_screen.dart';
+import '../../reports/presentation/report_csat_screen.dart';
+import '../../reports/presentation/report_distribution_screen.dart';
+import '../../reports/presentation/report_followups_screen.dart';
+import '../../reports/presentation/report_leaderboard_screen.dart';
+import '../../reports/presentation/report_loss_screen.dart';
+import '../../reports/presentation/report_response_screen.dart';
+import '../../reports/presentation/report_sla_screen.dart';
+import '../../reports/presentation/report_viewings_screen.dart';
+import '../../settings/presentation/settings_billing_screen.dart';
+import '../../settings/presentation/settings_channels_screen.dart';
+import '../../settings/presentation/settings_fields_screen.dart';
+import '../../settings/presentation/settings_notifications_screen.dart';
+import '../../settings/presentation/settings_replies_screen.dart';
+import '../../settings/presentation/settings_routing_screen.dart';
+import '../../settings/presentation/settings_stages_screen.dart';
 import 'coming_soon_screen.dart';
 
 /// One tile of the profile hub: the label, its icon, the permission it needs and
@@ -72,7 +92,7 @@ enum HubTint {
 }
 
 /// The four groups, in the approved order.
-const List<HubGroup> profileHubGroups = <HubGroup>[
+final List<HubGroup> profileHubGroups = <HubGroup>[
 
   HubGroup(
     title: 'الحساب والفريق',
@@ -100,9 +120,9 @@ const List<HubGroup> profileHubGroups = <HubGroup>[
         permission: AppPermission.companySettingsManage,
         builder: SettingsAuditScreen.new,
       ),
-      HubSection.soon('الإشعارات', Icons.notifications_none_rounded, 'الحساب والفريق'),
-      HubSection.soon('شركات المنصة', Icons.apartment_rounded, 'الحساب والفريق', AppPermission.systemConsoleView),
-      HubSection.soon('طلبات الاشتراك', Icons.person_add_alt_1_outlined, 'الحساب والفريق', AppPermission.systemConsoleView),
+      HubSection(label: 'الإشعارات', icon: Icons.notifications_none_rounded, eyebrow: 'الحساب والفريق', builder: () => const NotificationsScreen()),
+      HubSection(label: 'شركات المنصة', icon: Icons.apartment_rounded, eyebrow: 'الحساب والفريق', permission: AppPermission.systemConsoleView, builder: () => const ConsoleCompaniesScreen()),
+      HubSection(label: 'طلبات الاشتراك', icon: Icons.person_add_alt_1_outlined, eyebrow: 'الحساب والفريق', permission: AppPermission.systemConsoleView, builder: () => const ConsoleCompaniesScreen()),
     ],
   ),
   HubGroup(
@@ -110,17 +130,17 @@ const List<HubGroup> profileHubGroups = <HubGroup>[
     icon: Icons.insights_outlined,
     tint: HubTint.blue,
     sections: <HubSection>[
-      HubSection.soon('المحادثات', Icons.chat_bubble_outline_rounded, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('سرعة الرد', Icons.timer_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('المتصدرين', Icons.emoji_events_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('توزيع الليدز', Icons.pie_chart_outline_rounded, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('الخسائر', Icons.trending_down_rounded, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('المعاينات', Icons.home_work_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('المتابعات', Icons.event_repeat_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('رضا العميل', Icons.sentiment_satisfied_alt_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('اتفاقية الخدمة', Icons.speed_outlined, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('الحضور', Icons.fingerprint_rounded, 'التقارير', AppPermission.reportsView),
-      HubSection.soon('البث', Icons.campaign_outlined, 'التقارير', AppPermission.reportsView),
+      HubSection(label: 'المحادثات', icon: Icons.chat_bubble_outline_rounded, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportConversationsScreen()),
+      HubSection(label: 'سرعة الرد', icon: Icons.timer_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportResponseScreen()),
+      HubSection(label: 'المتصدرين', icon: Icons.emoji_events_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportLeaderboardScreen()),
+      HubSection(label: 'توزيع الليدز', icon: Icons.pie_chart_outline_rounded, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportDistributionScreen()),
+      HubSection(label: 'الخسائر', icon: Icons.trending_down_rounded, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportLossScreen()),
+      HubSection(label: 'المعاينات', icon: Icons.home_work_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportViewingsScreen()),
+      HubSection(label: 'المتابعات', icon: Icons.event_repeat_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportFollowUpsScreen()),
+      HubSection(label: 'رضا العميل', icon: Icons.sentiment_satisfied_alt_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportCsatScreen()),
+      HubSection(label: 'اتفاقية الخدمة', icon: Icons.speed_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportSlaScreen()),
+      HubSection(label: 'الحضور', icon: Icons.fingerprint_rounded, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportAttendanceScreen()),
+      HubSection(label: 'البث', icon: Icons.campaign_outlined, eyebrow: 'التقارير', permission: AppPermission.reportsView, builder: () => const ReportBroadcastScreen()),
     ],
   ),
   HubGroup(
@@ -135,13 +155,13 @@ const List<HubGroup> profileHubGroups = <HubGroup>[
         permission: AppPermission.companySettingsManage,
         builder: SettingsCompanyScreen.new,
       ),
-      HubSection.soon('القنوات', Icons.hub_outlined, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('توزيع المحادثات', Icons.alt_route_rounded, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('الردود الجاهزة', Icons.quickreply_outlined, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('إشعارات الشركة', Icons.notifications_active_outlined, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('الحقول المخصصة', Icons.view_week_outlined, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('مراحل البورد', Icons.view_kanban_outlined, 'الإعدادات', AppPermission.companySettingsManage),
-      HubSection.soon('الفاتورة والباقات', Icons.receipt_long_outlined, 'الإعدادات', AppPermission.billingView),
+      HubSection(label: 'القنوات', icon: Icons.hub_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsChannelsScreen()),
+      HubSection(label: 'توزيع المحادثات', icon: Icons.alt_route_rounded, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsRoutingScreen()),
+      HubSection(label: 'الردود الجاهزة', icon: Icons.quickreply_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsRepliesScreen()),
+      HubSection(label: 'إشعارات الشركة', icon: Icons.notifications_active_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsNotificationsScreen()),
+      HubSection(label: 'الحقول المخصصة', icon: Icons.view_week_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsFieldsScreen()),
+      HubSection(label: 'مراحل البورد', icon: Icons.view_kanban_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsStagesScreen()),
+      HubSection(label: 'الفاتورة والباقات', icon: Icons.receipt_long_outlined, eyebrow: 'الإعدادات', permission: AppPermission.billingView, builder: () => const SettingsBillingScreen()),
     ],
   ),
   HubGroup(
