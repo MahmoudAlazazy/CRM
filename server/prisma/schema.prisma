@@ -318,6 +318,7 @@ model Lead {
   phoneSecondaryE164   String?   @map("phone_secondary_e164")
   email                String?
   source               String    @default("manual")
+  isSeed               Boolean  @default(false) @map("is_seed")
   sourceDetail         String?   @map("source_detail")
   ownerMembershipId    String?   @map("owner_membership_id") @db.Uuid
   pipelineId           String    @map("pipeline_id") @db.Uuid
@@ -447,6 +448,7 @@ model Deal {
   probability       Int       @default(0) @db.SmallInt
   expectedCloseDate DateTime? @map("expected_close_date") @db.Date
   status            String    @default("open")
+  isSeed               Boolean  @default(false) @map("is_seed")
   ownerMembershipId String?   @map("owner_membership_id") @db.Uuid
   companyId         String?   @map("company_id") @db.Uuid
   primaryContactId  String?   @map("primary_contact_id") @db.Uuid
@@ -497,6 +499,7 @@ model Activity {
   ownerMembershipId String   @map("owner_membership_id") @db.Uuid
   createdBy         String?  @map("created_by") @db.Uuid
   source            String   @default("manual")
+  isSeed               Boolean  @default(false) @map("is_seed")
   externalRef       String?  @map("external_ref")
   metadata          Json     @default("{}")
   createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -523,6 +526,7 @@ model Task {
   title                String
   description          String?
   type                 String    @default("task")
+  isSeed               Boolean  @default(false) @map("is_seed")
   status               String    @default("open")
   priority             String    @default("normal")
   dueAt                DateTime? @map("due_at") @db.Timestamptz(6)
@@ -1016,6 +1020,7 @@ model Appointment {
   id                   String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
   tenantId             String    @map("tenant_id") @db.Uuid
   title                String
+  isSeed               Boolean  @default(false) @map("is_seed")
   leadName             String    @map("lead_name")
   type                 String    @default("viewing")
   startsAt             DateTime  @map("starts_at") @db.Timestamptz(6)

@@ -24,7 +24,9 @@ import { SettingsExtrasModule } from './modules/settings_extras/settings-extras.
 import { FilesModule } from './modules/files/files.module';
 import { NotesModule } from './modules/notes/notes.module';
 import { HealthModule } from './modules/health/health.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { DealsModule } from './modules/deals/deals.module';
+import { DemoDataModule } from './modules/demo-data/demo-data.module';
 import { GoalsModule } from './modules/goals/goals.module';
 import { BillingModule } from './modules/billing/billing.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
@@ -60,6 +62,8 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
     HealthModule,
     BillingModule,
     DealsModule,
+    DashboardModule,
+    DemoDataModule,
     GoalsModule,
   ],
   providers: [

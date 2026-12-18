@@ -10,6 +10,13 @@ function int(name: string, fallback: number): number {
   return value;
 }
 
+/** A switch: on unless the variable is explicitly "false" or "0". */
+function flag(name: string, fallback: boolean): boolean {
+  const raw = process.env[name];
+  if (raw === undefined || raw === '') return fallback;
+  return !['false', '0', 'no', 'off'].includes(raw.trim().toLowerCase());
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   isTest: process.env.NODE_ENV === 'test',
@@ -18,6 +25,9 @@ export const env = {
   accessTokenTtlSeconds: int('ACCESS_TOKEN_TTL_SECONDS', 900),
   refreshTokenTtlDays: int('REFRESH_TOKEN_TTL_DAYS', 30),
   invitationTtlDays: int('INVITATION_TTL_DAYS', 7),
+  // Starter data for a brand-new company; on by default, and a switch so a real
+  // launch can start empty.
+  seedNewCompanies: flag('SEED_NEW_COMPANIES', true),
   argon2MemoryCost: int('ARGON2_MEMORY_COST', 65536),
   argon2TimeCost: int('ARGON2_TIME_COST', 3),
   corsOrigins: (process.env.CORS_ORIGINS ?? '')
