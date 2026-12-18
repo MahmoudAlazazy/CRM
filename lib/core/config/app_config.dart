@@ -47,8 +47,9 @@ abstract final class AppConfig {
     }
   }
 
-  /// Empty means nothing was configured: the API layer then refuses with a
-  /// readable message instead of pointing at an address that cannot answer.
+  /// The production server is the default, so a plain build on a phone reaches
+  /// the API with no flags. A `--dart-define=API_BASE_URL=...` build or a saved
+  /// address overrides it for local work.
   static String get apiBaseUrl {
     final String built = _clean(_fromDefine);
     if (built.isNotEmpty) {
@@ -61,7 +62,7 @@ abstract final class AppConfig {
     if (_saved.isNotEmpty) {
       return _saved;
     }
-    return _isRelease ? '' : 'http://10.0.2.2:3000/api/v1';
+    return 'https://sakna-api.onrender.com/api/v1';
   }
 
   static bool get isConfigured => apiBaseUrl.isNotEmpty;
