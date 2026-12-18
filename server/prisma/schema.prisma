@@ -36,6 +36,7 @@ model Tenant {
   deletedAt       DateTime? @map("deleted_at") @db.Timestamptz(6)
 
   memberships Membership[]
+  branches    Branch[]
   roles       Role[]
   pipelines   Pipeline[]
   leads       Lead[]
@@ -821,4 +822,35 @@ model SubscriptionRequest {
 
   @@index([tenantId, status])
   @@map("subscription_requests")
+}
+
+model Branch {
+  id        String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  name      String
+  city      String?
+  address   String?
+  phone     String?
+  isMain    Boolean   @default(false) @map("is_main")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, deletedAt])
+  @@map("branches")
+}
+
+/// The bytes behind a files row. Kept in the database so a restart or a
+/// redeploy cannot lose an uploaded logo.
+model FileBlob {
+  storageKey String   @id @map("storage_key")
+  tenantId   String   @map("tenant_id") @db.Uuid
+  data       Bytes
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([tenantId])
+  @@map("file_blobs")
 }
