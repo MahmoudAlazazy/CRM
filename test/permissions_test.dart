@@ -114,7 +114,7 @@ void main() {
   });
 
   group('bottom tabs follow permissions', () {
-    test('assistant gets no dashboard and no reports tab', () {
+    test('assistant gets no dashboard tab', () {
       const Session session = Session(role: AppRole.assistant);
       expect(navTabsFor(session), <AppNavTab>[
         AppNavTab.conversations,
@@ -126,7 +126,13 @@ void main() {
 
     test('team manager gets every tab', () {
       const Session session = Session(role: AppRole.teamManager);
-      expect(navTabsFor(session).length, 6);
+      expect(navTabsFor(session), <AppNavTab>[
+        AppNavTab.home,
+        AppNavTab.conversations,
+        AppNavTab.leads,
+        AppNavTab.agenda,
+        AppNavTab.profile,
+      ]);
     });
 
     test('system owner keeps only the profile tab', () {

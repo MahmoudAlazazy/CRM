@@ -14,11 +14,13 @@ import '../../../core/widgets/app_page_hero.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../auth/domain/app_role.dart';
 import '../../auth/domain/demo_account.dart';
+import '../../auth/presentation/login_screen.dart';
 import '../../auth/presentation/session_controller.dart';
-import '../../auth/presentation/widgets/role_picker.dart';
+import 'profile_hub_sections.dart';
 import 'widgets/theme_switcher.dart';
 
-/// حسابي: the signed-in account plus the demo role switch.
+/// حسابي: the signed-in account, the hub of every screen, the appearance switch
+/// and signing out.
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
 
@@ -27,6 +29,17 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
+  /// Ends the session on the server and returns to the login screen.
+  Future<void> _signOut(BuildContext context) async {
+    final SessionController session = AppScope.sessionOf(context);
+    await session.signOut();
+    if (!context.mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (BuildContext _) => const LoginScreen()),
+      (Route<dynamic> route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final SessionController session = AppScope.sessionOf(context);
@@ -81,39 +94,58 @@ class _AccountScreenState extends State<AccountScreen> {
                           ),
                           const SizedBox(height: AppSpacing.md),
                           Text(
+                            AppStrings.accountSections,
+                            style: AppTypography.sectionTitle,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            AppStrings.accountSectionsHint,
+                            style: AppTypography.caption,
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          for (final HubGroup group in visibleHubGroups(session))
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.md,
+                              ),
+                              child: _HubGroupCard(group: group),
+                            ),
+                          Text(
                             AppStrings.accountAppearance,
                             style: AppTypography.sectionTitle,
                           ),
                           const SizedBox(height: 8),
                           AppCard(child: const ThemeSwitcher()),
                           const SizedBox(height: AppSpacing.md),
-                          Text(
-                            AppStrings.accountRoleDemo,
-                            style: AppTypography.sectionTitle,
-                          ),
-                          const SizedBox(height: 8),
                           AppCard(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                Text(
-                                  AppStrings.accountRoleDemoBody,
-                                  style: AppTypography.caption.copyWith(
-                                    fontSize: 11,
+                            padding: EdgeInsets.zero,
+                            child: Material(
+                              color: Colors.transparent,
+                              borderRadius: AppRadius.cardBorder,
+                              child: InkWell(
+                                onTap: () => _signOut(context),
+                                borderRadius: AppRadius.cardBorder,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.sm,
+                                    vertical: 14,
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Icon(
+                                        Icons.logout_rounded,
+                                        size: 18,
+                                        color: AppColors.secondary,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        AppStrings.accountSignOut,
+                                        style: AppTypography.cardTitle,
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(height: AppSpacing.sm),
-                                const RolePicker(),
-                                const SizedBox(height: AppSpacing.xs),
-                                Text(
-                                  '${AppStrings.accountRoleNow}: '
-                                  '${session.role.label}',
-                                  style: AppTypography.captionStrong.copyWith(
-                                    fontSize: 11,
-                                    color: AppColors.secondary,
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ],
@@ -174,7 +206,11 @@ class _ProfileCard extends StatelessWidget {
           const SizedBox(height: 8),
           _InfoRow(label: AppStrings.accountRole, value: roleLabel),
           _InfoRow(label: AppStrings.accountCompany, value: profile.company),
-          _InfoRow(label: AppStrings.accountPhone, value: profile.phone),
+          _InfoRow(
+            label: AppStrings.accountPhone,
+            value: profile.phone,
+            ltr: true,
+          ),
           _InfoRow(label: AppStrings.accountLastSeen, value: profile.lastSeen),
         ],
       ),
@@ -183,9 +219,12 @@ class _ProfileCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.label, required this.value});
+  const _InfoRow({required this.label, required this.value, this.ltr = false});
 
   final String label;
+
+  /// Numbers and phone numbers read left to right, even inside an RTL row.
+  final bool ltr;
   final String value;
 
   @override
@@ -203,10 +242,132 @@ class _InfoRow extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            value,
+            ltr ? '\u2066$value\u2069' : value,
             style: AppTypography.captionStrong.copyWith(fontSize: 11.5),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The groups this session may see: a tile needs its permission, and a group
+/// with nothing left is dropped.
+List<HubGroup> visibleHubGroups(SessionController session) {
+  final List<HubGroup> groups = <HubGroup>[];
+  for (final HubGroup group in profileHubGroups) {
+    final List<HubSection> sections = group.sections
+        .where(
+          (HubSection section) =>
+              section.permission == null || session.can(section.permission!),
+        )
+        .toList();
+    if (sections.isEmpty) continue;
+    groups.add(
+      HubGroup(
+        title: group.title,
+        icon: group.icon,
+        tint: group.tint,
+        sections: sections,
+      ),
+    );
+  }
+  return groups;
+}
+
+/// One group of the hub: a titled card holding its sections as two-column tiles.
+class _HubGroupCard extends StatelessWidget {
+  const _HubGroupCard({required this.group});
+
+  final HubGroup group;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tint = group.tint.color;
+    final Color foreground = group.tint.foreground;
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(color: tint, shape: BoxShape.circle),
+                child: Icon(group.icon, size: 15, color: foreground),
+              ),
+              const SizedBox(width: 8),
+              Text(group.title, style: AppTypography.cardTitle),
+              const Spacer(),
+              Text(
+                '${group.sections.length}',
+                style: AppTypography.caption.copyWith(color: foreground),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (int i = 0; i < group.sections.length; i += 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _HubTileView(
+                      section: group.sections[i],
+                      tint: foreground,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: i + 1 < group.sections.length
+                        ? _HubTileView(
+                            section: group.sections[i + 1],
+                            tint: foreground,
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HubTileView extends StatelessWidget {
+  const _HubTileView({required this.section, required this.tint});
+
+  final HubSection section;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.background,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => openHubSection(context, section),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          child: Row(
+            children: <Widget>[
+              Icon(section.icon, size: 16, color: tint),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  section.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.caption,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

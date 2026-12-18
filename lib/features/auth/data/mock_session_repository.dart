@@ -23,6 +23,9 @@ class MockSessionRepository implements SessionRepository {
   }
 
   @override
+  Future<void> signOut() async => _account = null;
+
+  @override
   Future<void> saveRole(AppRole role) async {
     final DemoAccount? account = _account;
     if (account != null) {

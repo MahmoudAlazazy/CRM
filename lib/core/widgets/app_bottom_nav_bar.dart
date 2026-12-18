@@ -6,9 +6,11 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
 /// Tabs available in the app shell.
-enum AppNavTab { home, conversations, leads, agenda, reports, profile }
+///
+/// Reports is not a tab: the reports section lives in the profile hub.
+enum AppNavTab { home, conversations, leads, agenda, profile }
 
-/// Five-tab bar: the active tab gets a mint pill.
+/// Five-tab bar: the active tab gets a thin line under its label.
 class AppBottomNavBar extends StatelessWidget {
   const AppBottomNavBar({
     required this.active,
@@ -17,7 +19,7 @@ class AppBottomNavBar extends StatelessWidget {
     super.key,
   });
 
-  /// Null when the screen is not one of the six tabs.
+  /// Null when the screen is not one of the five tabs.
   final AppNavTab? active;
 
   /// Tabs this role may use; null shows every tab.
@@ -50,12 +52,6 @@ class AppBottomNavBar extends StatelessWidget {
       activeIcon: Icons.event_rounded,
     ),
     _NavItem(
-      tab: AppNavTab.reports,
-      label: AppStrings.navReports,
-      icon: Icons.bar_chart_outlined,
-      activeIcon: Icons.bar_chart_rounded,
-    ),
-    _NavItem(
       tab: AppNavTab.profile,
       label: AppStrings.navProfile,
       icon: Icons.person_outline_rounded,
@@ -76,16 +72,17 @@ class AppBottomNavBar extends StatelessWidget {
       child: SizedBox(
         height: AppSpacing.navBarHeight,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _items
               .where(
                 (_NavItem item) => tabs == null || tabs!.contains(item.tab),
               )
               .map(
-                (_NavItem item) => _NavButton(
-                  item: item,
-                  isActive: item.tab == active,
-                  onTap: onSelect == null ? null : () => onSelect!(item.tab),
+                (_NavItem item) => Expanded(
+                  child: _NavButton(
+                    item: item,
+                    isActive: item.tab == active,
+                    onTap: onSelect == null ? null : () => onSelect!(item.tab),
+                  ),
                 ),
               )
               .toList(),
@@ -104,36 +101,40 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = isActive ? AppColors.accent : AppColors.textSecondary;
+    final Color color = isActive
+        ? AppColors.secondary
+        : AppColors.textSecondary;
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.navPill : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              isActive ? item.activeIcon : item.icon,
-              size: 18,
+      borderRadius: BorderRadius.circular(12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(
+            isActive ? item.activeIcon : item.icon,
+            size: 18,
+            color: color,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            item.label,
+            style: AppTypography.navLabel.copyWith(
               color: color,
+              fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
             ),
-            const SizedBox(height: 2),
-            Text(
-              item.label,
-              style: AppTypography.navLabel.copyWith(
-                color: color,
-                fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-              ),
+          ),
+          const SizedBox(height: 5),
+          Container(
+            width: 16,
+            height: 2,
+            decoration: BoxDecoration(
+              color: isActive ? AppColors.secondary : Colors.transparent,
+              borderRadius: BorderRadius.circular(1),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

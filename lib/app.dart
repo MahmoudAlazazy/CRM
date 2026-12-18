@@ -12,7 +12,10 @@ import 'features/auth/presentation/login_screen.dart';
 
 /// Sakna CRM: Arabic, RTL, Material 3.
 class SaknaApp extends StatelessWidget {
-  const SaknaApp({super.key});
+  const SaknaApp({this.initialScreen, super.key});
+
+  /// Where a cold start lands: the stored session's home, or the login screen.
+  final Widget? initialScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,7 @@ class SaknaApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const LoginScreen(),
+          home: initialScreen ?? const LoginScreen(),
         );
       },
     );
