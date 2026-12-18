@@ -57,6 +57,7 @@ class AppDependencies {
     this.addBranch,
     this.deleteBranch,
     this.console,
+    this.createProject,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -103,6 +104,9 @@ class AppDependencies {
 
   /// The platform console, when the signed-in person is the platform owner.
   final ApiConsoleRepository? console;
+
+  /// Creates a project on the server.
+  final Future<void> Function(String name, String city)? createProject;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

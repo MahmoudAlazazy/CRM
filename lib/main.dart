@@ -43,7 +43,7 @@ import 'features/onboarding/domain/usecases/get_setup_options.dart';
 import 'features/onboarding/domain/usecases/resend_signup.dart';
 import 'features/onboarding/domain/usecases/start_signup.dart';
 import 'features/onboarding/domain/usecases/verify_signup.dart';
-import 'features/projects/data/mock_projects_repository.dart';
+import 'features/projects/data/api_projects_repository.dart';
 import 'features/projects/domain/usecases/get_projects.dart';
 import 'features/projects/domain/usecases/get_unit_matches.dart';
 import 'features/projects/domain/usecases/get_units.dart';
@@ -92,7 +92,7 @@ Future<void> main() async {
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
   const MockAgendaRepository agendaRepository = MockAgendaRepository();
-  const MockProjectsRepository projectsRepository = MockProjectsRepository();
+  final ApiProjectsRepository projectsRepository = ApiProjectsRepository(apiClient);
 
   final SessionController session = SessionController(
     getSession: GetSession(sessionRepository),
@@ -128,10 +128,10 @@ Future<void> main() async {
           getTodayWork: const GetTodayWork(todayRepository),
           getAgenda: const GetAgenda(agendaRepository),
           createAppointment: const CreateAppointment(agendaRepository),
-          getProjects: const GetProjects(projectsRepository),
-          getUnits: const GetUnits(projectsRepository),
-          getUnitMatches: const GetUnitMatches(projectsRepository),
-          sendUnitMatch: const SendUnitMatch(projectsRepository),
+          getProjects: GetProjects(projectsRepository),
+          getUnits: GetUnits(projectsRepository),
+          getUnitMatches: GetUnitMatches(projectsRepository),
+          sendUnitMatch: SendUnitMatch(projectsRepository),
           getPlans: GetPlans(billingRepository),
           createRole: (String name, String? description) =>
               teamRepository.createRole(name: name, description: description),
@@ -148,6 +148,7 @@ Future<void> main() async {
           addBranch: (String name) => teamRepository.addBranch(name),
           deleteBranch: (String id) => teamRepository.deleteBranch(id),
           console: consoleRepository,
+          createProject: projectsRepository.createProject,
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),
           requestPasswordReset: RequestPasswordReset(passwordResetRepository),

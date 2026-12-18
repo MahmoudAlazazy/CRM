@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page_hero.dart';
@@ -31,7 +32,34 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     _projects ??= AppScope.of(context).getProjects();
   }
 
-  /// Says plainly what a screen still needs, instead of a button that does
+  /// Adds a project on the server, then reloads the list.
+  Future<void> _newProject() async {
+    final AppDependencies deps = AppScope.of(context);
+    final Future<void> Function(String, String)? createProject = deps.createProject;
+    if (createProject == null) return;
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: 'مشروع جديد',
+      labels: <String>['اسم المشروع', 'المدينة'],
+      hints: <String>['مثال: أبراج النيل', 'القاهرة'],
+    );
+    if (values == null || (values['اسم المشروع'] ?? '').isEmpty) return;
+    try {
+      await createProject(values['اسم المشروع']!, values['المدينة'] ?? '');
+      if (!mounted) return;
+      setState(() => _projects = AppScope.of(context).getProjects());
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتضاف المشروع على السيرفر.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نضيف المشروع دلوقتي.')),
+      );
+    }
+  }
+
+  /// Says plainly what the import still needs, instead of a button that does
   /// nothing when tapped.
   void _notReady(BuildContext context, String what) {
     showDialog<void>(
@@ -39,8 +67,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
       builder: (BuildContext dialogContext) => AlertDialog(
         title: Text(what),
         content: const Text(
-          'المشاريع في التطبيق لسه بتقرأ من بيانات تجريبية، ومفيش endpoints '
-          'للمشاريع والوحدات في السيرفر. محتاجة جدولين وCRUD قبل ما الزرار يشتغل.',
+          'استيراد المشاريع من Excel محتاج قارئ ملفات (باكدج xlsx) وشاشة مطابقة '
+          'أعمدة قبل الحفظ. المشاريع نفسها بقت على السيرفر، فده اللي ناقص بس.',
         ),
         actions: <Widget>[
           TextButton(
@@ -86,7 +114,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                     AppPrimaryButton(
                       label: AppStrings.projectsNew,
                       icon: Icons.add_rounded,
-                      onPressed: () => _notReady(context, 'إضافة مشروع'),
+                      onPressed: _newProject,
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     AppOutlinedButton(
