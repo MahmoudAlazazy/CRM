@@ -70,6 +70,10 @@ class ApiClient {
   /// was obtained, in which case the request is retried exactly once.
   Future<bool> Function()? onUnauthorized;
 
+  /// Called when the server refuses a write because the trial is over, so the
+  /// app can say why on whatever screen the person is on.
+  static void Function(ApiException error)? onTrialEnded;
+
   static const Duration _timeout = Duration(seconds: 20);
 
   Future<ApiResponse> get(String path, {Map<String, Object?>? query, bool auth = true}) =>
@@ -171,7 +175,11 @@ class ApiClient {
       return ApiResponse(data: decoded);
     }
 
-    throw _error(response);
+    final ApiException error = _error(response);
+    if (error.statusCode == 402 && error.code == 'TRIAL_ENDED') {
+      onTrialEnded?.call(error);
+    }
+    throw error;
   }
 
   Future<http.Response> _dispatch(
