@@ -14,6 +14,7 @@ import '../../features/leads/domain/usecases/get_lead_profile.dart';
 import '../../features/leads/domain/usecases/get_leads.dart';
 import '../../features/leads/domain/usecases/get_pipeline.dart';
 import '../../features/onboarding/domain/usecases/complete_onboarding.dart';
+import '../../features/onboarding/domain/usecases/get_plans.dart';
 import '../../features/onboarding/domain/usecases/get_setup_options.dart';
 import '../../features/staff/domain/usecases/get_employee_profile.dart';
 import '../../features/today/domain/usecases/get_today_work.dart';
@@ -32,6 +33,7 @@ class AppDependencies {
     required this.getConversationThread,
     required this.getPipeline,
     required this.getSetupOptions,
+    this.getPlans,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -50,6 +52,9 @@ class AppDependencies {
   final GetConversationThread getConversationThread;
   final GetPipeline getPipeline;
   final GetSetupOptions getSetupOptions;
+
+  /// The plan catalogue for the signup step; absent in screens that never show it.
+  final GetPlans? getPlans;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

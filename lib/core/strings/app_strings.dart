@@ -311,6 +311,15 @@ abstract final class AppStrings {
   // Setup: ready.
   static const String readyStepTitle = 'الحساب جاهز';
   static const String readyEyebrow = 'ملخص الإعداد';
+  static const String plansStepTitle = 'الباقات';
+  static const String plansEyebrow = 'الخطوة قبل الأخيرة';
+  static const String plansTitle = 'اختار باقتك';
+  static const String plansSubtitle =
+      'تبدأ بتجربة مجانية، وتقدر تختار باقة مدفوعة دلوقتي أو في أي وقت بعدين.';
+  static const String plansAction = 'التالي';
+  static const String plansMonthly = 'شهري';
+  static const String plansYearly = 'سنوي';
+
   static const String readyTitle = 'الحساب جاهز';
   static const String readySubtitle = 'راجع اختياراتك قبل ما تفتح الرئيسية.';
   static const String readyCardTitle = 'اتظبط إيه؟';

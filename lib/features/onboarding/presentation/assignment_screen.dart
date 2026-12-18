@@ -10,7 +10,7 @@ import '../domain/onboarding_draft.dart';
 import '../domain/onboarding_enums.dart';
 import '../domain/setup_options.dart';
 import 'onboarding_labels.dart';
-import 'ready_screen.dart';
+import 'plans_screen.dart';
 import 'widgets/chat_limit_card.dart';
 import 'widgets/late_reply_card.dart';
 
@@ -99,7 +99,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
     );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ReadyScreen(draft: draft, options: widget.options),
+        builder: (_) => PlansScreen(draft: draft, options: widget.options),
       ),
     );
   }

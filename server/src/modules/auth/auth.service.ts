@@ -122,19 +122,39 @@ export class AuthService {
 
       await tx.tenantCounter.create({ data: { tenantId: tenant.id, key: 'lead', value: 0 } });
 
-      const plan = await tx.plan.findUnique({ where: { code: TRIAL_PLAN_CODE } });
-      const trialDays = plan?.trialDays ?? 30;
+      const trialPlan = await tx.plan.findUnique({ where: { code: TRIAL_PLAN_CODE } });
+      const trialDays = trialPlan?.trialDays ?? 30;
       const trialEndsAt = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000);
-      if (plan) {
+      if (trialPlan) {
         await tx.subscription.create({
           data: {
             tenantId: tenant.id,
-            planId: plan.id,
+            planId: trialPlan.id,
             status: 'trial',
             trialEndsAt,
             createdBy: user.id,
           },
         });
+      }
+
+      // A paid plan picked during signup does not start a subscription: it opens a
+      // request for the platform owner, and the company stays on the trial until
+      // that request is decided. No price is ever written here.
+      const chosen = dto.planCode?.trim();
+      let requestedPlanCode: string | null = null;
+      if (chosen && chosen !== TRIAL_PLAN_CODE) {
+        const plan = await tx.plan.findFirst({ where: { code: chosen, isActive: true } });
+        if (!plan) throw AppError.validation([{ field: 'planCode', code: 'unknown' }], 'الباقة غير متاحة.');
+        await tx.subscriptionRequest.create({
+          data: {
+            tenantId: tenant.id,
+            planId: plan.id,
+            requestedBy: user.id,
+            status: 'pending',
+            note: `اختيار من التسجيل — دورة ${dto.billingCycle === 'yearly' ? 'سنوية' : 'شهرية'}`,
+          },
+        });
+        requestedPlanCode = plan.code;
       }
 
       return {
@@ -144,6 +164,7 @@ export class AuthService {
         email: user.email,
         membershipId: membership.id,
         trialEndsAt,
+        requestedPlanCode,
       };
     });
   }

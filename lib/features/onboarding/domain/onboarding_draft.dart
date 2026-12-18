@@ -29,6 +29,8 @@ class OnboardingDraft {
     this.lateReplyMinutes = '',
     this.lateReplyTarget = '',
     this.maxOpenChats = '',
+    this.planCode = 'trial',
+    this.billingCycle = 'monthly',
   });
 
   final String ownerName;
@@ -60,6 +62,10 @@ class OnboardingDraft {
   final String lateReplyTarget;
   final String maxOpenChats;
 
+  /// The plan picked in the signup step; the trial is the default.
+  final String planCode;
+  final String billingCycle;
+
   OnboardingDraft copyWith({
     String? ownerName,
     String? workEmail,
@@ -84,6 +90,8 @@ class OnboardingDraft {
     String? lateReplyMinutes,
     String? lateReplyTarget,
     String? maxOpenChats,
+    String? planCode,
+    String? billingCycle,
   }) {
     return OnboardingDraft(
       ownerName: ownerName ?? this.ownerName,
@@ -109,6 +117,8 @@ class OnboardingDraft {
       lateReplyMinutes: lateReplyMinutes ?? this.lateReplyMinutes,
       lateReplyTarget: lateReplyTarget ?? this.lateReplyTarget,
       maxOpenChats: maxOpenChats ?? this.maxOpenChats,
+      planCode: planCode ?? this.planCode,
+      billingCycle: billingCycle ?? this.billingCycle,
     );
   }
 }

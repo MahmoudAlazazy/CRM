@@ -31,6 +31,8 @@ class ApiOnboardingRepository implements OnboardingRepository {
         'companyName': draft.companyName,
         if (draft.city.isNotEmpty) 'city': draft.city,
         if (draft.timezone.isNotEmpty) 'timezone': draft.timezone,
+        'planCode': draft.planCode,
+        'billingCycle': draft.billingCycle,
       },
     );
   }

@@ -66,6 +66,17 @@ export class RegisterDto {
   @IsString()
   @MaxLength(64)
   timezone?: string;
+
+  @ApiPropertyOptional({ example: 'growth', description: 'الباقة المختارة؛ الافتراضي تجربة' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(32)
+  planCode?: string;
+
+  @ApiPropertyOptional({ example: 'monthly', enum: ['monthly', 'yearly'] })
+  @IsOptional()
+  @Matches(/^(monthly|yearly)$/, { message: 'billingCycle' })
+  billingCycle?: string;
 }
 
 export class RefreshDto {

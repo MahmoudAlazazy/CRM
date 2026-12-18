@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { Public } from '../../common/decorators/public.decorator';
 import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { AuthContext } from '../../common/types/auth-context';
 import { BillingService } from './billing.service';
@@ -25,8 +26,9 @@ export class BillingController {
     return this.billing.mine(ctx);
   }
 
+  @Public()
   @Get('plans')
-  @ApiOperation({ summary: 'الباقات المتاحة للشركات' })
+  @ApiOperation({ summary: 'الباقات المتاحة للشركات (عامة، يستخدمها التسجيل)' })
   plans() {
     return this.billing.catalogue();
   }

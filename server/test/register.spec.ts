@@ -21,6 +21,7 @@ describe('register', () => {
       if (!tenant) continue;
       const memberships = await harness.prisma.membership.findMany({ where: { tenantId: tenant.id } });
       await harness.prisma.auditEvent.deleteMany({ where: { tenantId: tenant.id } });
+      await harness.prisma.subscriptionRequest.deleteMany({ where: { tenantId: tenant.id } });
       await harness.prisma.subscription.deleteMany({ where: { tenantId: tenant.id } });
       await harness.prisma.rolePermission.deleteMany({ where: { tenantId: tenant.id } });
       await harness.prisma.membership.deleteMany({ where: { tenantId: tenant.id } });
@@ -85,6 +86,23 @@ describe('register', () => {
     expect(session.tenantId).toBe(response.body.data.tenantId);
     expect(session.permissions).toContain('leads.edit');
     expect(session.permissions).not.toContain('system.console.view');
+  });
+
+  it('a paid plan chosen at signup opens a pending request and keeps the trial', async () => {
+    const body = { ...payload('g'), planCode: 'growth', billingCycle: 'yearly' };
+    const response = await request(harness.http).post('/api/v1/auth/register').send(body).expect(201);
+    const tenantId = response.body.data.tenantId;
+    created.push((await harness.prisma.tenant.findUniqueOrThrow({ where: { id: tenantId } })).slug);
+
+    expect(response.body.data.requestedPlanCode).toBe('growth');
+
+    const subscription = await harness.prisma.subscription.findFirstOrThrow({ where: { tenantId } });
+    expect(subscription.status).toBe('trial');
+
+    const pending = await harness.prisma.subscriptionRequest.findFirstOrThrow({ where: { tenantId } });
+    expect(pending.status).toBe('pending');
+    const plan = await harness.prisma.plan.findUniqueOrThrow({ where: { id: pending.planId } });
+    expect(plan.code).toBe('growth');
   });
 
   it('refuses an email that already has an account', async () => {
