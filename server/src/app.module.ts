@@ -16,6 +16,7 @@ import { ConversationsModule } from './modules/conversations/conversations.modul
 import { WorkflowsModule } from './modules/workflows/workflows.module';
 import { SchedulerModule } from './modules/scheduler/scheduler.module';
 import { PlatformSettingsModule } from './modules/platform-settings/platform-settings.module';
+import { PaymentsModule } from './modules/payments/payments.module';
 import { ProjectsModule } from './modules/projects/projects.module';
 import { SettingsExtrasModule } from './modules/settings_extras/settings-extras.module';
 import { FilesModule } from './modules/files/files.module';
@@ -46,6 +47,7 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
     WorkflowsModule,
     SchedulerModule,
     PlatformSettingsModule,
+    PaymentsModule,
     ProjectsModule,
     SettingsExtrasModule,
     FilesModule,

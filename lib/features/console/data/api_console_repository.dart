@@ -88,6 +88,16 @@ class ApiConsoleRepository {
     );
   }
 
+  /// Starts a Paymob checkout and returns the page to open.
+  Future<String> checkout({required String planCode, required String billingCycle}) async {
+    final ApiResponse response = await _client.post(
+      '/billing/checkout',
+      body: <String, Object?>{'planCode': planCode, 'billingCycle': billingCycle},
+    );
+    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    return (data['url'] as String?) ?? '';
+  }
+
   Future<void> setPaymentMode(String mode) async {
     await _client.patch(
       '/settings/platform/payment-mode',

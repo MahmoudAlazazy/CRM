@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/api/api_client.dart';
 import 'dart:async';
 
+import 'package:url_launcher/url_launcher.dart';
+
 import '../../../core/di/app_scope.dart';
 import '../../console/data/api_console_repository.dart';
 import '../../../core/navigation/app_screen.dart';
@@ -76,6 +78,35 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
         _error = error.message;
         _loading = false;
       });
+    }
+  }
+
+  /// Online mode: opens Paymob's checkout. Falls back to a request when the
+  /// platform has not switched payments on.
+  Future<void> _payNow(BillingPlan plan, bool yearly) async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null) return;
+    setState(() {
+      _sending = true;
+      _error = null;
+      _notice = null;
+    });
+    try {
+      final String url = await console.checkout(
+        planCode: plan.code,
+        billingCycle: yearly ? 'yearly' : 'monthly',
+      );
+      if (!mounted) return;
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      setState(() => _notice = 'كمّل الدفع في الصفحة اللي فتحت. الاشتراك بيتفعّل بعد تأكيد الدفع.');
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.message);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _error = 'الدفع الأونلاين مش متاح دلوقتي.');
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
@@ -154,7 +185,9 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
         plans: overview.plans,
         currentCode: overview.planCode,
         sending: _sending,
+        online: _paymentMode == 'online' && _onlineAvailable,
         onRequest: _requestPlan,
+        onPay: _payNow,
       ),
     );
   }
@@ -334,13 +367,19 @@ class _PlanSheet extends StatelessWidget {
     required this.plans,
     required this.currentCode,
     required this.sending,
+    required this.online,
     required this.onRequest,
+    required this.onPay,
   });
 
   final List<BillingPlan> plans;
   final String currentCode;
   final bool sending;
+
+  /// True when the platform takes money online and Paymob is configured.
+  final bool online;
   final void Function(BillingPlan plan, bool yearly) onRequest;
+  final void Function(BillingPlan plan, bool yearly) onPay;
 
   @override
   Widget build(BuildContext context) {
@@ -413,9 +452,11 @@ class _PlanSheet extends StatelessWidget {
                                 children: <Widget>[
                                   Expanded(
                                     child: AppPrimaryButton(
-                                      label: AppStrings.billingRequestMonthly,
+                                      label: online ? 'ادفع الآن' : AppStrings.billingRequestMonthly,
                                       isLoading: sending,
-                                      onPressed: () => onRequest(plan, false),
+                                      onPressed: () => online
+                                          ? onPay(plan, false)
+                                          : onRequest(plan, false),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
@@ -424,7 +465,9 @@ class _PlanSheet extends StatelessWidget {
                                       label: AppStrings.billingRequestYearly,
                                       onPressed: sending
                                           ? null
-                                          : () => onRequest(plan, true),
+                                          : () => online
+                                              ? onPay(plan, true)
+                                              : onRequest(plan, true),
                                     ),
                                   ),
                                 ],

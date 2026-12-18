@@ -972,3 +972,23 @@ model PlatformSetting {
 
   @@map("platform_settings")
 }
+
+/// One attempt to pay for a plan online, kept whether it worked or not.
+model PaymentAttempt {
+  id            String   @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId      String   @map("tenant_id") @db.Uuid
+  planId        String   @map("plan_id") @db.Uuid
+  billingCycle  String   @default("monthly") @map("billing_cycle")
+  amount        Decimal  @db.Decimal(14, 2)
+  currency      String   @default("EGP") @db.Char(3)
+  status        String   @default("pending")
+  provider      String   @default("paymob")
+  providerRef   String?  @map("provider_ref")
+  failureReason String?  @map("failure_reason")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([tenantId])
+  @@index([providerRef])
+  @@map("payment_attempts")
+}
