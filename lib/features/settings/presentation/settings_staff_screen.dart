@@ -103,7 +103,23 @@ class SettingsStaffScreen extends StatelessWidget {
                           child: AppOutlinedButton(
                             label: AppStrings.settingsTeams,
                             icon: Icons.groups_outlined,
-                            onPressed: () {},
+                            onPressed: () => showDialog<void>(
+                              context: context,
+                              builder: (BuildContext dialogContext) => AlertDialog(
+                                title: const Text(AppStrings.settingsTeams),
+                                content: const Text(
+                                  'الفرق (مجموعات مندوبين تحت مدير واحد) محتاجة جدول teams '
+                                  'وعضويات مرتبطة بيه، ولسه مش موجودة على السيرفر. '
+                                  'الأدوار والصلاحيات شغالة من «الأدوار والصلاحيات»، والدعوات من «ادعُ موظف».',
+                                ),
+                                actions: <Widget>[
+                                  TextButton(
+                                    onPressed: () => Navigator.of(dialogContext).pop(),
+                                    child: const Text('تمام'),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ],

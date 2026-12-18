@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
+import '../../leads/presentation/leads_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -51,6 +52,45 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
       _matches = matches;
       _loading = false;
     });
+  }
+
+  /// Puts the matched units side by side: price, area, down payment, years.
+  Future<void> _compare(List<UnitMatch> matches) async {
+    final List<UnitMatch> top = matches.take(3).toList();
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        title: const Text('مقارنة الوحدات'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              for (final UnitMatch match in top) ...<Widget>[
+                Text(
+                  '${match.unit.code} — ${match.unit.price} ج.م',
+                  style: AppTypography.captionStrong.copyWith(fontSize: 12),
+                ),
+                Text(
+                  '${match.unit.area} م · مقدم ${match.unit.downPayment} ج.م · ${match.unit.installmentYears} سنة',
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 10.5,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('تمام'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _send(UnitMatch match) async {
@@ -165,7 +205,11 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
                                   action: AppPrimaryButton(
                                     label: AppStrings.matchAddCustomer,
                                     icon: Icons.add_rounded,
-                                    onPressed: () {},
+                                    onPressed: () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (BuildContext _) => const LeadsScreen(),
+                                      ),
+                                    ),
                                   ),
                                 );
                               }
@@ -258,7 +302,7 @@ class _UnitMatchScreenState extends State<UnitMatchScreen> {
                       AppOutlinedButton(
                         label: AppStrings.matchCompare,
                         icon: Icons.compare_arrows_rounded,
-                        onPressed: () {},
+                        onPressed: () => _compare(matches),
                       ),
                     ],
                   ],

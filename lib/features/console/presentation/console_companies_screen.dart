@@ -355,7 +355,23 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                     AppOutlinedButton(
                       label: AppStrings.consoleSupportLogin,
                       icon: Icons.login_rounded,
-                      onPressed: () {},
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (BuildContext dialogContext) => AlertDialog(
+                          title: const Text(AppStrings.consoleSupportLogin),
+                          content: const Text(
+                            'الدخول كدعم فني لحساب شركة مش مفعّل، وهو قرار صاحب المنتج '
+                            'لأنه بيدي وصول لبيانات العملاء. لو اتفعّل، هيبقى بتوكن مؤقت '
+                            'محدود المدة ومسجّل في الأوديت.',
+                          ),
+                          actions: <Widget>[
+                            TextButton(
+                              onPressed: () => Navigator.of(dialogContext).pop(),
+                              child: const Text('تمام'),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
