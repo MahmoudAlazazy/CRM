@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -9,6 +10,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 
 /// Guide screen: الأدوار والصلاحيات — who may do what, as a grid.
 class SettingsRolesScreen extends StatefulWidget {
@@ -39,6 +41,38 @@ class _SettingsRolesScreenState extends State<SettingsRolesScreen> {
   late final List<List<bool>> _values = <List<bool>>[
     for (final (String, List<bool>) row in _permissions) List<bool>.of(row.$2),
   ];
+
+  Future<void> _addRole(BuildContext context) async {
+    final Future<void> Function(String, String?)? createRole =
+        AppScope.of(context).createRole;
+    if (createRole == null) {
+      return;
+    }
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: AppStrings.settingsNewRole,
+      labels: <String>['اسم الدور', 'الوصف'],
+      hints: <String>['مثال: مدير تسويق', 'اختياري'],
+    );
+    if (values == null || (values['اسم الدور'] ?? '').isEmpty) {
+      return;
+    }
+    try {
+      await createRole(values['اسم الدور']!, values['الوصف']);
+      if (!context.mounted) return;
+      setState(() {
+        _roles.add(values['اسم الدور']!);
+        for (final List<bool> row in _values) {
+          row.add(false);
+        }
+      });
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نحفظ الدور دلوقتي. جرّب تاني.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +170,7 @@ class _SettingsRolesScreenState extends State<SettingsRolesScreen> {
                     AppOutlinedButton(
                       label: AppStrings.settingsNewRole,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: () => _addRole(context),
                     ),
                   ],
                 ),

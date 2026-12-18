@@ -41,6 +41,8 @@ class AppDependencies {
     required this.getPipeline,
     required this.getSetupOptions,
     this.getPlans,
+    this.createRole,
+    this.inviteStaff,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -69,6 +71,10 @@ class AppDependencies {
 
   /// The plan catalogue for the signup step; absent in screens that never show it.
   final GetPlans? getPlans;
+
+  /// Team administration: absent in screens that never add a role or invite.
+  final Future<void> Function(String name, String? description)? createRole;
+  final Future<void> Function(String email, String roleKey)? inviteStaff;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

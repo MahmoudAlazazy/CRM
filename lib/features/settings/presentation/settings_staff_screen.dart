@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -10,6 +11,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../staff/presentation/employee_profile_screen.dart';
 
 /// Guide screen: الموظفين — every user, their role, team and state.
@@ -25,6 +27,39 @@ class SettingsStaffScreen extends StatelessWidget {
         ('كريم فؤاد', 'سيلز', 'فريق ب', 'دعوة مبعوتة', 'لسه مادخلش'),
         ('هدى سمير', 'مساعد', 'فريق ب', 'موقوف', 'من 3 أيام'),
       ];
+
+  Future<void> _invite(BuildContext context) async {
+    final Future<void> Function(String, String)? inviteStaff =
+        AppScope.of(context).inviteStaff;
+    if (inviteStaff == null) {
+      return;
+    }
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: AppStrings.settingsInviteStaff,
+      labels: <String>['بريد الموظف', 'الدور'],
+      hints: <String>['name@company.com', 'sales'],
+      confirmLabel: 'ابعت الدعوة',
+    );
+    if (values == null || (values['بريد الموظف'] ?? '').isEmpty) {
+      return;
+    }
+    try {
+      await inviteStaff(
+        values['بريد الموظف']!,
+        (values['الدور'] ?? '').trim().isEmpty ? 'sales' : values['الدور']!,
+      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتبعتت الدعوة على بريده.')),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نبعت الدعوة دلوقتي. جرّب تاني.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +95,7 @@ class SettingsStaffScreen extends StatelessWidget {
                           child: AppPrimaryButton(
                             label: AppStrings.settingsInviteStaff,
                             icon: Icons.person_add_alt_rounded,
-                            onPressed: () {},
+                            onPressed: () => _invite(context),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.xs),

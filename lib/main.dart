@@ -32,6 +32,7 @@ import 'features/leads/domain/usecases/get_pipeline.dart';
 import 'features/onboarding/data/api_billing_repository.dart';
 import 'features/onboarding/data/api_onboarding_repository.dart';
 import 'features/onboarding/domain/usecases/get_plans.dart';
+import 'features/settings/data/api_team_repository.dart';
 import 'features/settings/domain/usecases/get_billing_overview.dart';
 import 'features/settings/domain/usecases/request_plan.dart';
 import 'features/onboarding/domain/usecases/complete_onboarding.dart';
@@ -77,6 +78,7 @@ Future<void> main() async {
       ApiPasswordResetRepository(apiClient);
   final ApiBillingRepository billingRepository =
       ApiBillingRepository(apiClient);
+  final ApiTeamRepository teamRepository = ApiTeamRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
   const MockConversationRepository conversationRepository =
       MockConversationRepository();
@@ -127,6 +129,10 @@ Future<void> main() async {
           getUnitMatches: const GetUnitMatches(projectsRepository),
           sendUnitMatch: const SendUnitMatch(projectsRepository),
           getPlans: GetPlans(billingRepository),
+          createRole: (String name, String? description) =>
+              teamRepository.createRole(name: name, description: description),
+          inviteStaff: (String email, String roleKey) =>
+              teamRepository.invite(email: email, roleKey: roleKey),
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),
           requestPasswordReset: RequestPasswordReset(passwordResetRepository),
