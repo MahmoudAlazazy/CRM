@@ -48,7 +48,10 @@ export class DealsService {
 
   async get(ctx: AuthContext, dealId: string) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
-      const deal = await tx.deal.findFirst({ where: { id: dealId, deletedAt: null }, include: DEAL_INCLUDE });
+      const deal = await tx.deal.findFirst({
+        where: { id: dealId, tenantId: ctx.tenantId, deletedAt: null },
+        include: DEAL_INCLUDE,
+      });
       if (!deal) throw AppError.notFound('الصفقة غير موجودة.');
       return this.serialize(deal);
     });
@@ -57,24 +60,26 @@ export class DealsService {
   async create(ctx: AuthContext, dto: CreateDealDto) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const pipeline = dto.pipelineId
-        ? await tx.pipeline.findFirst({ where: { id: dto.pipelineId, deletedAt: null } })
+        ? await tx.pipeline.findFirst({ where: { id: dto.pipelineId, tenantId: ctx.tenantId, deletedAt: null } })
         : await tx.pipeline.findFirst({
-            where: { deletedAt: null, isActive: true },
+            where: { tenantId: ctx.tenantId, deletedAt: null, isActive: true },
             orderBy: [{ isDefault: 'desc' }, { position: 'asc' }],
           });
       if (!pipeline) throw AppError.validation([{ field: 'pipelineId', code: 'missing' }], 'مفيش بورد متاح.');
 
       const stage = dto.stageId
-        ? await tx.pipelineStage.findFirst({ where: { id: dto.stageId, pipelineId: pipeline.id } })
+        ? await tx.pipelineStage.findFirst({
+            where: { id: dto.stageId, tenantId: ctx.tenantId, pipelineId: pipeline.id },
+          })
         : await tx.pipelineStage.findFirst({
-            where: { pipelineId: pipeline.id, category: 'open', isActive: true },
+            where: { tenantId: ctx.tenantId, pipelineId: pipeline.id, category: 'open', isActive: true },
             orderBy: { position: 'asc' },
           });
       if (!stage) throw AppError.validation([{ field: 'stageId', code: 'missing' }], 'مفيش مرحلة متاحة على البورد.');
 
       if (dto.ownerMembershipId) {
         const owner = await tx.membership.findFirst({
-          where: { id: dto.ownerMembershipId, status: { not: 'removed' } },
+          where: { id: dto.ownerMembershipId, tenantId: ctx.tenantId, status: { not: 'removed' } },
           select: { id: true },
         });
         if (!owner) throw AppError.validation([{ field: 'ownerMembershipId', code: 'unknown' }], 'الموظف غير موجود.');
@@ -121,13 +126,15 @@ export class DealsService {
 
   async update(ctx: AuthContext, dealId: string, dto: UpdateDealDto) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
-      const deal = await tx.deal.findFirst({ where: { id: dealId, deletedAt: null } });
+      const deal = await tx.deal.findFirst({ where: { id: dealId, tenantId: ctx.tenantId, deletedAt: null } });
       if (!deal) throw AppError.notFound('الصفقة غير موجودة.');
       if (deal.status !== 'open') throw AppError.conflict('الصفقة مقفولة. افتحها الأول لو محتاج تعدّل.');
 
       let probability: number | undefined = dto.probability;
       if (dto.stageId) {
-        const stage = await tx.pipelineStage.findFirst({ where: { id: dto.stageId, pipelineId: deal.pipelineId } });
+        const stage = await tx.pipelineStage.findFirst({
+          where: { id: dto.stageId, tenantId: ctx.tenantId, pipelineId: deal.pipelineId },
+        });
         if (!stage) throw AppError.validation([{ field: 'stageId', code: 'unknown' }], 'المرحلة غير موجودة.');
         if (stage.category !== 'open') {
           throw AppError.validation([{ field: 'stageId', code: 'closed' }], 'اقفل الصفقة من زر الإغلاق مش بالمرحلة.');
@@ -166,14 +173,14 @@ export class DealsService {
   /** Closing a deal is what moves the goal: it stamps won_at / lost_at and closed_at. */
   async close(ctx: AuthContext, dealId: string, dto: CloseDealDto) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
-      const deal = await tx.deal.findFirst({ where: { id: dealId, deletedAt: null } });
+      const deal = await tx.deal.findFirst({ where: { id: dealId, tenantId: ctx.tenantId, deletedAt: null } });
       if (!deal) throw AppError.notFound('الصفقة غير موجودة.');
       if (deal.status !== 'open') throw AppError.conflict('الصفقة مقفولة بالفعل.');
 
       const now = new Date();
       const targetCategory = dto.outcome === 'won' ? 'won' : 'lost';
       const closedStage = await tx.pipelineStage.findFirst({
-        where: { pipelineId: deal.pipelineId, category: targetCategory },
+        where: { tenantId: ctx.tenantId, pipelineId: deal.pipelineId, category: targetCategory },
         orderBy: { position: 'asc' },
       });
 

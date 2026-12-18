@@ -35,11 +35,12 @@ export class GoalsService {
     const { start, end } = periodWindow(period);
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const goal = await tx.goal.findFirst({
-        where: { periodStart: { lte: end }, periodEnd: { gte: start } },
+        where: { tenantId: ctx.tenantId, periodStart: { lte: end }, periodEnd: { gte: start } },
         orderBy: { createdAt: 'desc' },
       });
       const won = await tx.deal.aggregate({
         where: {
+          tenantId: ctx.tenantId,
           deletedAt: null,
           status: 'won',
           wonAt: { gte: start, lte: new Date(end.getTime() + 24 * 60 * 60 * 1000 - 1) },
@@ -77,7 +78,7 @@ export class GoalsService {
     const { start, end } = periodWindow(period);
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const existing = await tx.goal.findFirst({
-        where: { periodStart: start, periodEnd: end },
+        where: { tenantId: ctx.tenantId, periodStart: start, periodEnd: end },
         orderBy: { createdAt: 'desc' },
       });
       const tenant = await tx.tenant.findFirstOrThrow({
