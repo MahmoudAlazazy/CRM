@@ -236,6 +236,42 @@ export class BillingService {
   }
 
   /** Platform: put a company on a plan, with an optional just-for-them discount. */
+  /** Pushes the trial end out by whole days, and records it. */
+  async extendTrial(ctx: AuthContext, tenantId: string, days: number) {
+    return this.tenant.runAsPlatform(async (tx) => {
+      const tenant = await tx.tenant.findUnique({ where: { id: tenantId } });
+      if (!tenant) {
+        throw new AppError(404, 'NOT_FOUND', 'الشركة مش موجودة.');
+      }
+      const from = tenant.trialEndsAt ?? new Date();
+      const until = new Date(from.getTime() + days * 24 * 60 * 60 * 1000);
+      const updated = await tx.tenant.update({
+        where: { id: tenantId },
+        data: { trialEndsAt: until },
+      });
+      return { id: updated.id, trialEndsAt: updated.trialEndsAt };
+    });
+  }
+
+  /** Stops a company from working, or lets it back in. */
+  async setTenantStatus(ctx: AuthContext, tenantId: string, status: string, reason?: string) {
+    return this.tenant.runAsPlatform(async (tx) => {
+      const tenant = await tx.tenant.findUnique({ where: { id: tenantId } });
+      if (!tenant) {
+        throw new AppError(404, 'NOT_FOUND', 'الشركة مش موجودة.');
+      }
+      const settings = (tenant.settings ?? {}) as Record<string, unknown>;
+      const updated = await tx.tenant.update({
+        where: { id: tenantId },
+        data: {
+          status,
+          settings: (reason ? { ...settings, statusReason: reason } : settings) as object,
+        },
+      });
+      return { id: updated.id, status: updated.status };
+    });
+  }
+
   async assignSubscription(ctx: AuthContext, tenantId: string, dto: AssignSubscriptionDto) {
     const plan = dto.planId
       ? await this.prisma.plan.findUnique({ where: { id: dto.planId } })

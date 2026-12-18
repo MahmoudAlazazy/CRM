@@ -265,3 +265,12 @@ export class DecideRequestDto {
   @MaxLength(500)
   note?: string;
 }
+
+export class ExtendTrialDto {
+  @IsInt() @Min(1) @Max(90) days: number;
+}
+
+export class TenantStatusDto {
+  @IsIn(['active', 'trial', 'suspended', 'canceled']) status: string;
+  @IsOptional() @IsString() @MaxLength(200) reason?: string;
+}

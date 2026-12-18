@@ -9,6 +9,8 @@ import {
   AssignSubscriptionDto,
   CreatePlanDto,
   DecideRequestDto,
+  ExtendTrialDto,
+  TenantStatusDto,
   RequestPlanDto,
   UpdatePlanDto,
 } from './dto/billing.dto';
@@ -98,6 +100,28 @@ export class PlatformController {
     @Body() dto: DecideRequestDto,
   ) {
     return this.billing.decideRequest(ctx, id, dto);
+  }
+
+  @Post('tenants/:id/trial')
+  @RequirePermissions('system.console.view')
+  @ApiOperation({ summary: 'تمديد تجربة شركة بعدد أيام' })
+  extendTrial(
+    @CurrentUser() ctx: AuthContext,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() dto: ExtendTrialDto,
+  ) {
+    return this.billing.extendTrial(ctx, id, dto.days);
+  }
+
+  @Patch('tenants/:id/status')
+  @RequirePermissions('system.console.view')
+  @ApiOperation({ summary: 'إيقاف أو تفعيل شركة' })
+  setTenantStatus(
+    @CurrentUser() ctx: AuthContext,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() dto: TenantStatusDto,
+  ) {
+    return this.billing.setTenantStatus(ctx, id, dto.status, dto.reason);
   }
 
   @Post('tenants/:id/subscription')
