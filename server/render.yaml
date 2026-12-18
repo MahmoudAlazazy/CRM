@@ -1,0 +1,35 @@
+# Production shape on Render: one web service and one Postgres.
+# Secrets (RESEND_API_KEY, MAIL_FROM) are set in the dashboard, never here.
+services:
+  - type: web
+    name: sakna-api
+    runtime: node
+    rootDir: server
+    plan: starter
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sakna-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MAIL_TRANSPORT
+        value: resend
+      - key: MAIL_SANDBOX_MODE
+        value: "true"
+      - key: APP_PUBLIC_URL
+        value: https://sakna-api.onrender.com
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+databases:
+  - name: sakna-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"

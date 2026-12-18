@@ -18,7 +18,8 @@
     "test:api": "RATE_LIMIT_DISABLED=true node dist/main.js &",
     "test:watch": "jest --runInBand --watch",
     "lint": "tsc --noEmit",
-    "db:status": "node scripts/local-db.mjs status"
+    "db:status": "node scripts/local-db.mjs status",
+    "start:prod": "prisma migrate deploy && node dist/main.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.14",
@@ -74,5 +75,8 @@
     ],
     "globalSetup": "<rootDir>/test/global-setup.ts",
     "maxWorkers": 1
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
