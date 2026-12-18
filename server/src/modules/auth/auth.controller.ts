@@ -1,0 +1,77 @@
+import { Body, Controller, Get, Headers, HttpCode, Ip, Post } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { AuthService } from './auth.service';
+import { AcceptInvitationDto, LoginDto, RefreshDto } from './dto/auth.dto';
+import { Public } from '../../common/decorators/public.decorator';
+import { RateLimit } from '../../common/decorators/rate-limit.decorator';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { AuthContext } from '../../common/types/auth-context';
+
+@ApiTags('Auth')
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly auth: AuthService) {}
+
+  @Public()
+  @RateLimit({ limit: 10, windowSeconds: 60, perEmail: true })
+  @Post('login')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'دخول ببريد وكلمة مرور' })
+  login(@Body() dto: LoginDto, @Ip() ip: string, @Headers('user-agent') userAgent?: string) {
+    return this.auth.login(dto, ip, userAgent);
+  }
+
+  @Public()
+  @RateLimit({ limit: 30, windowSeconds: 60 })
+  @Post('refresh')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'تدوير الرموز' })
+  refresh(@Body() dto: RefreshDto, @Ip() ip: string, @Headers('user-agent') userAgent?: string) {
+    return this.auth.refresh(dto.refreshToken, ip, userAgent);
+  }
+
+  @Public()
+  @RateLimit({ limit: 10, windowSeconds: 60 })
+  @Post('accept-invitation')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'قبول دعوة والحصول على جلسة' })
+  acceptInvitation(@Body() dto: AcceptInvitationDto, @Ip() ip: string, @Headers('user-agent') ua?: string) {
+    return this.auth.acceptInvitation(dto, ip, ua);
+  }
+
+  @ApiBearerAuth()
+  @Post('logout')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'إبطال الجلسة الحالية' })
+  logout(@CurrentUser() ctx: AuthContext) {
+    return this.auth.logout(ctx);
+  }
+
+  @ApiBearerAuth()
+  @Post('logout-all')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'إبطال كل الأجهزة' })
+  logoutAll(@CurrentUser() ctx: AuthContext) {
+    return this.auth.logoutAll(ctx);
+  }
+
+  @ApiBearerAuth()
+  @Get('sessions')
+  @ApiOperation({ summary: 'قائمة الأجهزة' })
+  sessions(@CurrentUser() ctx: AuthContext) {
+    return this.auth.sessions(ctx);
+  }
+}
+
+@ApiTags('Auth')
+@ApiBearerAuth()
+@Controller('me')
+export class MeController {
+  constructor(private readonly auth: AuthService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'العضو والشركة والصلاحيات الفعلية' })
+  me(@CurrentUser() ctx: AuthContext) {
+    return this.auth.me(ctx);
+  }
+}

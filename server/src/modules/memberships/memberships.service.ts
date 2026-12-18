@@ -1,0 +1,225 @@
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { AppError } from '../../common/errors/app-error';
+import { AuthContext } from '../../common/types/auth-context';
+import { TenantService, TenantTx } from '../../common/tenant/tenant.service';
+import { AuditService } from '../audit/audit.service';
+import { AuthService } from '../auth/auth.service';
+import { TokenService } from '../auth/token.service';
+import { env } from '../../config/env';
+
+@Injectable()
+export class MembershipsService {
+  constructor(
+    private readonly tenant: TenantService,
+    private readonly audit: AuditService,
+    private readonly tokens: TokenService,
+  ) {}
+
+  async list(ctx: AuthContext, query: { roleKey?: string; status?: string; q?: string; limit: number }) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const where: Prisma.MembershipWhereInput = {
+        tenantId: ctx.tenantId,
+        ...(query.status ? { status: query.status } : {}),
+        ...(query.roleKey ? { role: { key: query.roleKey } } : {}),
+        ...(query.q
+          ? {
+              user: {
+                OR: [
+                  { fullName: { contains: query.q, mode: 'insensitive' } },
+                  { email: { contains: query.q, mode: 'insensitive' } },
+                ],
+              },
+            }
+          : {}),
+      };
+      const rows = await tx.membership.findMany({
+        where,
+        include: { user: true, role: true },
+        orderBy: { createdAt: 'asc' },
+        take: query.limit,
+      });
+      const total = await tx.membership.count({ where });
+      return {
+        data: rows.map((row) => this.serialize(row)),
+        page: { limit: query.limit, nextCursor: null, hasMore: rows.length === query.limit, total },
+      };
+    });
+  }
+
+  async invite(ctx: AuthContext, input: { email: string; roleKey: string; jobTitle?: string }) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const role = await tx.role.findFirst({ where: { tenantId: ctx.tenantId, key: input.roleKey } });
+      if (!role) throw AppError.notFound('الدور غير موجود.');
+      this.assertCanGrant(ctx, role.key, role.isAssignable);
+      if (role.key === 'company_owner') {
+        const owners = await tx.membership.count({
+          where: { tenantId: ctx.tenantId, role: { key: 'company_owner' }, status: 'active' },
+        });
+        if (owners > 0) throw AppError.conflict('الشركة لها مالك واحد فقط.');
+      }
+
+      const email = input.email.trim().toLowerCase();
+      const existing = await tx.membership.findFirst({
+        where: { tenantId: ctx.tenantId, user: { email }, status: { not: 'removed' } },
+      });
+      if (existing) throw AppError.conflict('هذا البريد عضو بالفعل في الشركة.');
+
+      const pending = await tx.invitation.findFirst({
+        where: { tenantId: ctx.tenantId, email, status: 'pending' },
+      });
+      if (pending) throw AppError.conflict('توجد دعوة معلّقة لهذا البريد.');
+
+      const token = AuthService.generateInvitationToken();
+      const invitation = await tx.invitation.create({
+        data: {
+          tenantId: ctx.tenantId,
+          email,
+          roleId: role.id,
+          tokenHash: this.tokens.hashToken(token),
+          invitedBy: ctx.membershipId,
+          expiresAt: new Date(Date.now() + env.invitationTtlDays * 24 * 60 * 60 * 1000),
+        },
+      });
+      await this.audit.record(tx, ctx, {
+        action: 'membership.invite',
+        entityType: 'invitation',
+        entityId: invitation.id,
+        after: { email, roleKey: role.key },
+      });
+      return {
+        id: invitation.id,
+        email: invitation.email,
+        roleKey: role.key,
+        status: invitation.status,
+        expiresAt: invitation.expiresAt,
+        // No mail transport yet: the token is returned once so the client can hand it over.
+        invitationToken: token,
+      };
+    });
+  }
+
+  async update(ctx: AuthContext, membershipId: string, input: { roleKey?: string; status?: string; jobTitle?: string }) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const target = await tx.membership.findFirst({
+        where: { id: membershipId, tenantId: ctx.tenantId },
+        include: { role: true, user: true },
+      });
+      if (!target) throw AppError.notFound('العضو غير موجود.');
+      if (target.userId === ctx.userId) throw AppError.conflict('لا يمكنك تغيير دورك أو حالتك بنفسك.');
+
+      let roleId = target.roleId;
+      if (input.roleKey && input.roleKey !== target.role.key) {
+        const role = await tx.role.findFirst({ where: { tenantId: ctx.tenantId, key: input.roleKey } });
+        if (!role) throw AppError.notFound('الدور غير موجود.');
+        this.assertCanGrant(ctx, role.key, role.isAssignable);
+        roleId = role.id;
+      }
+
+      const demotingOwner = target.role.key === 'company_owner' && (input.roleKey && input.roleKey !== 'company_owner' || input.status === 'suspended' || input.status === 'removed');
+      if (demotingOwner) {
+        const otherOwners = await tx.membership.count({
+          where: { tenantId: ctx.tenantId, role: { key: 'company_owner' }, status: 'active', id: { not: target.id } },
+        });
+        if (otherOwners === 0) throw AppError.conflict('يجب أن يبقى للشركة مالك نشط واحد على الأقل.');
+      }
+
+      const updated = await tx.membership.update({
+        where: { tenantId_id: { tenantId: ctx.tenantId, id: target.id } },
+        data: {
+          ...(input.roleKey ? { roleId } : {}),
+          ...(input.status ? { status: input.status } : {}),
+          ...(input.jobTitle !== undefined ? { jobTitle: input.jobTitle } : {}),
+        },
+        include: { user: true, role: true },
+      });
+
+      if (input.status && input.status !== 'active') {
+        await this.tenantRevokeSessions(tx, target.userId, ctx.tenantId);
+      }
+      await this.audit.record(tx, ctx, {
+        action: 'membership.update',
+        entityType: 'membership',
+        entityId: target.id,
+        changedFields: Object.keys(input),
+      });
+      return this.serialize(updated);
+    });
+  }
+
+  async remove(ctx: AuthContext, membershipId: string) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const target = await tx.membership.findFirst({
+        where: { id: membershipId, tenantId: ctx.tenantId },
+        include: { role: true },
+      });
+      if (!target) throw AppError.notFound('العضو غير موجود.');
+      if (target.userId === ctx.userId) throw AppError.conflict('لا يمكنك إزالة نفسك.');
+      if (target.role.key === 'company_owner') {
+        const otherOwners = await tx.membership.count({
+          where: { tenantId: ctx.tenantId, role: { key: 'company_owner' }, status: 'active', id: { not: target.id } },
+        });
+        if (otherOwners === 0) throw AppError.conflict('يجب أن يبقى للشركة مالك نشط واحد على الأقل.');
+      }
+      await tx.membership.update({
+        where: { tenantId_id: { tenantId: ctx.tenantId, id: target.id } },
+        data: { status: 'removed' },
+      });
+      await this.tenantRevokeSessions(tx, target.userId, ctx.tenantId);
+      await this.audit.record(tx, ctx, {
+        action: 'membership.remove',
+        entityType: 'membership',
+        entityId: target.id,
+      });
+      return null;
+    });
+  }
+
+  private async tenantRevokeSessions(_tx: TenantTx, userId: string, tenantId: string) {
+    // sessions live outside RLS (they are read by token hash before a tenant is known)
+    await this.tenant.runAsUser(userId, async (tx) => {
+      await tx.session.updateMany({
+        where: { userId, tenantId, revokedAt: null },
+        data: { revokedAt: new Date(), revokedReason: 'MEMBERSHIP_CHANGED' },
+      });
+    });
+  }
+
+  private assertCanGrant(ctx: AuthContext, roleKey: string, assignable: boolean) {
+    if (!assignable) throw AppError.conflict('هذا الدور النظامي لا يمكن تعيينه مباشرة.');
+    if (roleKey === 'company_owner' && ctx.roleKey !== 'company_owner') {
+      throw AppError.forbidden('صاحب الشركة وحده يمكنه منح دور المالك.');
+    }
+    if (ctx.roleKey !== 'company_owner' && ['company_owner', 'system_owner'].includes(roleKey)) {
+      throw AppError.forbidden('لا يمكنك منح دور أعلى من دورك.');
+    }
+  }
+
+  private serialize(membership: {
+    id: string;
+    status: string;
+    jobTitle: string | null;
+    createdAt: Date;
+    acceptedAt: Date | null;
+    lastSeenAt: Date | null;
+    user: { id: string; fullName: string; email: string; phoneE164: string | null; status: string };
+    role: { key: string; name: string };
+  }) {
+    return {
+      id: membership.id,
+      status: membership.status,
+      jobTitle: membership.jobTitle,
+      role: { key: membership.role.key, name: membership.role.name },
+      user: {
+        id: membership.user.id,
+        fullName: membership.user.fullName,
+        email: membership.user.email,
+        phone: membership.user.phoneE164,
+        status: membership.user.status,
+      },
+      createdAt: membership.createdAt,
+      acceptedAt: membership.acceptedAt,
+      lastSeenAt: membership.lastSeenAt,
+    };
+  }
+}

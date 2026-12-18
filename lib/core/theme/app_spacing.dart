@@ -19,7 +19,7 @@ abstract final class AppSpacing {
   static const double fieldHeight = 48;
   static const double buttonHeight = 48;
   static const double chipHeight = 43;
-  static const double navBarHeight = 40;
+  static const double navBarHeight = 46;
 
   /// The one app-bar height every screen uses.
   static const double headerHeight = 72;

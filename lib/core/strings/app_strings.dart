@@ -342,6 +342,15 @@ abstract final class AppStrings {
   static const String accountPhone = 'الموبايل';
   static const String accountLastSeen = 'آخر ظهور';
   static const String accountAppearance = 'المظهر';
+  static const String accountSignOut = 'تسجيل الخروج';
+  static const String accountSections = 'الأقسام';
+  static const String accountSectionsHint =
+      'كل شاشة في مكانها، مقسّمة أربع مجموعات.';
+  static const String accountBarTitle = 'حسابي';
+  static const String comingSoonTitle = 'الشاشة دي لسه مش متوصّلة بالخادم';
+  static const String comingSoonBody =
+      'شكلها جاهز، لكن مفيش endpoint ليها في العقد لسه. مش هنعرض بيانات وهمية '
+      'عشان تبان شغالة.';
   static const String accountRoleDemo = 'تجريبي: تغيير الدور';
   static const String accountRoleDemoBody =
       'الشاشات والصلاحيات بتتغير على حسب الدور. ده للعرض بس، من غير باك إند.';

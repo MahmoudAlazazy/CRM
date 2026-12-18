@@ -9,7 +9,6 @@ List<AppNavTab> navTabsFor(Session session) {
     if (session.can(AppPermission.conversationsView)) AppNavTab.conversations,
     if (session.can(AppPermission.leadsView)) AppNavTab.leads,
     if (session.can(AppPermission.agendaView)) AppNavTab.agenda,
-    if (session.can(AppPermission.reportsView)) AppNavTab.reports,
     AppNavTab.profile,
   ];
 }

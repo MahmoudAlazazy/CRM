@@ -1,0 +1,54 @@
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { OrganizationModule } from './modules/organization/organization.module';
+import { MembershipsModule } from './modules/memberships/memberships.module';
+import { RolesModule } from './modules/roles/roles.module';
+import { LeadsModule } from './modules/leads/leads.module';
+import { PipelinesModule } from './modules/pipelines/pipelines.module';
+import { TasksModule } from './modules/tasks/tasks.module';
+import { NotesModule } from './modules/notes/notes.module';
+import { HealthModule } from './modules/health/health.module';
+import { BillingModule } from './modules/billing/billing.module';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
+import { PermissionsGuard } from './common/guards/permissions.guard';
+import { RateLimitGuard } from './common/guards/rate-limit.guard';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { ResponseInterceptor } from './common/http/response.interceptor';
+
+@Module({
+  imports: [
+    PrismaModule,
+    AuthModule,
+    AuditModule,
+    OrganizationModule,
+    MembershipsModule,
+    RolesModule,
+    LeadsModule,
+    PipelinesModule,
+    TasksModule,
+    NotesModule,
+    HealthModule,
+    BillingModule,
+  ],
+  providers: [
+    {
+      provide: APP_PIPE,
+      useValue: new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+        transformOptions: { enableImplicitConversion: false },
+        validationError: { target: false, value: false },
+      }),
+    },
+    { provide: APP_GUARD, useClass: RateLimitGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
+    { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
+})
+export class AppModule {}
