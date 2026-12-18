@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/agenda/domain/usecases/create_appointment.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
+import '../../features/auth/domain/usecases/request_password_reset.dart';
+import '../../features/auth/domain/usecases/reset_password.dart';
 import '../../features/projects/domain/usecases/get_projects.dart';
 import '../../features/projects/domain/usecases/get_unit_matches.dart';
 import '../../features/projects/domain/usecases/get_units.dart';
@@ -43,6 +45,8 @@ class AppDependencies {
     required this.getUnits,
     required this.getUnitMatches,
     required this.sendUnitMatch,
+    this.requestPasswordReset,
+    this.resetPassword,
   });
 
   final GetHomeOverview getHomeOverview;
@@ -64,6 +68,10 @@ class AppDependencies {
   final GetUnits getUnits;
   final GetUnitMatches getUnitMatches;
   final SendUnitMatch sendUnitMatch;
+
+  /// Forgot / reset password, public endpoints used before sign-in.
+  final RequestPasswordReset? requestPasswordReset;
+  final ResetPassword? resetPassword;
 }
 
 /// Provides the use cases and the active session down the widget tree.

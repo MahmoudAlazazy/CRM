@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Headers, HttpCode, Ip, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
-import { AcceptInvitationDto, LoginDto, RefreshDto, RegisterDto } from './dto/auth.dto';
+import { AcceptInvitationDto, ForgotPasswordDto, LoginDto, RefreshDto, RegisterDto, ResetPasswordDto } from './dto/auth.dto';
 import { Public } from '../../common/decorators/public.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -28,6 +28,24 @@ export class AuthController {
   @ApiOperation({ summary: 'تسجيل شركة جديدة وحساب صاحبها (تجربة ٣٠ يوم)' })
   register(@Body() dto: RegisterDto) {
     return this.auth.register(dto);
+  }
+
+  @Public()
+  @RateLimit({ limit: 5, windowSeconds: 300, perEmail: true })
+  @Post('forgot-password')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'طلب كود إعادة تعيين كلمة السر على البريد' })
+  forgotPassword(@Body() dto: ForgotPasswordDto, @Ip() ip: string) {
+    return this.auth.requestPasswordReset(dto, ip);
+  }
+
+  @Public()
+  @RateLimit({ limit: 10, windowSeconds: 300, perEmail: true })
+  @Post('reset-password')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'تعيين كلمة سر جديدة بكود البريد وإبطال الجلسات' })
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.auth.resetPassword(dto);
   }
 
   @Public()

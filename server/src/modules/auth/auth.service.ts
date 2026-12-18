@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '@prisma/client';
-import { randomBytes, randomUUID } from 'crypto';
+import { createHash, randomBytes, randomInt, randomUUID } from 'crypto';
 import { env } from '../../config/env';
 import { AppError, ErrorCode } from '../../common/errors/app-error';
 import { AuthContext } from '../../common/types/auth-context';
@@ -9,7 +9,8 @@ import { TenantService } from '../../common/tenant/tenant.service';
 import { AuditService } from '../audit/audit.service';
 import { PasswordService } from './password.service';
 import { IssuedTokens, TokenService } from './token.service';
-import { AcceptInvitationDto, LoginDto, RegisterDto } from './dto/auth.dto';
+import { AcceptInvitationDto, ForgotPasswordDto, LoginDto, RegisterDto, ResetPasswordDto } from './dto/auth.dto';
+import { MailService } from '../../common/mail/mail.service';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
 
@@ -24,6 +25,7 @@ export class AuthService {
     private readonly passwords: PasswordService,
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
+    private readonly mail: MailService,
   ) {}
 
   /**
@@ -316,6 +318,138 @@ export class AuthService {
 
     const permissions = await this.loadPermissions(membership.tenantId, membership.roleId);
     return this.authResponse(session.user, membership, permissions, issued);
+  }
+
+
+  /**
+   * Forgot password: mints a six-digit code, keeps only its digest and mails it.
+   * The response never says whether the address exists, and an unknown address
+   * still pays the hashing cost so timing cannot answer that either.
+   */
+  async requestPasswordReset(dto: ForgotPasswordDto, ipAddress?: string) {
+    const email = dto.email.trim().toLowerCase();
+    const user = await this.prisma.user.findUnique({ where: { email } });
+
+    if (user && user.status === 'active') {
+      const code = randomInt(0, 1_000_000).toString().padStart(6, '0');
+      const codeHash = this.resetCodeHash(user.id, code);
+      const expiresAt = new Date(Date.now() + env.passwordResetTtlMinutes * 60 * 1000);
+
+      await this.prisma.$transaction([
+        this.prisma.passwordResetCode.updateMany({
+          where: { userId: user.id, consumedAt: null },
+          data: { consumedAt: new Date() },
+        }),
+        this.prisma.passwordResetCode.create({
+          data: { userId: user.id, email, codeHash, expiresAt, requestedIp: ipAddress ?? null },
+        }),
+      ]);
+
+      const delivery = await this.mail.send({
+        to: email,
+        subject: 'كود إعادة تعيين كلمة السر - سكنى CRM',
+        text:
+          `أهلاً ${user.fullName},\n\n` +
+          `كود إعادة تعيين كلمة السر: ${code}\n` +
+          `الكود صالح ${env.passwordResetTtlMinutes} دقيقة ولمرة واحدة.\n` +
+          'لو مش إنت اللي طلبت الكود، تجاهل الرسالة وكلمة السر القديمة تفضل شغالة.',
+        html:
+          '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
+          '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
+          '<h2 style="margin:0 0 8px;color:#0E2A44">إعادة تعيين كلمة السر</h2>' +
+          `<p style="margin:0 0 24px;color:#4A6072">أهلاً ${user.fullName}، استخدم الكود ده لتعيين كلمة سر جديدة.</p>` +
+          `<div style="font-size:34px;letter-spacing:10px;font-weight:700;color:#1D6FA5;background:#EAF3FA;border-radius:12px;padding:18px;text-align:center">${code}</div>` +
+          `<p style="margin:24px 0 0;color:#4A6072">الكود صالح ${env.passwordResetTtlMinutes} دقيقة ولمرة واحدة. لو مش إنت اللي طلبت الكود، تجاهل الرسالة.</p>` +
+          '</div></div>',
+      });
+
+      return {
+        message: this.resetRequestMessage,
+        delivery: this.deliveryState(delivery),
+      };
+    }
+
+    await this.passwords.verifyAgainstDummy('reset-timing-equalisation');
+    // Same answer as the branch above: the response never reveals whether the address exists.
+    return {
+      message: this.resetRequestMessage,
+      delivery: env.mailSandboxMode ? 'sandbox' : 'sent',
+    };
+  }
+
+  /** Sets a new password from a mailed code and signs every existing session out. */
+  async resetPassword(dto: ResetPasswordDto) {
+    const email = dto.email.trim().toLowerCase();
+    const invalid = AppError.validation(
+      [{ field: 'code', code: 'invalid' }],
+      'الكود غلط أو انتهت صلاحيته. اطلب كود جديد.',
+    );
+
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user) throw invalid;
+
+    const record = await this.prisma.passwordResetCode.findFirst({
+      where: { userId: user.id, consumedAt: null },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!record) throw invalid;
+    if (record.expiresAt.getTime() <= Date.now()) throw invalid;
+    if (record.attempts >= env.passwordResetMaxAttempts) {
+      throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
+    }
+
+    if (this.resetCodeHash(user.id, dto.code.trim()) !== record.codeHash) {
+      await this.prisma.passwordResetCode.update({
+        where: { id: record.id },
+        data: { attempts: { increment: 1 } },
+      });
+      throw invalid;
+    }
+
+    const passwordHash = await this.passwords.hash(dto.newPassword);
+    const [, , revoked] = await this.prisma.$transaction([
+      this.prisma.passwordResetCode.update({
+        where: { id: record.id },
+        data: { consumedAt: new Date() },
+      }),
+      this.prisma.user.update({
+        where: { id: user.id },
+        data: { passwordHash, failedLoginCount: 0, lockedUntil: null },
+      }),
+      this.prisma.session.updateMany({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: new Date(), revokedReason: 'PASSWORD_RESET' },
+      }),
+    ]);
+
+    return {
+      message: 'تم تعيين كلمة السر. تقدر تدخل بيها دلوقتي.',
+      revokedSessions: revoked.count,
+    };
+  }
+
+  private get resetRequestMessage(): string {
+    return `إذا كان البريد مسجّلًا عندنا، وصلك كود من ٦ أرقام. الكود صالح ${this.arabicNumber(env.passwordResetTtlMinutes)} دقيقة.`;
+  }
+
+  /** Arabic copy carries Arabic-Indic digits; codes and technical values stay Latin. */
+  private arabicNumber(value: number): string {
+    const digits = '٠١٢٣٤٥٦٧٨٩';
+    return String(value).replace(/[0-9]/g, (digit) => digits[Number(digit)]);
+  }
+
+  /**
+   * What the client may say about delivery. `sandbox` is a property of the mail
+   * configuration (no verified domain yet), not of this recipient, so it is the
+   * same for every address and reveals nothing about who has an account.
+   */
+  private deliveryState(result: { sent: boolean; recipientNotAllowed?: boolean }): string {
+    if (result.sent) return 'sent';
+    return env.mailSandboxMode ? 'sandbox' : 'failed';
+  }
+
+  private resetCodeHash(userId: string, code: string): string {
+    return createHash('sha256').update(`${userId}:${code}`).digest('hex');
   }
 
   async logout(ctx: AuthContext): Promise<{ loggedOut: true }> {

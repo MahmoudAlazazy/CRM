@@ -14,6 +14,7 @@ class LoginForm extends StatefulWidget {
   const LoginForm({
     required this.onSubmit,
     this.onRegister,
+    this.onForgotPassword,
     this.errorText,
     super.key,
   });
@@ -25,6 +26,9 @@ class LoginForm extends StatefulWidget {
 
   /// Opens the company setup flow.
   final VoidCallback? onRegister;
+
+  /// Opens the forgot-password flow.
+  final VoidCallback? onForgotPassword;
 
   static const double _gapBeforeEmail = 9;
   static const double _gapBetweenFields = 12;
@@ -103,7 +107,7 @@ class _LoginFormState extends State<LoginForm> {
         ],
         const SizedBox(height: LoginForm._gapBeforeForgot),
         TextButton(
-          onPressed: () {},
+          onPressed: widget.onForgotPassword,
           style: TextButton.styleFrom(
             minimumSize: const Size.fromHeight(40),
             foregroundColor: AppColors.secondary,

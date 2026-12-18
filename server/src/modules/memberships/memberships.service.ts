@@ -7,6 +7,7 @@ import { AuditService } from '../audit/audit.service';
 import { AuthService } from '../auth/auth.service';
 import { TokenService } from '../auth/token.service';
 import { env } from '../../config/env';
+import { MailService } from '../../common/mail/mail.service';
 
 @Injectable()
 export class MembershipsService {
@@ -14,6 +15,7 @@ export class MembershipsService {
     private readonly tenant: TenantService,
     private readonly audit: AuditService,
     private readonly tokens: TokenService,
+    private readonly mail: MailService,
   ) {}
 
   async list(ctx: AuthContext, query: { roleKey?: string; status?: string; q?: string; limit: number }) {
@@ -48,7 +50,7 @@ export class MembershipsService {
   }
 
   async invite(ctx: AuthContext, input: { email: string; roleKey: string; jobTitle?: string }) {
-    return this.tenant.run(ctx.tenantId, async (tx) => {
+    const result = await this.tenant.run(ctx.tenantId, async (tx) => {
       const role = await tx.role.findFirst({ where: { tenantId: ctx.tenantId, key: input.roleKey } });
       if (!role) throw AppError.notFound('الدور غير موجود.');
       this.assertCanGrant(ctx, role.key, role.isAssignable);
@@ -87,16 +89,30 @@ export class MembershipsService {
         entityId: invitation.id,
         after: { email, roleKey: role.key },
       });
+      const tenant = await tx.tenant.findFirstOrThrow({
+        where: { id: ctx.tenantId },
+        select: { name: true },
+      });
       return {
         id: invitation.id,
         email: invitation.email,
         roleKey: role.key,
         status: invitation.status,
         expiresAt: invitation.expiresAt,
-        // No mail transport yet: the token is returned once so the client can hand it over.
+        // Mailed to the invitee; also returned once so the owner can hand it over.
         invitationToken: token,
+        tenantName: tenant.name,
       };
     });
+
+    const mail = await this.sendInvitationMail(
+      result.email,
+      result.invitationToken,
+      result.roleKey,
+      result.tenantName,
+    );
+    const { tenantName: _tenantName, ...rest } = result;
+    return { ...rest, mailSent: mail.sent };
   }
 
   /** Pending invitations, newest first: who was invited, to what, and until when. */
@@ -147,7 +163,7 @@ export class MembershipsService {
 
   /** Issues a fresh token and seven more days; the previous link stops working. */
   async resendInvitation(ctx: AuthContext, invitationId: string) {
-    return this.tenant.run(ctx.tenantId, async (tx) => {
+    const result = await this.tenant.run(ctx.tenantId, async (tx) => {
       const invitation = await tx.invitation.findFirst({
         where: { id: invitationId, tenantId: ctx.tenantId },
       });
@@ -172,6 +188,10 @@ export class MembershipsService {
         entityId: invitation.id,
         after: { email: invitation.email },
       });
+      const tenant = await tx.tenant.findFirstOrThrow({
+        where: { id: ctx.tenantId },
+        select: { name: true },
+      });
       return {
         id: updated.id,
         email: updated.email,
@@ -179,7 +199,48 @@ export class MembershipsService {
         status: updated.status,
         expiresAt: updated.expiresAt,
         invitationToken: token,
+        tenantName: tenant.name,
       };
+    });
+
+    const mail = await this.sendInvitationMail(
+      result.email,
+      result.invitationToken,
+      result.roleKey,
+      result.tenantName,
+    );
+    const { tenantName: _tenantName, ...rest } = result;
+    return { ...rest, mailSent: mail.sent };
+  }
+
+  /** The invitation mail: one link that opens the app on the accept screen. */
+  private async sendInvitationMail(
+    email: string,
+    token: string,
+    roleKey: string | null,
+    tenantName: string,
+  ) {
+    const link = `${env.appPublicUrl}/invite/${token}`;
+    return this.mail.send({
+      to: email,
+      subject: `دعوة للانضمام إلى ${tenantName} على سكنى`,
+      text:
+        `أهلاً,
+
+` +
+        `تمت دعوتك للانضمام إلى ${tenantName} على سكنى CRM بدور ${roleKey ?? 'عضو'}.
+` +
+        `افتح الرابط لإنشاء حسابك: ${link}
+` +
+        `الرابط صالح ${env.invitationTtlDays} أيام.`,
+      html:
+        '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
+        '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
+        `<h2 style="margin:0 0 8px;color:#0E2A44">دعوة للانضمام إلى ${tenantName}</h2>` +
+        `<p style="margin:0 0 24px;color:#4A6072">تمت دعوتك للانضمام إلى ${tenantName} على سكنى CRM. اضغط الزر لإنشاء حسابك.</p>` +
+        `<a href="${link}" style="display:inline-block;background:#1D6FA5;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:12px;font-weight:700">قبول الدعوة</a>` +
+        `<p style="margin:24px 0 0;color:#4A6072">الرابط صالح ${env.invitationTtlDays} أيام. لو مش متوقع الدعوة، تجاهل الرسالة.</p>` +
+        '</div></div>',
     });
   }
 

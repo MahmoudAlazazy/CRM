@@ -1,6 +1,7 @@
 import { Module, ValidationPipe } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { PrismaModule } from './prisma/prisma.module';
+import { MailModule } from './common/mail/mail.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { OrganizationModule } from './modules/organization/organization.module';
@@ -21,6 +22,7 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
 @Module({
   imports: [
     PrismaModule,
+    MailModule,
     AuthModule,
     AuditModule,
     OrganizationModule,

@@ -79,6 +79,35 @@ export class RegisterDto {
   billingCycle?: string;
 }
 
+export class ForgotPasswordDto {
+  @ApiProperty({ example: 'owner@sakna.dev' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value))
+  @IsEmail({}, { message: 'email' })
+  @MaxLength(254)
+  email: string;
+}
+
+export class ResetPasswordDto {
+  @ApiProperty({ example: 'owner@sakna.dev' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value))
+  @IsEmail({}, { message: 'email' })
+  @MaxLength(254)
+  email: string;
+
+  @ApiProperty({ example: '482915', minLength: 6, maxLength: 6 })
+  @Transform(({ value }) => (typeof value === 'string' ? value.replace(/\s/g, '') : value))
+  @Matches(/^[0-9]{6}$/, { message: 'code' })
+  code: string;
+
+  @ApiProperty({ example: 'NewSakna1234!', minLength: 8 })
+  @IsString()
+  @MinLength(8, { message: 'password' })
+  @MaxLength(128)
+  @Matches(/[A-Za-z]/, { message: 'password' })
+  @Matches(/[0-9]/, { message: 'password' })
+  newPassword: string;
+}
+
 export class RefreshDto {
   @ApiProperty()
   @IsString()

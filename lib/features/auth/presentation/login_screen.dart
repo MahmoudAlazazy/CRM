@@ -8,6 +8,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/building_pattern.dart';
 import '../../onboarding/presentation/register_screen.dart';
 import '../presentation/session_controller.dart';
+import 'forgot_password_screen.dart';
 import 'landing_screen.dart';
 import 'widgets/login_form.dart';
 
@@ -41,6 +42,12 @@ class _LoginScreenState extends State<LoginScreen> {
         .push(MaterialPageRoute<void>(builder: (_) => const RegisterScreen()));
   }
 
+  void _openForgotPassword(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ForgotPasswordScreen()),
+    );
+  }
+
   void _openHome(BuildContext context) {
     final SessionController session = AppScope.sessionOf(context);
     Navigator.of(context).pushReplacement(
@@ -72,6 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   LoginForm(
                     onSubmit: _submit,
                     onRegister: () => _openRegister(context),
+                    onForgotPassword: () => _openForgotPassword(context),
                     errorText: _error,
                   ),
                 ],

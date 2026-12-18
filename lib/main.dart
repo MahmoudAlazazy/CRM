@@ -10,12 +10,15 @@ import 'core/theme/app_theme_scope.dart';
 import 'features/agenda/data/mock_agenda_repository.dart';
 import 'features/agenda/domain/usecases/create_appointment.dart';
 import 'features/agenda/domain/usecases/get_agenda.dart';
+import 'features/auth/data/api_password_reset_repository.dart';
 import 'features/auth/data/api_session_repository.dart';
 import 'features/auth/domain/usecases/get_session.dart';
 import 'features/auth/domain/usecases/set_role.dart';
 import 'features/auth/domain/usecases/sign_in.dart';
 import 'features/auth/domain/usecases/sign_out.dart';
 import 'features/auth/presentation/landing_screen.dart';
+import 'features/auth/domain/usecases/request_password_reset.dart';
+import 'features/auth/domain/usecases/reset_password.dart';
 import 'features/auth/presentation/session_controller.dart';
 import 'features/conversations/data/mock_conversation_repository.dart';
 import 'features/conversations/domain/usecases/get_conversation_thread.dart';
@@ -64,6 +67,8 @@ Future<void> main() async {
     tokenStore: SecureTokenStore(),
   );
   final ApiLeadsRepository leadsRepository = ApiLeadsRepository(apiClient);
+  final ApiPasswordResetRepository passwordResetRepository =
+      ApiPasswordResetRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
   const MockConversationRepository conversationRepository =
       MockConversationRepository();
@@ -110,6 +115,8 @@ Future<void> main() async {
           getUnits: const GetUnits(projectsRepository),
           getUnitMatches: const GetUnitMatches(projectsRepository),
           sendUnitMatch: const SendUnitMatch(projectsRepository),
+          requestPasswordReset: RequestPasswordReset(passwordResetRepository),
+          resetPassword: ResetPassword(passwordResetRepository),
         ),
         child: SaknaApp(
           initialScreen: signedIn ? landingScreenFor(session.session) : null,

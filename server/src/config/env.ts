@@ -25,6 +25,14 @@ export const env = {
     .map((origin) => origin.trim())
     .filter(Boolean),
   rateLimitDisabled: process.env.RATE_LIMIT_DISABLED === 'true',
+  resendApiKey: process.env.RESEND_API_KEY ?? '',
+  mailFrom: process.env.MAIL_FROM ?? 'Sakna CRM <onboarding@resend.dev>',
+  mailTransport: process.env.MAIL_TRANSPORT ?? (process.env.RESEND_API_KEY ? 'resend' : 'log'),
+  /** Resend without a verified domain only delivers to the account owner's own address. */
+  mailSandboxMode: process.env.MAIL_SANDBOX_MODE !== 'false',
+  appPublicUrl: process.env.APP_PUBLIC_URL ?? 'https://sakna.app',
+  passwordResetTtlMinutes: int('PASSWORD_RESET_TTL_MINUTES', 30),
+  passwordResetMaxAttempts: int('PASSWORD_RESET_MAX_ATTEMPTS', 5),
 };
 
 export function assertEnvironment(): void {

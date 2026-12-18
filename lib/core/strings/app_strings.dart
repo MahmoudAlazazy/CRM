@@ -23,6 +23,37 @@ abstract final class AppStrings {
   static const String passwordHint = '••••••••';
   static const String loginAction = 'دخول';
   static const String forgotPassword = 'نسيت كلمة المرور؟';
+
+  // Forgot / reset password.
+  static const String forgotEyebrow = 'استعادة الحساب';
+  static const String forgotTitle = 'نسيت كلمة المرور؟';
+  static const String forgotSubtitle =
+      'اكتب بريد حسابك، وهنبعتلك كود من ٦ أرقام تعيّن بيه كلمة سر جديدة.';
+  static const String forgotHint =
+      'الكود صالح ٣٠ دقيقة ولمرة واحدة. لو البريد مش مسجّل عندنا، مش هيوصلك حاجة.';
+  static const String forgotAction = 'ابعت الكود';
+  static const String forgotEmailInvalid = 'اكتب بريد إلكتروني صحيح.';
+  static const String forgotSandboxNotice =
+      'الإرسال التجريبي بيوصل لبريد صاحب الحساب بس. لو بريدك مش هو، الكود مش هيوصلك لحد ما نفعّل الدومين.';
+  static const String forgotDeliveryFailed =
+      'الإرسال مش شغال دلوقتي. جرّب تاني بعد شوية أو كلّم الدعم.';
+  static const String forgotUnavailable = 'الخدمة مش متاحة في النسخة دي.';
+  static const String resetEyebrow = 'استعادة الحساب';
+  static const String resetTitle = 'كود التحقق';
+  static const String resetSubtitle = 'بعتنالك كود على';
+  static const String resetCodeLabel = 'كود التحقق';
+  static const String resetCodeInvalid = 'الكود ٦ أرقام.';
+  static const String resetPasswordLabel = 'كلمة المرور الجديدة';
+  static const String resetConfirmLabel = 'تأكيد كلمة المرور';
+  static const String resetPasswordShort = 'كلمة المرور ٨ حروف على الأقل.';
+  static const String resetPasswordWeak =
+      'كلمة المرور لازم تحتوي حروف إنجليزي وأرقام.';
+  static const String resetPasswordMismatch = 'كلمتا المرور مش متطابقتين.';
+  static const String resetAction = 'تعيين كلمة المرور';
+  static const String resetDoneTitle = 'تم تعيين كلمة المرور';
+  static const String resetDoneBody =
+      'كل الجلسات القديمة اتقفلت. ادخل بكلمة المرور الجديدة.';
+  static const String resetDoneAction = 'تمام';
   static const String registerCompany = 'سجّل شركتك';
   static const String demoNotice = 'نموذج تجريبي، ما تدخلش بيانات حقيقية.';
 
