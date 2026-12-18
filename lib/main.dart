@@ -22,7 +22,7 @@ import 'features/auth/presentation/landing_screen.dart';
 import 'features/auth/domain/usecases/request_password_reset.dart';
 import 'features/auth/domain/usecases/reset_password.dart';
 import 'features/auth/presentation/session_controller.dart';
-import 'features/conversations/data/mock_conversation_repository.dart';
+import 'features/conversations/data/api_conversation_repository.dart';
 import 'features/conversations/domain/usecases/get_conversation_thread.dart';
 import 'features/conversations/domain/usecases/get_conversations.dart';
 import 'features/home/data/mock_home_repository.dart';
@@ -84,8 +84,8 @@ Future<void> main() async {
   final ApiTeamRepository teamRepository = ApiTeamRepository(apiClient);
   final ApiConsoleRepository consoleRepository = ApiConsoleRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
-  const MockConversationRepository conversationRepository =
-      MockConversationRepository();
+  final ApiConversationRepository conversationRepository =
+      ApiConversationRepository(apiClient);
   final ApiOnboardingRepository onboardingRepository = ApiOnboardingRepository(
     client: apiClient,
   );
@@ -116,8 +116,8 @@ Future<void> main() async {
           getHomeOverview: const GetHomeOverview(homeRepository),
           getLeads: GetLeads(leadsRepository),
           getLeadProfile: GetLeadProfile(leadsRepository),
-          getConversations: const GetConversations(conversationRepository),
-          getConversationThread: const GetConversationThread(conversationRepository),
+          getConversations: GetConversations(conversationRepository),
+          getConversationThread: GetConversationThread(conversationRepository),
           getPipeline: GetPipeline(leadsRepository),
           getSetupOptions: GetSetupOptions(onboardingRepository),
           completeOnboarding: CompleteOnboarding(onboardingRepository),
@@ -148,6 +148,7 @@ Future<void> main() async {
           addBranch: (String name) => teamRepository.addBranch(name),
           deleteBranch: (String id) => teamRepository.deleteBranch(id),
           console: consoleRepository,
+          conversations: conversationRepository,
           createProject: projectsRepository.createProject,
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),

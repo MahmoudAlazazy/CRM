@@ -12,6 +12,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../data/api_conversation_repository.dart';
 import '../domain/conversation.dart';
 import 'widgets/chat_action_bar.dart';
 import 'widgets/chat_composer.dart';
@@ -202,16 +203,34 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  void _send() {
+  Future<void> _send() async {
     final String text = _controller.text.trim();
     if (text.isEmpty) {
       return;
     }
-    _addEntry(
-      _isNote ? ChatEntryKind.internalNote : ChatEntryKind.outgoing,
-      text,
-    );
     _controller.clear();
+    if (_isNote) {
+      _addEntry(ChatEntryKind.internalNote, text);
+      return;
+    }
+    // A real conversation sends to the server; the entry only appears once the
+    // server accepted it.
+    final ApiConversationRepository? api = AppScope.of(context).conversations;
+    if (api != null && widget.conversation.id.isNotEmpty) {
+      try {
+        final ChatEntry saved = await api.reply(widget.conversation.id, text);
+        if (!mounted) return;
+        _addEntry(saved.kind, saved.text);
+        return;
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('الرسالة ما اتبعتتش. جرّب تاني.')),
+        );
+        return;
+      }
+    }
+    _addEntry(ChatEntryKind.outgoing, text);
   }
 
   void _suggestReply() {

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/console/data/api_console_repository.dart';
+import '../../features/conversations/data/api_conversation_repository.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
@@ -57,6 +58,7 @@ class AppDependencies {
     this.addBranch,
     this.deleteBranch,
     this.console,
+    this.conversations,
     this.createProject,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
@@ -104,6 +106,9 @@ class AppDependencies {
 
   /// The platform console, when the signed-in person is the platform owner.
   final ApiConsoleRepository? console;
+
+  /// The inbox, when replies go to the server.
+  final ApiConversationRepository? conversations;
 
   /// Creates a project on the server.
   final Future<void> Function(String name, String city)? createProject;
