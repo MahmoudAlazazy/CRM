@@ -14,7 +14,7 @@ import '../domain/plan_option.dart';
 import '../domain/setup_options.dart';
 import '../domain/usecases/get_plans.dart';
 import 'ready_screen.dart';
-import 'widgets/plan_wave_card.dart';
+import '../../../core/widgets/plan_card.dart';
 
 /// Setup step: choose the plan. The catalogue comes from the server (prices and
 /// limits are rows), the trial is selected by default, and picking a paid plan
@@ -150,9 +150,23 @@ class _PlansScreenState extends State<PlansScreen> {
                 }),
                 itemBuilder: (BuildContext context, int index) => Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  child: PlanWaveCard(
-                    plan: plans[index],
-                    yearly: _yearly,
+                  child: PlanCard(
+                    name: plans[index].name,
+                    priceLabel: plans[index].isTrial
+                        ? 'مجانًا'
+                        : '${plans[index].priceFor(yearly: _yearly)}',
+                    periodLabel: plans[index].isTrial
+                        ? 'تجربة ${plans[index].trialDays} يوم'
+                        : _yearly
+                            ? 'ج.م / سنة'
+                            : 'ج.م / شهر',
+                    limits: plans[index].limits,
+                    footnote: plans[index].isTrial
+                        ? 'تجربة ${plans[index].trialDays} يوم من غير كارت بنك'
+                        : 'تجربة ${plans[index].trialDays} يوم قبل أي دفع',
+                    actionLabel: _selected == plans[index].code
+                        ? 'مختار'
+                        : 'اختار الباقة',
                     selected: _selected == plans[index].code,
                     onTap: () => setState(() => _selected = plans[index].code),
                   ),

@@ -949,6 +949,8 @@ abstract final class AppStrings {
   static const String billingCurrentPlan = 'الباقة الحالية';
   static const String billingRequestMonthly = 'اطلب شهري';
   static const String billingRequestYearly = 'اطلب سنوي';
+  static String billingTrialNote(int days) =>
+      'باقي ${ArabicDigits.of(days)} يوم في التجربة';
   static String billingTrialDays(int days) =>
       'تجربة — باقي ${ArabicDigits.of(days)} يوم';
   static String billingRequestSent(String plan) =>

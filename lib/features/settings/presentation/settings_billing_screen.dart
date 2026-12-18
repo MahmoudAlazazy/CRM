@@ -11,6 +11,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../../core/widgets/plan_card.dart';
 import '../domain/billing_overview.dart';
 import '../domain/usecases/get_billing_overview.dart';
 import '../domain/usecases/request_plan.dart';
@@ -105,6 +106,18 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
     }
   }
 
+  String _priceLabel(BillingOverview overview) {
+    if (overview.isTrial) return 'مجانًا';
+    final BillingPlan? plan = overview.currentPlan;
+    return plan == null ? '—' : '${plan.monthlyPrice}';
+  }
+
+  String _periodLabel(BillingOverview overview) {
+    if (overview.isTrial) return 'تجربة ${overview.daysLeft ?? 0} يوم';
+    final BillingPlan? plan = overview.currentPlan;
+    return '${plan?.currency ?? 'ج.م'} / شهر';
+  }
+
   Future<void> _openPlans() async {
     final BillingOverview? overview = _overview;
     if (overview == null || overview.plans.isEmpty) {
@@ -165,34 +178,22 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          AppCard(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(
-                  AppStrings.settingsBillingPlan,
-                  style: AppTypography.caption.copyWith(
-                    fontSize: 10.5,
-                    color: AppColors.textMuted,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  overview.planName,
-                  style: AppTypography.cardTitle.copyWith(
-                    fontSize: 18,
-                    color: AppColors.accent,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  overview.isTrial
-                      ? AppStrings.billingTrialDays(overview.daysLeft ?? 0)
-                      : AppStrings.billingActive,
-                  style: AppTypography.caption.copyWith(fontSize: 11),
-                ),
-              ],
+          SizedBox(
+            height: 396,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              child: PlanCard(
+                name: overview.planName,
+                priceLabel: _priceLabel(overview),
+                periodLabel: _periodLabel(overview),
+                limits: overview.planLimits,
+                footnote: overview.isTrial
+                    ? AppStrings.billingTrialNote(overview.daysLeft ?? 0)
+                    : AppStrings.billingActive,
+                actionLabel: AppStrings.settingsBillingUpgrade,
+                selected: true,
+                onTap: _openPlans,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -244,12 +245,6 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          AppPrimaryButton(
-            label: AppStrings.settingsBillingUpgrade,
-            icon: Icons.arrow_upward_rounded,
-            isLoading: _sending,
-            onPressed: _openPlans,
-          ),
           if (_notice != null) ...<Widget>[
             const SizedBox(height: AppSpacing.xs),
             Text(

@@ -8,6 +8,7 @@ class BillingOverview {
     required this.daysLeft,
     required this.usage,
     required this.plans,
+    required this.planLimits,
   });
 
   final String planName;
@@ -16,6 +17,17 @@ class BillingOverview {
   final int? daysLeft;
   final List<UsageRow> usage;
   final List<BillingPlan> plans;
+
+  /// The current plan's limits as sentences, in the card's own words.
+  final List<String> planLimits;
+
+  /// The catalogue row behind the current subscription, when the server sends one.
+  BillingPlan? get currentPlan {
+    for (final BillingPlan plan in plans) {
+      if (plan.code == planCode) return plan;
+    }
+    return null;
+  }
 
   bool get isTrial => status == 'trial';
 
@@ -46,7 +58,22 @@ class BillingOverview {
           .whereType<Map<String, dynamic>>()
           .map(BillingPlan.fromJson)
           .toList(),
+      planLimits: _limitsOf(plan),
     );
+  }
+
+  static List<String> _limitsOf(Map<String, dynamic>? plan) {
+    final List<dynamic> limits =
+        (plan?['limits'] as List<dynamic>?) ?? <dynamic>[];
+    return limits.whereType<Map<String, dynamic>>().map((Map<String, dynamic> item) {
+      final Object? value = item['limitValue'];
+      return switch ('${item['key']}') {
+        'users' => value == null ? 'مستخدمين بلا حد' : '$value مستخدم',
+        'leads' => value == null ? 'عملاء بلا حد' : '$value عميل',
+        'messages' => value == null ? 'رسائل بلا حد' : '$value رسالة/شهر',
+        _ => '${item['key']}: ${value ?? 'بلا حد'}',
+      };
+    }).toList();
   }
 
   static int? _limitOf(Map<String, dynamic>? plan, String key) {

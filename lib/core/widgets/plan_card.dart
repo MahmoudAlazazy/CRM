@@ -2,25 +2,43 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../domain/plan_option.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_typography.dart';
 
-/// The approved plan card: a tall white card, the name on white above a
-/// full-width sky blob whose wavy bottom is the only thing meeting the card's
-/// sides, the features centred, and a gold bar with darker ends that runs past
-/// the card's sides.
-class PlanWaveCard extends StatelessWidget {
-  const PlanWaveCard({
-    required this.plan,
-    required this.yearly,
+/// The approved plan card, used wherever a plan is shown: the signup step and
+/// the subscription screen in settings.
+///
+/// A tall white card, the name on white above a full-width sky blob whose wavy
+/// bottom is the only thing meeting the card's sides, the limits centred, and a
+/// gold bar with darker ends that runs past the card's sides. The bar carries
+/// the action, so the same card can select a plan or ask for an upgrade.
+class PlanCard extends StatelessWidget {
+  const PlanCard({
+    required this.name,
+    required this.priceLabel,
+    required this.periodLabel,
+    required this.limits,
+    required this.footnote,
+    required this.actionLabel,
     required this.selected,
     required this.onTap,
     super.key,
   });
 
-  final PlanOption plan;
-  final bool yearly;
+  final String name;
+
+  /// What sits inside the blob: the price, or «مجانًا» for the trial.
+  final String priceLabel;
+
+  /// Under the price, inside the blob: «ج.م / شهر» or the trial length.
+  final String periodLabel;
+
+  final List<String> limits;
+  final String footnote;
+
+  /// The words on the gold bar.
+  final String actionLabel;
+
   final bool selected;
   final VoidCallback onTap;
 
@@ -64,7 +82,7 @@ class PlanWaveCard extends StatelessWidget {
                     children: <Widget>[
                       SizedBox(height: h * 0.045),
                       Text(
-                        plan.name,
+                        name,
                         style: AppTypography.cardTitle.copyWith(
                           fontSize: 17,
                           fontWeight: FontWeight.w900,
@@ -76,7 +94,7 @@ class PlanWaveCard extends StatelessWidget {
                       SizedBox(
                         height: h * (_blobBottom - _blobTop),
                         width: double.infinity,
-                        child: _Blob(plan: plan, yearly: yearly),
+                        child: _Blob(priceLabel: priceLabel, periodLabel: periodLabel),
                       ),
                       SizedBox(height: h * _featuresTop - h * _blobBottom),
                       SizedBox(
@@ -86,7 +104,7 @@ class PlanWaveCard extends StatelessWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
-                              for (final String limit in plan.limits)
+                              for (final String limit in limits)
                                 Text(
                                   limit,
                                   textAlign: TextAlign.center,
@@ -103,12 +121,10 @@ class PlanWaveCard extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 26),
                         child: Text(
-                          plan.isTrial
-                              ? 'تجربة ${plan.trialDays} يوم من غير كارت بنك'
-                              : 'تجربة ${plan.trialDays} يوم قبل أي دفع',
+                          footnote,
                           style: AppTypography.caption.copyWith(
-                            fontSize: 9,
-                            color: AppColors.textMuted,
+                            fontSize: 9.5,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -139,7 +155,7 @@ class PlanWaveCard extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            selected ? 'مختار' : 'اختار الباقة',
+                            actionLabel,
                             style: AppTypography.button.copyWith(
                               fontSize: 13,
                               fontWeight: FontWeight.w900,
@@ -178,10 +194,10 @@ class _BarEnd extends StatelessWidget {
 /// The blob: full width, rounded at the top like the card, wavy at the bottom,
 /// with a soft shadow of its own hue just under the wave.
 class _Blob extends StatelessWidget {
-  const _Blob({required this.plan, required this.yearly});
+  const _Blob({required this.priceLabel, required this.periodLabel});
 
-  final PlanOption plan;
-  final bool yearly;
+  final String priceLabel;
+  final String periodLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -220,7 +236,7 @@ class _Blob extends StatelessWidget {
                   child: Column(
                     children: <Widget>[
                       Text(
-                        plan.isTrial ? 'مجانًا' : '${plan.priceFor(yearly: yearly)}',
+                        priceLabel,
                         style: AppTypography.metric.copyWith(
                           fontSize: 34,
                           height: 1,
@@ -229,11 +245,7 @@ class _Blob extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        plan.isTrial
-                            ? 'تجربة ${plan.trialDays} يوم'
-                            : yearly
-                                ? 'ج.م / سنة'
-                                : 'ج.م / شهر',
+                        periodLabel,
                         style: AppTypography.caption.copyWith(
                           fontSize: 10,
                           color: AppColors.textOnPrimaryMuted,

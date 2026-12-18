@@ -124,6 +124,7 @@ class _FakeBillingOverview extends ApiBillingRepository {
           UsageRow('المستخدمين', 24, 30),
           UsageRow('العملاء', 1240, 5000),
         ],
+        planLimits: <String>['30 مستخدم', '5000 عميل'],
         plans: <BillingPlan>[
           BillingPlan(
             code: 'growth',
