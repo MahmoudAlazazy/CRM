@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/console/data/api_console_repository.dart';
+
 import '../../features/agenda/domain/usecases/create_appointment.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
@@ -54,6 +56,7 @@ class AppDependencies {
     this.loadBranches,
     this.addBranch,
     this.deleteBranch,
+    this.console,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -97,6 +100,9 @@ class AppDependencies {
   final Future<List<(String, String)>> Function()? loadBranches;
   final Future<void> Function(String name)? addBranch;
   final Future<void> Function(String id)? deleteBranch;
+
+  /// The platform console, when the signed-in person is the platform owner.
+  final ApiConsoleRepository? console;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

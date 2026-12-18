@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -11,6 +12,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_page_header.dart';
 import '../../account/presentation/account_screen.dart';
+import '../data/api_console_repository.dart';
 import '../data/mock_console_data.dart';
 import '../domain/subscriber.dart';
 
@@ -24,10 +26,120 @@ class ConsoleCompaniesScreen extends StatefulWidget {
 
 class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
   int _selected = 0;
+  List<Subscriber> _companies = MockConsoleData.subscribers;
+  bool _loading = true;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_started) {
+      _started = true;
+      _load();
+    }
+  }
+
+  /// Reads the real companies; the demo rows only stand in when the server
+  /// cannot answer.
+  Future<void> _load() async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null) {
+      if (mounted) setState(() => _loading = false);
+      return;
+    }
+    try {
+      final List<Subscriber> rows = await console.tenants();
+      if (!mounted) return;
+      setState(() {
+        if (rows.isNotEmpty) {
+          _companies = rows;
+          _selected = 0;
+        }
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _run(Future<void> Function(ApiConsoleRepository) action) async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null) return;
+    try {
+      await action(console);
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتحفظ التغيير على السيرفر.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش ننفذ التغيير دلوقتي.')),
+      );
+    }
+  }
+
+  Future<void> _changePlan(Subscriber company) async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null || !company.fromServer) return;
+    final List<(String, String, String, int)> plans = await console.plans();
+    if (!mounted) return;
+    final String? picked = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) => SimpleDialog(
+        title: const Text('اختار الباقة'),
+        children: <Widget>[
+          for (final (String _, String code, String name, int price) in plans)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(code),
+              child: Text('$name — $price ج.م'),
+            ),
+        ],
+      ),
+    );
+    if (picked == null) return;
+    await _run((ApiConsoleRepository repo) => repo.assignPlan(company.id, picked));
+  }
+
+  Future<void> _extendTrial(Subscriber company) async {
+    if (!company.fromServer) return;
+    final String? days = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) => SimpleDialog(
+        title: const Text('تمديد التجربة'),
+        children: <Widget>[
+          for (final int option in <int>[7, 14, 30])
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop('$option'),
+              child: Text('$option يوم'),
+            ),
+        ],
+      ),
+    );
+    if (days == null) return;
+    await _run(
+      (ApiConsoleRepository repo) =>
+          repo.extendTrial(company.id, int.parse(days)),
+    );
+  }
+
+  Future<void> _toggleStatus(Subscriber company) async {
+    if (!company.fromServer) return;
+    final bool stopping = company.status == 'active' || company.status == 'trial';
+    await _run(
+      (ApiConsoleRepository repo) => repo.setStatus(
+        company.id,
+        stopping ? 'suspended' : 'active',
+        stopping ? 'إيقاف من الكونسول' : 'تفعيل من الكونسول',
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final Subscriber company = MockConsoleData.subscribers[_selected];
+    final Subscriber company = _companies[_selected.clamp(0, _companies.length - 1)];
 
     return PermissionGate(
       screen: AppScreen.consoleCompanies,
@@ -73,7 +185,7 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                       children: <Widget>[
                         Expanded(
                           child: _StatCard(
-                            value: '${MockConsoleData.companies}',
+                            value: '${_companies.length}',
                             label: AppStrings.consoleCompaniesCount,
                             highlight: true,
                           ),
@@ -81,7 +193,7 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                         const SizedBox(width: AppSpacing.xs),
                         Expanded(
                           child: _StatCard(
-                            value: '${MockConsoleData.onTrial}',
+                            value: '${_companies.where((Subscriber c) => c.trial).length}',
                             label: AppStrings.consoleTrialCount,
                           ),
                         ),
@@ -92,7 +204,7 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                       children: <Widget>[
                         Expanded(
                           child: _StatCard(
-                            value: '${MockConsoleData.users}',
+                            value: '${_companies.fold<int>(0, (int sum, Subscriber c) => sum + c.users)}',
                             label: AppStrings.consoleUsersCount,
                           ),
                         ),
@@ -120,15 +232,15 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                         children: <Widget>[
                           for (
                             int i = 0;
-                            i < MockConsoleData.subscribers.length;
+                            i < _companies.length;
                             i++
                           ) ...<Widget>[
                             _CompanyRow(
-                              company: MockConsoleData.subscribers[i],
+                              company: _companies[i],
                               selected: i == _selected,
                               onTap: () => setState(() => _selected = i),
                             ),
-                            if (i != MockConsoleData.subscribers.length - 1)
+                            if (i != _companies.length - 1)
                               Divider(
                                 height: 1,
                                 thickness: 1,
@@ -180,13 +292,13 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                     AppOutlinedButton(
                       label: AppStrings.consoleChangePlan,
                       icon: Icons.swap_horiz_rounded,
-                      onPressed: () {},
+                      onPressed: () => _changePlan(company),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     AppOutlinedButton(
                       label: AppStrings.consoleExtendTrial,
                       icon: Icons.schedule_rounded,
-                      onPressed: () {},
+                      onPressed: () => _extendTrial(company),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     AppOutlinedButton(
@@ -210,7 +322,7 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                       icon: company.trial
                           ? Icons.check_circle_outline_rounded
                           : Icons.pause_circle_outline_rounded,
-                      onPressed: () {},
+                      onPressed: () => _toggleStatus(company),
                     ),
                   ],
                 ),
