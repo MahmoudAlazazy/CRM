@@ -6,6 +6,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/di/app_scope.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
@@ -143,6 +144,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // The colours of these children are captured while this build runs, which is
+    // before SetupScaffold's initState applies the setup palette. Applying it
+    // here first keeps the whole screen on one palette instead of two.
+    AppColors.apply(AppPalette.sky);
     return SetupScaffold(
       header: SetupHeader(
         eyebrow: AppStrings.verifyEyebrow,
@@ -154,11 +159,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
       footerLoading: _checking,
       onFooter: _confirm,
       children: <Widget>[
-        Text(
-          AppStrings.verifySubtitle,
-          textAlign: TextAlign.center,
-          style: AppTypography.body.copyWith(fontSize: 12.5),
-        ),
         if (widget.sandbox)
           const AppInfoPanel(
             icon: Icons.info_outline_rounded,
@@ -171,9 +171,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
             children: <Widget>[
               Text(
                 '${AppStrings.verifySentTo} ${widget.draft.workEmail}',
-                style: AppTypography.caption,
+                style: AppTypography.caption.copyWith(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: 10),
               AppTextField(
                 label: AppStrings.verifyCodeLabel,
                 hint: '000000',
@@ -189,10 +193,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   }
                 },
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: 10),
               Text(
                 AppStrings.verifyHint,
-                style: AppTypography.caption,
+                style: AppTypography.caption.copyWith(
+                  fontSize: 10.5,
+                  color: AppColors.textMuted,
+                ),
               ),
             ],
           ),

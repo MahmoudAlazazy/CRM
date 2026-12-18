@@ -20,6 +20,7 @@ import {
   VerifySignupDto,
 } from './dto/auth.dto';
 import { MailService } from '../../common/mail/mail.service';
+import { passwordResetMail, signupCodeMail } from '../../common/mail/templates';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
 
@@ -364,20 +365,7 @@ export class AuthService {
 
       const delivery = await this.mail.send({
         to: email,
-        subject: 'كود إعادة تعيين كلمة السر - سكنى CRM',
-        text:
-          `أهلاً ${user.fullName},\n\n` +
-          `كود إعادة تعيين كلمة السر: ${code}\n` +
-          `الكود صالح ${env.passwordResetTtlMinutes} دقيقة ولمرة واحدة.\n` +
-          'لو مش إنت اللي طلبت الكود، تجاهل الرسالة وكلمة السر القديمة تفضل شغالة.',
-        html:
-          '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
-          '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
-          '<h2 style="margin:0 0 8px;color:#0E2A44">إعادة تعيين كلمة السر</h2>' +
-          `<p style="margin:0 0 24px;color:#4A6072">أهلاً ${user.fullName}، استخدم الكود ده لتعيين كلمة سر جديدة.</p>` +
-          `<div style="font-size:34px;letter-spacing:10px;font-weight:700;color:#1D6FA5;background:#EAF3FA;border-radius:12px;padding:18px;text-align:center">${code}</div>` +
-          `<p style="margin:24px 0 0;color:#4A6072">الكود صالح ${env.passwordResetTtlMinutes} دقيقة ولمرة واحدة. لو مش إنت اللي طلبت الكود، تجاهل الرسالة.</p>` +
-          '</div></div>',
+        ...passwordResetMail(user.fullName, code, env.passwordResetTtlMinutes),
       });
 
       return {
@@ -613,24 +601,9 @@ export class AuthService {
   }
 
   private signupMail(email: string, ownerName: string, code: string) {
-    return {
-      to: email,
-      subject: 'كود تأكيد بريدك - سكنى CRM',
-      text:
-        `أهلاً ${ownerName},\n\n` +
-        `كود تأكيد البريد: ${code}\n` +
-        `الكود صالح ${env.signupCodeTtlMinutes} دقيقة ولمرة واحدة.\n` +
-        'لو مش إنت اللي بتسجّل، تجاهل الرسالة ومش هيتعمل أي حساب.',
-      html:
-        '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
-        '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
-        '<h2 style="margin:0 0 8px;color:#0E2A44">أكّد بريدك</h2>' +
-        `<p style="margin:0 0 24px;color:#4A6072">أهلاً ${ownerName}، استخدم الكود ده عشان نكمّل إنشاء حساب شركتك.</p>` +
-        `<div style="font-size:34px;letter-spacing:10px;font-weight:700;color:#1D6FA5;background:#EAF3FA;border-radius:12px;padding:18px;text-align:center">${code}</div>` +
-        `<p style="margin:24px 0 0;color:#4A6072">الكود صالح ${env.signupCodeTtlMinutes} دقيقة. لو مش إنت اللي بتسجّل، تجاهل الرسالة.</p>` +
-        '</div></div>',
-    };
+    return { to: email, ...signupCodeMail(ownerName, code, env.signupCodeTtlMinutes) };
   }
+
 
   async logout(ctx: AuthContext): Promise<{ loggedOut: true }> {
     await this.prisma.session.updateMany({

@@ -122,12 +122,6 @@ class _LoginHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Text(
-                  AppStrings.loginWorkspace,
-                  textAlign: TextAlign.start,
-                  style: AppTypography.eyebrow,
-                ),
-                SizedBox(height: 10),
-                Text(
                   '${AppStrings.loginHeadlineFirst}\n${AppStrings.loginHeadlineSecond}',
                   textAlign: TextAlign.start,
                   style: AppTypography.display,

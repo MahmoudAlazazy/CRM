@@ -35,7 +35,6 @@ class LoginForm extends StatefulWidget {
   static const double _gapBeforeButton = 6;
   static const double _gapBeforeForgot = 10;
   static const double _gapBeforeRegister = 8;
-  static const double _gapBeforeNotice = 14;
 
   @override
   State<LoginForm> createState() => _LoginFormState();
@@ -124,26 +123,6 @@ class _LoginFormState extends State<LoginForm> {
         AppOutlinedButton(
           label: AppStrings.registerCompany,
           onPressed: widget.onRegister,
-        ),
-        const SizedBox(height: LoginForm._gapBeforeNotice),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Icon(
-              Icons.verified_user_outlined,
-              size: 14,
-              color: AppColors.textMuted,
-            ),
-            SizedBox(width: 5),
-            Flexible(
-              child: Text(
-                AppStrings.demoNotice,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.caption,
-              ),
-            ),
-          ],
         ),
       ],
     );

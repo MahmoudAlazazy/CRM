@@ -88,7 +88,7 @@ class SetupHeader extends StatelessWidget {
               AppSpacing.page,
               AppSpacing.sm,
               AppSpacing.page,
-              AppSpacing.md,
+              AppSpacing.lg,
             ),
             child: Stack(
               clipBehavior: Clip.none,
