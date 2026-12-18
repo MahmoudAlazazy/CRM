@@ -7,5 +7,11 @@ class GetLeads {
 
   final LeadsRepository _repository;
 
-  Future<List<Lead>> call() => _repository.fetchLeads();
+  Future<List<Lead>> call({
+    String? stage,
+    String? owner,
+    String? source,
+    String? query,
+  }) =>
+      _repository.fetchLeads(stage: stage, owner: owner, source: source, query: query);
 }

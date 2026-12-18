@@ -9,7 +9,13 @@ class MockLeadsRepository implements LeadsRepository {
   const MockLeadsRepository();
 
   @override
-  Future<List<Lead>> fetchLeads() async => MockLeadsData.leads;
+  Future<List<Lead>> fetchLeads({
+    String? stage,
+    String? owner,
+    String? source,
+    String? query,
+  }) async =>
+      MockLeadsData.leads;
 
   @override
   Future<List<Lead>> fetchPipelineLeads() async => <Lead>[

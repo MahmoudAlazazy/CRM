@@ -14,12 +14,24 @@ class ApiLeadsRepository implements LeadsRepository {
   static const int _maxPages = 10;
 
   @override
-  Future<List<Lead>> fetchLeads() => _fetch(status: 'open');
+  Future<List<Lead>> fetchLeads({
+    String? stage,
+    String? owner,
+    String? source,
+    String? query,
+  }) =>
+      _fetch(status: 'open', stage: stage, owner: owner, source: source, query: query);
 
   @override
   Future<List<Lead>> fetchPipelineLeads() => _fetch();
 
-  Future<List<Lead>> _fetch({String? status}) async {
+  Future<List<Lead>> _fetch({
+    String? status,
+    String? stage,
+    String? owner,
+    String? source,
+    String? query,
+  }) async {
     final List<Lead> leads = <Lead>[];
     String? cursor;
     for (int page = 0; page < _maxPages; page++) {
@@ -28,6 +40,10 @@ class ApiLeadsRepository implements LeadsRepository {
         query: <String, Object?>{
           'limit': _pageSize,
           'status': ?status,
+          'stage': ?stage,
+          'owner': ?owner,
+          'source': ?source,
+          'q': ?query,
           'cursor': ?cursor,
         },
       );

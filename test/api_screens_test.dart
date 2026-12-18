@@ -72,7 +72,13 @@ class PrefetchedLeads implements LeadsRepository {
   final List<Lead> rows;
 
   @override
-  Future<List<Lead>> fetchLeads() async => rows;
+  Future<List<Lead>> fetchLeads({
+    String? stage,
+    String? owner,
+    String? source,
+    String? query,
+  }) async =>
+      rows;
 
   @override
   Future<List<Lead>> fetchPipelineLeads() async => rows;

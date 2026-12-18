@@ -101,6 +101,8 @@ abstract final class AppStrings {
   static const String filterStage = 'المرحلة';
   static const String filterOwner = 'المسؤول';
   static const String filterSource = 'المصدر';
+  static const String filterAll = 'الكل';
+  static const String clearFilters = 'مسح الفلاتر';
   static const String allLeads = 'كل العملاء';
 
   static String resultsCount(String count) => 'نتائج $count';
@@ -187,7 +189,6 @@ abstract final class AppStrings {
 
   // Conversations.
   static const String conversationsTitle = 'المحادثات';
-  static const String filterAll = 'الكل';
   static const String filterMine = 'بتوعي';
   static const String filterHelping = 'بساعد فيها';
   static const String filterUnassigned = 'مش متعينة';
