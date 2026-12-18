@@ -12,6 +12,7 @@ import 'package:sakna_crm/core/theme/app_theme_scope.dart';
 import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
+import 'package:sakna_crm/features/agenda/domain/usecases/record_appointment_result.dart';
 import 'package:sakna_crm/features/auth/data/api_password_reset_repository.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/domain/usecases/get_session.dart';
@@ -121,6 +122,7 @@ void main() {
             getTodayWork: const GetTodayWork(MockTodayRepository()),
             getAgenda: const GetAgenda(MockAgendaRepository()),
             createAppointment: const CreateAppointment(MockAgendaRepository()),
+            recordAppointmentResult: RecordAppointmentResult(MockAgendaRepository()),
             getProjects: const GetProjects(MockProjectsRepository()),
             getUnits: const GetUnits(MockProjectsRepository()),
             getUnitMatches: const GetUnitMatches(MockProjectsRepository()),

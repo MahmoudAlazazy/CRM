@@ -1008,3 +1008,33 @@ model KnowledgeArticle {
   @@index([tenantId])
   @@map("knowledge_articles")
 }
+
+/// One row of the weekly agenda: a viewing, a call, a meeting, an office visit.
+model Appointment {
+  id                   String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId             String    @map("tenant_id") @db.Uuid
+  title                String
+  leadName             String    @map("lead_name")
+  type                 String    @default("viewing")
+  startsAt             DateTime  @map("starts_at") @db.Timestamptz(6)
+  durationMinutes      Int       @default(30) @map("duration_minutes")
+  place                String
+  ownerName            String    @map("owner_name")
+  confirmationSent     Boolean   @default(false) @map("confirmation_sent")
+  remindCustomer       Boolean   @default(false) @map("remind_customer")
+  remindEmployee       Boolean   @default(false) @map("remind_employee")
+  outcome              String?
+  interest             String?
+  notes                String?
+  leadId               String?   @map("lead_id") @db.Uuid
+  unitId               String?   @map("unit_id") @db.Uuid
+  assignedMembershipId String?   @map("assigned_membership_id") @db.Uuid
+  createdBy            String?   @map("created_by") @db.Uuid
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([tenantId])
+  @@index([tenantId, startsAt])
+  @@map("appointments")
+}

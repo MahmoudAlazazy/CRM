@@ -9,9 +9,10 @@ import 'core/di/app_scope.dart';
 import 'core/storage/token_store.dart';
 import 'core/theme/app_theme_controller.dart';
 import 'core/theme/app_theme_scope.dart';
-import 'features/agenda/data/mock_agenda_repository.dart';
+import 'features/agenda/data/api_agenda_repository.dart';
 import 'features/agenda/domain/usecases/create_appointment.dart';
 import 'features/agenda/domain/usecases/get_agenda.dart';
+import 'features/agenda/domain/usecases/record_appointment_result.dart';
 import 'features/auth/data/api_password_reset_repository.dart';
 import 'features/auth/data/api_session_repository.dart';
 import 'features/auth/domain/usecases/get_session.dart';
@@ -95,7 +96,7 @@ Future<void> main() async {
   );
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
-  const MockAgendaRepository agendaRepository = MockAgendaRepository();
+  final ApiAgendaRepository agendaRepository = ApiAgendaRepository(apiClient);
   final ApiProjectsRepository projectsRepository = ApiProjectsRepository(apiClient);
 
   final SessionController session = SessionController(
@@ -130,8 +131,9 @@ Future<void> main() async {
           resendSignup: ResendSignup(onboardingRepository),
           getEmployeeProfile: const GetEmployeeProfile(staffRepository),
           getTodayWork: const GetTodayWork(todayRepository),
-          getAgenda: const GetAgenda(agendaRepository),
-          createAppointment: const CreateAppointment(agendaRepository),
+          getAgenda: GetAgenda(agendaRepository),
+          createAppointment: CreateAppointment(agendaRepository),
+          recordAppointmentResult: RecordAppointmentResult(agendaRepository),
           getProjects: GetProjects(projectsRepository),
           getUnits: GetUnits(projectsRepository),
           getUnitMatches: GetUnitMatches(projectsRepository),

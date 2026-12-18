@@ -8,6 +8,7 @@ import '../../features/console/data/api_console_repository.dart';
 import '../../features/conversations/data/api_conversation_repository.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
+import '../../features/agenda/domain/usecases/record_appointment_result.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
 import '../../features/auth/presentation/session_controller.dart';
 import '../../features/auth/domain/usecases/request_password_reset.dart';
@@ -69,6 +70,7 @@ class AppDependencies {
     required this.getTodayWork,
     required this.getAgenda,
     required this.createAppointment,
+    required this.recordAppointmentResult,
     required this.getProjects,
     required this.getUnits,
     required this.getUnitMatches,
@@ -127,6 +129,7 @@ class AppDependencies {
   final GetTodayWork getTodayWork;
   final GetAgenda getAgenda;
   final CreateAppointment createAppointment;
+  final RecordAppointmentResult recordAppointmentResult;
   final GetProjects getProjects;
   final GetUnits getUnits;
   final GetUnitMatches getUnitMatches;

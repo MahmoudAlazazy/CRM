@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../domain/agenda_labels.dart';
 
 /// One day inside the week strip.
 class AgendaDay {
@@ -20,16 +21,39 @@ class AgendaDay {
   final int number;
 }
 
-/// The seven days the strip shows, exactly as the approved design lists them.
-const List<AgendaDay> agendaWeekDays = <AgendaDay>[
-  AgendaDay(label: 'الأحد 13', name: 'أحد', number: 13),
-  AgendaDay(label: 'الإثنين 14', name: 'إثنين', number: 14),
-  AgendaDay(label: 'الثلاثاء 15', name: 'ثلاثاء', number: 15),
-  AgendaDay(label: 'الأربعاء 16', name: 'أربعاء', number: 16),
-  AgendaDay(label: 'الخميس 17', name: 'خميس', number: 17),
-  AgendaDay(label: 'الجمعة 18', name: 'جمعة', number: 18),
-  AgendaDay(label: 'السبت 19', name: 'سبت', number: 19),
-];
+/// The seven days of the week [reference] falls in, Sunday first.
+List<AgendaDay> agendaWeekOf(DateTime reference) {
+  final DateTime sunday = agendaWeekStart(reference);
+  const List<String> labels = <String>[
+    'الأحد',
+    'الإثنين',
+    'الثلاثاء',
+    'الأربعاء',
+    'الخميس',
+    'الجمعة',
+    'السبت',
+  ];
+  const List<String> names = <String>[
+    'أحد',
+    'إثنين',
+    'ثلاثاء',
+    'أربعاء',
+    'خميس',
+    'جمعة',
+    'سبت',
+  ];
+  return List<AgendaDay>.generate(7, (int index) {
+    final DateTime day = sunday.add(Duration(days: index));
+    return AgendaDay(
+      label: '${labels[index]} ${day.day}',
+      name: names[index],
+      number: day.day,
+    );
+  });
+}
+
+/// The seven days the strip shows for the current week.
+final List<AgendaDay> agendaWeekDays = agendaWeekOf(DateTime.now());
 
 /// Week switcher with the seven days under it.
 class AgendaWeekStrip extends StatefulWidget {

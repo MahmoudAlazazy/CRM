@@ -75,6 +75,7 @@ class AppointmentDraft {
     required this.sendConfirmation,
     required this.remindCustomer,
     required this.remindEmployee,
+    this.date,
   });
 
   final String title;
@@ -87,4 +88,7 @@ class AppointmentDraft {
   final bool sendConfirmation;
   final bool remindCustomer;
   final bool remindEmployee;
+
+  /// The day the appointment is booked for; the time comes from [timeLabel].
+  final DateTime? date;
 }

@@ -21,6 +21,7 @@ import '../../../core/widgets/app_status_chip.dart';
 import '../../today/domain/today_task.dart';
 import '../../today/domain/today_work.dart';
 import '../../today/presentation/widgets/today_task_card.dart';
+import '../domain/agenda_labels.dart';
 import '../domain/appointment.dart';
 import 'add_appointment_screen.dart';
 import 'widgets/agenda_week_strip.dart';
@@ -53,8 +54,11 @@ class _AgendaScreenState extends State<AgendaScreen> {
       .toList();
 
   Future<void> _addAppointment() async {
+    final DateTime? date = agendaDateForLabel(_day);
     final bool? created = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(builder: (_) => const AddAppointmentScreen()),
+      MaterialPageRoute<bool>(
+        builder: (_) => AddAppointmentScreen(date: date),
+      ),
     );
     if (created ?? false) {
       setState(() => _agenda = AppScope.of(context).getAgenda());
@@ -127,6 +131,15 @@ class _AgendaScreenState extends State<AgendaScreen> {
           .toList();
     });
 
+    await AppScope.of(context).recordAppointmentResult(
+      appointment.id,
+      outcome: switch (outcome) {
+        'attended' => AppointmentOutcome.attended,
+        'noShow' => AppointmentOutcome.noShow,
+        _ => AppointmentOutcome.postponed,
+      },
+      interest: interest,
+    );
     if (!mounted) {
       return;
     }

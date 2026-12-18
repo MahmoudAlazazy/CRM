@@ -2,7 +2,7 @@ import '../domain/agenda_repository.dart';
 import '../domain/appointment.dart';
 import 'mock_agenda_data.dart';
 
-/// In-memory demo agenda. No network calls in phase 1.
+/// In-memory demo agenda, used by the tests only.
 class MockAgendaRepository implements AgendaRepository {
   const MockAgendaRepository();
 
@@ -16,20 +16,33 @@ class MockAgendaRepository implements AgendaRepository {
   ];
 
   @override
-  Future<void> createAppointment(AppointmentDraft draft) async {
-    _booked.add(
-      Appointment(
-        id: 'apt-${_booked.length + 1}-${draft.leadName.hashCode}',
-        title: draft.title,
-        leadName: draft.leadName,
-        type: draft.type,
-        dayLabel: 'الخميس 17',
-        timeLabel: draft.timeLabel,
-        durationMinutes: draft.durationMinutes,
-        place: draft.place,
-        ownerName: draft.ownerName,
-        confirmationSent: draft.sendConfirmation,
-      ),
+  Future<Appointment?> createAppointment(AppointmentDraft draft) async {
+    final Appointment created = Appointment(
+      id: 'apt-${_booked.length + 1}-${draft.leadName.hashCode}',
+      title: draft.title,
+      leadName: draft.leadName,
+      type: draft.type,
+      dayLabel: 'الخميس 17',
+      timeLabel: draft.timeLabel,
+      durationMinutes: draft.durationMinutes,
+      place: draft.place,
+      ownerName: draft.ownerName,
+      confirmationSent: draft.sendConfirmation,
     );
+    _booked.add(created);
+    return created;
+  }
+
+  @override
+  Future<void> recordResult(
+    String id, {
+    AppointmentOutcome? outcome,
+    CustomerInterest? interest,
+  }) async {
+    final int index = _booked.indexWhere((Appointment item) => item.id == id);
+    if (index != -1) {
+      _booked[index] =
+          _booked[index].copyWith(outcome: outcome, interest: interest);
+    }
   }
 }

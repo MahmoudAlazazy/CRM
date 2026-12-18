@@ -18,7 +18,10 @@ import 'widgets/appointment_tile.dart';
 
 /// Guide screen: إضافة ميعاد جديد — the form behind "إضافة موعد".
 class AddAppointmentScreen extends StatefulWidget {
-  const AddAppointmentScreen({super.key});
+  const AddAppointmentScreen({this.date, super.key});
+
+  /// The day the agenda had selected when the form opened.
+  final DateTime? date;
 
   @override
   State<AddAppointmentScreen> createState() => _AddAppointmentScreenState();
@@ -89,6 +92,7 @@ class _AddAppointmentScreenState extends State<AddAppointmentScreen> {
         sendConfirmation: true,
         remindCustomer: true,
         remindEmployee: true,
+        date: widget.date,
       ),
     );
     if (!mounted) {

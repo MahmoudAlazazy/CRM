@@ -7,6 +7,6 @@ class CreateAppointment {
 
   final AgendaRepository _repository;
 
-  Future<void> call(AppointmentDraft draft) =>
+  Future<Appointment?> call(AppointmentDraft draft) =>
       _repository.createAppointment(draft);
 }
