@@ -36,14 +36,28 @@ class ApiHomeRepository implements HomeRepository {
           title: base.goal.title,
           subtitle: hasGoal
               ? '${_amount(achieved)} من ${_amount(target)}'
-              : base.goal.subtitle,
-          percentLabel: hasGoal ? '٪$percent' : base.goal.percentLabel,
-          progress: hasGoal ? (percent / 100).clamp(0.0, 1.0) : base.goal.progress,
+              : 'مفيش هدف متسجل',
+          percentLabel: hasGoal ? '٪$percent' : '—',
+          progress: hasGoal ? (percent / 100).clamp(0.0, 1.0) : 0,
         ),
       );
-    } on ApiException {
-      // No server answer: the screen keeps its demo numbers instead of breaking.
-      return base;
+    } catch (_) {
+      // No server answer, a body we did not expect, a timeout: the screen keeps
+      // rendering. The goal card says it could not load rather than showing a
+      // number nobody computed.
+      return HomeOverview(
+        dateLabel: base.dateLabel,
+        greeting: base.greeting,
+        agendaNote: base.agendaNote,
+        stats: base.stats,
+        activities: base.activities,
+        goal: MonthlyGoal(
+          title: base.goal.title,
+          subtitle: 'تعذّر تحميل الهدف',
+          percentLabel: '—',
+          progress: 0,
+        ),
+      );
     }
   }
 

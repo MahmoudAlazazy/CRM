@@ -69,11 +69,26 @@ class _GoalProgressBar extends StatelessWidget {
 
   final double progress;
 
+  /// The knob is 6 wide, so its centre sits 3 from its start edge.
+  static const double _knobWidth = 6;
+
   @override
   Widget build(BuildContext context) {
+    // The server sends 0 for a company that has not closed a deal yet, and can
+    // send more than 100 when the month beats its target. Neither may reach a
+    // width or a padding calculation raw: a zero goal once produced a negative
+    // padding and took the whole home screen down.
+    final double ratio = progress.isFinite ? progress.clamp(0.0, 1.0) : 0.0;
+
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double width = constraints.maxWidth;
+        final double width =
+            constraints.hasBoundedWidth && constraints.maxWidth.isFinite
+                ? constraints.maxWidth
+                : 0;
+        final double filled = width * ratio;
+        final double knobStart =
+            (filled - _knobWidth / 2).clamp(0.0, (width - _knobWidth).clamp(0.0, width));
         return Stack(
           children: <Widget>[
             Container(
@@ -89,7 +104,7 @@ class _GoalProgressBar extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Container(
                 height: AppSpacing.progressBarHeight,
-                width: width * progress,
+                width: filled,
                 decoration: BoxDecoration(
                   color: AppColors.secondary,
                   borderRadius: BorderRadius.circular(
@@ -101,12 +116,10 @@ class _GoalProgressBar extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Padding(
-                padding: EdgeInsetsDirectional.only(
-                  start: width * progress - 3,
-                ),
+                padding: EdgeInsetsDirectional.only(start: knobStart),
                 child: Container(
                   height: 10,
-                  width: 6,
+                  width: _knobWidth,
                   decoration: BoxDecoration(
                     color: AppColors.mint,
                     borderRadius: BorderRadius.circular(3),
