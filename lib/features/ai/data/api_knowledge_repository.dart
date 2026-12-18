@@ -24,7 +24,7 @@ class ApiKnowledgeRepository {
   Future<List<KnowledgeArticle>> list() async {
     final ApiResponse response = await _client.get('/knowledge');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows.map((dynamic row) {
       final Map<String, dynamic> map = row as Map<String, dynamic>;
       return KnowledgeArticle(

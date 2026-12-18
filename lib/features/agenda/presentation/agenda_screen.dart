@@ -216,6 +216,11 @@ class _AgendaScreenState extends State<AgendaScreen> {
                               AsyncSnapshot<List<Appointment>> snap,
                             ) {
                               final List<Appointment>? loaded = snap.data;
+                              if (snap.hasError) {
+                                return _LoadFailed(
+                                  onRetry: () => setState(() => _agenda = AppScope.of(context).getAgenda()),
+                                );
+                              }
                               if (loaded == null) {
                                 return Padding(
                                   padding: const EdgeInsets.all(AppSpacing.xxl),
@@ -456,6 +461,31 @@ class _DetailRow extends StatelessWidget {
               style: AppTypography.captionStrong.copyWith(fontSize: 11.5),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shown instead of a spinner that never ends: a screen that failed says so and
+/// offers the retry, so the person is never stuck on a loading dot.
+class _LoadFailed extends StatelessWidget {
+  const _LoadFailed({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+      child: Column(
+        children: <Widget>[
+          Text(
+            'مقدرناش نحمّل الأجندة دلوقتي.',
+            style: AppTypography.bodyStrong.copyWith(fontSize: 13),
+          ),
+          const SizedBox(height: 6),
+          TextButton(onPressed: onRetry, child: const Text('جرّب تاني')),
         ],
       ),
     );

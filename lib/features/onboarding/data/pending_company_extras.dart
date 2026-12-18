@@ -70,7 +70,7 @@ abstract final class PendingCompanyExtras {
     if (branches > 0) {
       try {
         final ApiResponse existing = await client.get('/branches');
-        final int already = ((existing.asObject['data'] as List<dynamic>?) ?? <dynamic>[]).length;
+        final int already = (existing.asList).length;
         for (int i = already; i < branches; i++) {
           await client.post('/branches', body: <String, Object?>{
             'name': 'فرع ${i + 1}',

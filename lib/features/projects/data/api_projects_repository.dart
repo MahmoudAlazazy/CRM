@@ -15,7 +15,7 @@ class ApiProjectsRepository implements ProjectsRepository {
   Future<List<Map<String, dynamic>>> _rows(String path, {Map<String, Object?>? query}) async {
     final ApiResponse response = await _client.get(path, query: query);
     final List<dynamic> data =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return data.map((dynamic row) => row as Map<String, dynamic>).toList();
   }
 

@@ -9,7 +9,7 @@ class ApiWorkflowsRepository {
 
   Future<List<dynamic>> _rows(String path) async {
     final ApiResponse response = await _client.get(path);
-    return (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+    return response.asList;
   }
 
   Future<List<WorkflowRule>> rules() async {

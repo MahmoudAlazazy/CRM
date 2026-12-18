@@ -11,7 +11,7 @@ class ApiConsoleRepository {
   Future<List<Subscriber>> tenants() async {
     final ApiResponse response = await _client.get('/platform/tenants');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows
         .map((dynamic row) => Subscriber.fromJson(row as Map<String, dynamic>))
         .toList();
@@ -21,7 +21,7 @@ class ApiConsoleRepository {
   Future<List<(String, String, String, int)>> plans() async {
     final ApiResponse response = await _client.get('/platform/plans');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows.map((dynamic row) {
       final Map<String, dynamic> map = row as Map<String, dynamic>;
       return (
@@ -59,7 +59,7 @@ class ApiConsoleRepository {
     final ApiResponse response =
         await _client.get('/platform/subscription-requests');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows.map((dynamic row) {
       final Map<String, dynamic> map = row as Map<String, dynamic>;
       return (
@@ -81,7 +81,7 @@ class ApiConsoleRepository {
   /// manual or online, and whether online can actually take a payment now.
   Future<(String, bool)> paymentMode() async {
     final ApiResponse response = await _client.get('/settings/platform');
-    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    final Map<String, dynamic> data = response.asObject;
     return (
       (data['paymentMode'] as String?) ?? 'manual',
       (data['onlineAvailable'] as bool?) ?? false,
@@ -94,7 +94,7 @@ class ApiConsoleRepository {
       '/billing/checkout',
       body: <String, Object?>{'planCode': planCode, 'billingCycle': billingCycle},
     );
-    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    final Map<String, dynamic> data = response.asObject;
     return (data['url'] as String?) ?? '';
   }
 

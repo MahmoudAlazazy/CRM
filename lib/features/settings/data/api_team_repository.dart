@@ -15,7 +15,7 @@ class ApiTeamRepository {
   Future<List<StaffRow>> fetchStaff() async {
     final ApiResponse response = await _client.get('/memberships');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows.map((dynamic raw) {
       final Map<String, dynamic> row = raw as Map<String, dynamic>;
       final Map<String, dynamic> user =
@@ -52,12 +52,12 @@ class ApiTeamRepository {
   Future<List<AuditRow>> fetchAudit() async {
     final ApiResponse response = await _client.get('/audit-events', query: <String, Object?>{'limit': 50});
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     Map<String, String> names = <String, String>{};
     try {
       final ApiResponse staff = await _client.get('/memberships');
       final List<dynamic> list =
-          (staff.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+          staff.asList;
       names = <String, String>{
         for (final dynamic raw in list)
           if (raw is Map<String, dynamic>)
@@ -125,7 +125,7 @@ class ApiTeamRepository {
   Future<void> createStage(String name) async {
     final ApiResponse pipelines = await _client.get('/pipelines');
     final List<dynamic> list =
-        (pipelines.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        pipelines.asList;
     if (list.isEmpty) {
       throw ApiException(
         statusCode: 404,
@@ -155,7 +155,7 @@ class ApiTeamRepository {
   Future<List<(String, String)>> branches() async {
     final ApiResponse response = await _client.get('/branches');
     final List<dynamic> rows =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return rows
         .map((dynamic row) {
           final Map<String, dynamic> map = row as Map<String, dynamic>;

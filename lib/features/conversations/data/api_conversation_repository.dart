@@ -11,7 +11,7 @@ class ApiConversationRepository implements ConversationRepository {
   Future<List<Map<String, dynamic>>> _rows(String path, {Map<String, Object?>? query}) async {
     final ApiResponse response = await _client.get(path, query: query);
     final List<dynamic> data =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return data.map((dynamic row) => row as Map<String, dynamic>).toList();
   }
 
@@ -24,7 +24,7 @@ class ApiConversationRepository implements ConversationRepository {
   @override
   Future<ConversationThread> fetchThread(String conversationId) async {
     final ApiResponse response = await _client.get('/conversations/$conversationId');
-    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    final Map<String, dynamic> data = response.asObject;
     final List<dynamic> messages = (data['messages'] as List<dynamic>?) ?? <dynamic>[];
     return ConversationThread(
       conversation: _conversation(data),
@@ -48,7 +48,7 @@ class ApiConversationRepository implements ConversationRepository {
       '/conversations/$conversationId/messages',
       body: <String, Object?>{'body': body},
     );
-    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    final Map<String, dynamic> data = response.asObject;
     return ChatEntry(
       kind: ChatEntryKind.outgoing,
       text: (data['body'] as String?) ?? body,

@@ -56,7 +56,7 @@ class ApiAgendaRepository implements AgendaRepository {
   Future<List<Appointment>> fetchAppointments() async {
     final ApiResponse response = await _client.get('/appointments');
     final List<dynamic> data =
-        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+        response.asList;
     return data
         .map((dynamic row) => _appointment(row as Map<String, dynamic>))
         .toList();
@@ -85,11 +85,9 @@ class ApiAgendaRepository implements AgendaRepository {
       'remindCustomer': draft.remindCustomer,
       'remindEmployee': draft.remindEmployee,
     });
-    final Object? data = response.asObject['data'];
-    if (data is Map<String, dynamic>) {
-      return _appointment(data);
-    }
-    return null;
+    final Map<String, dynamic> data = response.asObject;
+    if (data.isEmpty) return null;
+    return _appointment(data);
   }
 
   @override
