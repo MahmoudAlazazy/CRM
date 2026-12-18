@@ -19,7 +19,9 @@
     "test:watch": "jest --runInBand --watch",
     "lint": "tsc --noEmit",
     "db:status": "node scripts/local-db.mjs status",
-    "start:prod": "DIRECT_URL=\"${DIRECT_URL:-$DATABASE_URL}\" prisma migrate deploy && node dist/main.js"
+    "start:prod": "DIRECT_URL=\"${DIRECT_URL:-$DATABASE_URL}\" prisma migrate deploy && node dist/main.js",
+    "demo:seed": "node dist/cli/seed-company.js",
+    "demo:wipe": "node dist/cli/wipe-demo-data.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.14",

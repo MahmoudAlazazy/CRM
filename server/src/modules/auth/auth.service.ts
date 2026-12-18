@@ -24,7 +24,6 @@ import { passwordResetMail, signupCodeMail } from '../../common/mail/templates';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
 import { periodWindow } from '../goals/goals.service';
-import { DemoDataService } from '../demo-data/demo-data.service';
 import { normalizePhone } from '../../common/phone';
 
 /** The team step's three roles, mapped onto the seeded system roles. */
@@ -48,7 +47,6 @@ export class AuthService {
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
     private readonly mail: MailService,
-    private readonly demoData: DemoDataService,
   ) {}
 
   /**
@@ -236,13 +234,6 @@ export class AuthService {
           },
         });
         requestedPlanCode = plan.code;
-      }
-
-      // Every new company starts with realistic data, so the home screen, the
-      // board and the goal show real numbers from the first sign-in. The rows
-      // are marked, so they never mix with what the team types itself.
-      if (env.seedNewCompanies) {
-        await this.demoData.seed(tx, { tenantId: tenant.id, membershipId: membership.id });
       }
 
       return {

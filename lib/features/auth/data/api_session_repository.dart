@@ -26,27 +26,48 @@ class ApiSessionRepository implements SessionRepository {
   Session _session = const Session(role: AppRole.sales);
   StoredTokens? _current;
 
+  /// One refresh at a time. The server rotates the refresh token and revokes the
+  /// whole session family if an old one is used twice, so two parallel 401s must
+  /// never send it twice — that used to sign the user out on the next launch.
+  Future<bool>? _refreshing;
+
   @override
   Future<Session> current() async {
     final StoredTokens? stored = await _tokens.read();
     if (stored == null) return _session;
     _current = stored;
     _client.accessToken = stored.accessToken;
+
+    // A launch more than fifteen minutes after the last one starts with an
+    // expired access token. Renew it first, so the first screen does not have to
+    // discover that through a 401 on every request it makes.
+    if (stored.expiresAt.isBefore(DateTime.now().add(const Duration(seconds: 30)))) {
+      await _refresh();
+    }
+
     try {
       final ApiResponse response = await _client.get('/me');
       final Map<String, dynamic> profile = response.asObject;
       _session = _toSession(profile);
+      // Keep the tokens that are current after the call, not the ones read
+      // before it: a refresh inside this call may have replaced them, and
+      // writing the old pair back would make the next launch reuse a rotated
+      // refresh token — which the server treats as theft and answers by
+      // revoking the whole session.
+      final StoredTokens live = _current ?? stored;
       await _tokens.write(
         StoredTokens(
-          accessToken: stored.accessToken,
-          refreshToken: stored.refreshToken,
-          expiresAt: stored.expiresAt,
+          accessToken: live.accessToken,
+          refreshToken: live.refreshToken,
+          expiresAt: live.expiresAt,
           profile: profile,
         ),
       );
       return _session;
-    } on ApiException {
-      await _clear();
+    } on ApiException catch (error) {
+      // Only a real "you are not signed in" clears the device. A 402/403/500
+      // from an unrelated check must not throw the person out.
+      if (error.isUnauthorized) await _clear();
       return _session = const Session(role: AppRole.sales);
     } on ApiUnreachable {
       // Offline with a stored session: keep the last known identity rather than
@@ -95,7 +116,17 @@ class ApiSessionRepository implements SessionRepository {
     _session = Session(role: role, account: _session.account);
   }
 
-  Future<bool> _refresh() async {
+  Future<bool> _refresh() {
+    final Future<bool>? inFlight = _refreshing;
+    if (inFlight != null) return inFlight;
+    final Future<bool> started = _refreshOnce();
+    _refreshing = started;
+    return started.whenComplete(() {
+      if (identical(_refreshing, started)) _refreshing = null;
+    });
+  }
+
+  Future<bool> _refreshOnce() async {
     final StoredTokens? stored = _current;
     if (stored == null) return false;
     try {

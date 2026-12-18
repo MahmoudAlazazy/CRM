@@ -25,9 +25,6 @@ export const env = {
   accessTokenTtlSeconds: int('ACCESS_TOKEN_TTL_SECONDS', 900),
   refreshTokenTtlDays: int('REFRESH_TOKEN_TTL_DAYS', 30),
   invitationTtlDays: int('INVITATION_TTL_DAYS', 7),
-  // Starter data for a brand-new company; on by default, and a switch so a real
-  // launch can start empty.
-  seedNewCompanies: flag('SEED_NEW_COMPANIES', true),
   argon2MemoryCost: int('ARGON2_MEMORY_COST', 65536),
   argon2TimeCost: int('ARGON2_TIME_COST', 3),
   corsOrigins: (process.env.CORS_ORIGINS ?? '')
