@@ -109,10 +109,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  test('default look is sky', () {
+  test('default look is the dark sky', () {
     final AppThemeController controller = AppThemeController();
-    expect(controller.current, AppThemeId.sky);
-    expect(controller.palette.label, 'أزرق سماوي');
+    expect(controller.current, AppThemeId.skyDark);
+    expect(controller.palette.label, 'سماوي غامق');
+    expect(controller.palette.background.computeLuminance(), lessThan(0.25));
   });
 
   test('applying a palette changes the tokens', () {

@@ -5,7 +5,7 @@ import 'app_palette.dart';
 
 /// Remembers which look the user picked and tells the app to repaint.
 class AppThemeController extends ChangeNotifier {
-  AppThemeController({AppThemeId initial = AppThemeId.sky})
+  AppThemeController({AppThemeId initial = AppThemeId.skyDark})
     : _current = initial {
     AppPalette.current = AppPalette.byId(initial);
   }

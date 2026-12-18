@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// The three looks the app ships with.
-enum AppThemeId { burgundy, graphite, sky, green }
+enum AppThemeId { burgundy, graphite, sky, skyDark, green }
 
 /// A complete colour set for one look.
 ///
@@ -209,6 +209,47 @@ class AppPalette extends ThemeExtension<AppPalette> {
     dangerTint: Color(0xFFFCE9E7),
   );
 
+  /// Deep sky blue — the app's default look (user decision, 2026-12-18).
+  /// Same token structure as every other palette, only the values are dark.
+  static const AppPalette skyDark = AppPalette(
+    id: AppThemeId.skyDark,
+    label: 'سماوي غامق',
+    primary: Color(0xFF1C5B85),
+    secondary: Color(0xFF2E7CA8),
+    accent: Color(0xFF8CC4E4),
+    mint: Color(0xFF16303F),
+    gold: Color(0xFFF0B24A),
+    surface: Color(0xFF11242F),
+    background: Color(0xFF0A1922),
+    border: Color(0xFF2A4354),
+    divider: Color(0xFF1B2E3A),
+    infoRow: Color(0xFF142834),
+    textPrimary: Color(0xFFEAF4FA),
+    textSecondary: Color(0xFFA9C2D2),
+    textMuted: Color(0xFF95B0C0),
+    textOnPrimary: Color(0xFFFFFFFF),
+    textOnPrimaryMuted: Color(0xFFCFE6F5),
+    neutralTint: Color(0xFF172B37),
+    mintTint: Color(0xFF16303F),
+    mintChip: Color(0xFF1A3546),
+    sandTint: Color(0xFF2C2A26),
+    sandChip: Color(0xFF2C2A26),
+    blueTint: Color(0xFF16293A),
+    purpleTint: Color(0xFF1D2440),
+    navPill: Color(0xFF1A3242),
+    progressTrack: Color(0xFF26404F),
+    sandText: Color(0xFFD6C08A),
+    blueText: Color(0xFF9DBBD6),
+    purpleText: Color(0xFFC3B4D6),
+    headerChip: Color(0xFF1F5E86),
+    headerDivider: Color(0xFF2A6E99),
+    headerSegment: Color(0xFF17496B),
+    headerButton: Color(0x33FFFFFF),
+    illustrationLine: Color(0xFF2A6E99),
+    danger: Color(0xFFE06C75),
+    dangerTint: Color(0xFF3A2226),
+  );
+
   /// The original Sakna green the app shipped with before the theme layer.
   static const AppPalette green = AppPalette(
     id: AppThemeId.green,
@@ -250,6 +291,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   static const List<AppPalette> all = <AppPalette>[
+    skyDark,
     burgundy,
     graphite,
     sky,
@@ -261,7 +303,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// The palette in force right now. Set by the theme controller and used by
   /// pure style helpers that have no [BuildContext].
-  static AppPalette current = sky;
+  static AppPalette current = skyDark;
 
   /// The palette in force for [context].
   static AppPalette of(BuildContext context) =>

@@ -7,7 +7,7 @@ import 'app_palette.dart';
 /// The values come from the palette in force ([apply]), so switching the look
 /// repaints the app without touching a single widget.
 abstract final class AppColors {
-  static AppPalette _current = AppPalette.burgundy;
+  static AppPalette _current = AppPalette.skyDark;
 
   /// The palette currently in force.
   static AppPalette get palette => _current;
