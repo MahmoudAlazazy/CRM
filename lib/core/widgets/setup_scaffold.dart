@@ -67,11 +67,13 @@ class _SetupScaffoldState extends State<SetupScaffold> {
           header,
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 AppSpacing.page,
                 12,
                 AppSpacing.page,
-                AppSpacing.sm,
+                // Enough room under the last card that it clears the fixed
+                // footer when the screen is scrolled to its end.
+                AppSpacing.sm + AppSpacing.buttonHeight + 20,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
