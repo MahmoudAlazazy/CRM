@@ -23,6 +23,7 @@ import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/record_appointment_result.dart';
+import 'package:sakna_crm/features/settings/domain/audit_row.dart';
 import 'package:sakna_crm/features/settings/domain/staff_row.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
@@ -198,6 +199,13 @@ void main() {
           sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
           getBillingOverview: GetBillingOverview(_FakeBillingOverview()),
           requestPlan: RequestPlan(_FakeBillingOverview()),
+          loadAudit: () async => const <AuditRow>[
+            (actor: 'سارة علي', what: 'غيّرت قاعدة توزيع الواتساب', detail: 'من التناوب لفريق أ إلى التوزيع بالأوزان', when: 'النهارده 2:40 م'),
+            (actor: 'محمود محمد', what: 'دعا موظف جديد', detail: 'كريم فؤاد — سيلز في فريق ب', when: 'النهارده 11:15 ص'),
+            (actor: 'أحمد حسن', what: 'صدّر قائمة العملاء', detail: '412 عميل', when: 'امبارح 5:20 م'),
+            (actor: 'محمود محمد', what: 'غيّر صلاحية', detail: 'مدير الفريق بقى يقدر يبعت رسائل جماعية', when: 'امبارح 10:05 ص'),
+            (actor: 'سارة علي', what: 'عدّلت مرحلة', detail: 'اسم "معاينة" اتغير لـ"زيارة وحدة"', when: '12 نوفمبر 4:30 م'),
+          ],
           loadStaff: () async => const <StaffRow>[
             (name: 'محمود محمد', role: 'صاحب الشركة', team: 'الإدارة', status: 'نشط', lastSeen: 'دلوقتي'),
             (name: 'سارة علي', role: 'مدير', team: 'الإدارة', status: 'نشط', lastSeen: 'من 5 دقايق'),

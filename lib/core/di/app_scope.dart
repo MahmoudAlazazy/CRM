@@ -8,6 +8,7 @@ import '../../features/console/data/api_console_repository.dart';
 import '../../features/conversations/data/api_conversation_repository.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
+import '../../features/settings/domain/audit_row.dart';
 import '../../features/settings/domain/staff_row.dart';
 import '../../features/agenda/domain/usecases/record_appointment_result.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
@@ -53,6 +54,7 @@ class AppDependencies {
     this.createRole,
     this.inviteStaff,
     this.loadStaff,
+    this.loadAudit,
     this.createStage,
     this.addTask,
     this.createReply,
@@ -101,6 +103,7 @@ class AppDependencies {
   final Future<void> Function(String name, String? description)? createRole;
   final Future<void> Function(String email, String roleKey)? inviteStaff;
   final Future<List<StaffRow>> Function()? loadStaff;
+  final Future<List<AuditRow>> Function()? loadAudit;
   final Future<void> Function(String name)? createStage;
   final Future<void> Function(String title)? addTask;
   final Future<void> Function(String title, String body)? createReply;

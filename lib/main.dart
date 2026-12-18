@@ -144,6 +144,7 @@ Future<void> main() async {
           inviteStaff: (String email, String roleKey) =>
               teamRepository.invite(email: email, roleKey: roleKey),
           loadStaff: teamRepository.fetchStaff,
+          loadAudit: teamRepository.fetchAudit,
           createStage: (String name) => teamRepository.createStage(name),
           addTask: (String title) => teamRepository.createTask(title),
           createReply: (String title, String body) =>

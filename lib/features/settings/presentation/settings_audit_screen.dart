@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -8,12 +9,27 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../domain/audit_row.dart';
 
 /// Guide screen: سجل المراجعة — who changed what in the settings, and when.
-class SettingsAuditScreen extends StatelessWidget {
+class SettingsAuditScreen extends StatefulWidget {
   const SettingsAuditScreen({super.key});
 
-  static const List<(String, String, String, String)> _entries =
+  @override
+  State<SettingsAuditScreen> createState() => _SettingsAuditScreenState();
+}
+
+class _SettingsAuditScreenState extends State<SettingsAuditScreen> {
+  Future<List<AuditRow>>? _entries;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _entries ??= AppScope.of(context).loadAudit?.call() ??
+        Future<List<AuditRow>>.value(const <AuditRow>[]);
+  }
+
+  static const List<(String, String, String, String)> _demoEntries =
       <(String, String, String, String)>[
         (
           'سارة علي',
@@ -70,8 +86,26 @@ class SettingsAuditScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    for (final (String, String, String, String) entry
-                        in _entries)
+                    FutureBuilder<List<AuditRow>>(
+                      future: _entries,
+                      builder: (BuildContext context, AsyncSnapshot<List<AuditRow>> snapshot) {
+                        final List<AuditRow> rows = snapshot.data ?? const <AuditRow>[];
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 24),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                        if (rows.isEmpty) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 18),
+                            child: Center(child: Text('مفيش تغييرات متسجلة لسه.')),
+                          );
+                        }
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                    for (final AuditRow entry in rows)
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                         child: AppCard(
@@ -83,13 +117,13 @@ class SettingsAuditScreen extends StatelessWidget {
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
-                                      entry.$1,
+                                      entry.actor,
                                       style: AppTypography.captionStrong
                                           .copyWith(fontSize: 12),
                                     ),
                                   ),
                                   Text(
-                                    entry.$4,
+                                    entry.when,
                                     style: AppTypography.caption.copyWith(
                                       fontSize: 9.5,
                                       color: AppColors.textMuted,
@@ -99,15 +133,15 @@ class SettingsAuditScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 3),
                               Text(
-                                entry.$2,
+                                entry.what,
                                 style: AppTypography.caption.copyWith(
                                   fontSize: 11,
                                 ),
                               ),
-                              if (entry.$3.isNotEmpty) ...<Widget>[
+                              if (entry.detail.isNotEmpty) ...<Widget>[
                                 const SizedBox(height: 2),
                                 Text(
-                                  entry.$3,
+                                  entry.detail,
                                   style: AppTypography.caption.copyWith(
                                     fontSize: 10,
                                     color: AppColors.textMuted,
@@ -118,6 +152,10 @@ class SettingsAuditScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),

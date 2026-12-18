@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../../../core/api/api_client.dart';
+import '../domain/audit_row.dart';
 import '../domain/staff_row.dart';
 
 /// Team administration against the server: roles and invitations.
@@ -46,6 +47,71 @@ class ApiTeamRepository {
     if (diff.inHours < 24) return 'من ${diff.inHours} ساعة';
     return 'من ${diff.inDays} يوم';
   }
+
+  /// The settings audit log, newest first, with the actor's name filled in.
+  Future<List<AuditRow>> fetchAudit() async {
+    final ApiResponse response = await _client.get('/audit-events', query: <String, Object?>{'limit': 50});
+    final List<dynamic> rows =
+        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+    Map<String, String> names = <String, String>{};
+    try {
+      final ApiResponse staff = await _client.get('/memberships');
+      final List<dynamic> list =
+          (staff.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+      names = <String, String>{
+        for (final dynamic raw in list)
+          if (raw is Map<String, dynamic>)
+            '${raw['id']}': '${(raw['user'] as Map<String, dynamic>?)?['fullName'] ?? ''}',
+      };
+    } on ApiException {
+      names = <String, String>{};
+    }
+    return rows.map((dynamic raw) {
+      final Map<String, dynamic> row = raw as Map<String, dynamic>;
+      final DateTime? at = DateTime.tryParse('${row['createdAt'] ?? ''}')?.toLocal();
+      return (
+        actor: names['${row['actorMembershipId']}'] ?? 'النظام',
+        what: _actionLabel('${row['action'] ?? ''}'),
+        detail: _actionDetail(row),
+        when: at == null ? '' : _stamp(at),
+      );
+    }).toList();
+  }
+
+  static String _actionLabel(String action) => switch (action) {
+        'appointment.create' => 'حجز ميعاد',
+        'appointment.update' => 'عدّل ميعاد',
+        'lead.create' => 'أضاف عميل',
+        'lead.update' => 'عدّل عميل',
+        'lead.import' => 'استورد عملاء',
+        'membership.invite' => 'دعا موظف',
+        'role.create' => 'أنشأ دور',
+        'settings.update' => 'غيّر إعداد',
+        _ => action,
+      };
+
+  static String _actionDetail(Map<String, dynamic> row) {
+    final String entity = '${row['entityType'] ?? ''}';
+    final Object? changed = row['changedFields'];
+    if (changed is Map && changed.isNotEmpty) {
+      return '${entity.isNotEmpty ? '$entity · ' : ''}${changed.keys.take(3).join('، ')}';
+    }
+    final String id = '${row['entityId'] ?? ''}';
+    return entity.isNotEmpty ? '$entity${id.isEmpty ? '' : ' · ${id.substring(0, 8)}'}' : '—';
+  }
+
+  static String _stamp(DateTime at) {
+    final Duration diff = DateTime.now().difference(at);
+    if (diff.inMinutes < 60) return 'من ${diff.inMinutes} دقيقة';
+    if (diff.inHours < 24) return 'النهارده ${at.hour % 12 == 0 ? 12 : at.hour % 12}:${at.minute.toString().padLeft(2, '0')} ${at.hour < 12 ? 'ص' : 'م'}';
+    if (diff.inDays < 2) return 'امبارح ${at.hour % 12 == 0 ? 12 : at.hour % 12}:${at.minute.toString().padLeft(2, '0')} ${at.hour < 12 ? 'ص' : 'م'}';
+    return '${at.day} ${_months[at.month - 1]}';
+  }
+
+  static const List<String> _months = <String>[
+    'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+  ];
 
   Future<void> createRole({required String name, String? description}) async {
     await _client.post('/roles', body: <String, Object?>{
