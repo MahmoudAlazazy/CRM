@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/api/api_client.dart';
+import 'dart:async';
+
 import '../../../core/di/app_scope.dart';
+import '../../console/data/api_console_repository.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
@@ -118,6 +121,25 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
     return '${plan?.currency ?? 'ج.م'} / شهر';
   }
 
+  /// How the platform takes money right now; read from the server.
+  String _paymentMode = 'manual';
+  bool _onlineAvailable = false;
+
+  Future<void> _loadPaymentMode() async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null) return;
+    try {
+      final (String mode, bool online) = await console.paymentMode();
+      if (!mounted) return;
+      setState(() {
+        _paymentMode = mode;
+        _onlineAvailable = online;
+      });
+    } catch (_) {
+      // Manual stays the safe default when the setting cannot be read.
+    }
+  }
+
   Future<void> _openPlans() async {
     final BillingOverview? overview = _overview;
     if (overview == null || overview.plans.isEmpty) {
@@ -168,6 +190,7 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
     if (overview == null) {
       return _errorBlock();
     }
+    unawaited(_loadPaymentMode());
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.page,
@@ -254,6 +277,15 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            _paymentMode == 'online'
+                ? (_onlineAvailable
+                    ? 'الدفع متاح من التطبيق — اختار باقة وادفع.'
+                    : 'الدفع الأونلاين مش متاح دلوقتي. اختار باقة وهنبعت طلب لفريق المنصة.')
+                : 'كل اشتراك بيتبعت كطلب، وفريق المنصة بيراجعه ويأكده.',
+            style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
+          ),
           if (_notice != null) ...<Widget>[
             const SizedBox(height: AppSpacing.xs),
             Text(

@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_switch_row.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_page_header.dart';
 import '../../account/presentation/account_screen.dart';
@@ -29,6 +30,8 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
   List<Subscriber> _companies = MockConsoleData.subscribers;
   bool _loading = true;
   bool _started = false;
+  String _paymentMode = 'manual';
+  bool _onlineAvailable = false;
 
   @override
   void didChangeDependencies() {
@@ -48,6 +51,13 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
       return;
     }
     try {
+      final (String mode, bool online) = await console.paymentMode();
+      if (mounted) {
+        setState(() {
+          _paymentMode = mode;
+          _onlineAvailable = online;
+        });
+      }
       final List<Subscriber> rows = await console.tenants();
       if (!mounted) return;
       setState(() {
@@ -60,6 +70,33 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _loading = false);
+    }
+  }
+
+  /// Switches how the platform takes money: a reviewed request, or Paymob.
+  Future<void> _setPaymentMode(bool online) async {
+    final ApiConsoleRepository? console = AppScope.of(context).console;
+    if (console == null) return;
+    try {
+      await console.setPaymentMode(online ? 'online' : 'manual');
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            online
+                ? (_onlineAvailable
+                    ? 'الدفع الأونلاين اتفعّل.'
+                    : 'الوضع اتغيّر لأونلاين، لكن المفاتيح مش متظبطة فالدفع مش متاح للعملاء دلوقتي.')
+                : 'رجعنا للوضع اليدوي: كل اشتراك بيتطلب ويتوافق عليه من هنا.',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نغيّر وضع الدفع دلوقتي.')),
+      );
     }
   }
 
@@ -216,6 +253,20 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    AppCard(
+                      padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+                      child: AppSwitchRow(
+                        label: 'الدفع الأونلاين',
+                        subtitle: _paymentMode == 'online'
+                            ? (_onlineAvailable
+                                ? 'مفعّل — العملاء بيدفعوا من التطبيق'
+                                : 'مفعّل بس المفاتيح ناقصة، الدفع مش متاح')
+                            : 'مقفول — كل اشتراك بيتطلب ويتوافق عليه من هنا',
+                        value: _paymentMode == 'online',
+                        onChanged: _setPaymentMode,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(

@@ -78,6 +78,23 @@ class ApiConsoleRepository {
     );
   }
 
+  /// manual or online, and whether online can actually take a payment now.
+  Future<(String, bool)> paymentMode() async {
+    final ApiResponse response = await _client.get('/settings/platform');
+    final Map<String, dynamic> data = response.asObject['data'] as Map<String, dynamic>;
+    return (
+      (data['paymentMode'] as String?) ?? 'manual',
+      (data['onlineAvailable'] as bool?) ?? false,
+    );
+  }
+
+  Future<void> setPaymentMode(String mode) async {
+    await _client.patch(
+      '/settings/platform/payment-mode',
+      body: <String, Object?>{'paymentMode': mode},
+    );
+  }
+
   Future<void> updatePlanPrice(String planId, int price) async {
     await _client.patch(
       '/platform/plans/$planId',
