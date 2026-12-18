@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'app.dart';
@@ -138,6 +140,11 @@ Future<void> main() async {
           createReply: (String title, String body) =>
               teamRepository.createReply(title: title, body: body),
           createField: (String labelAr) => teamRepository.createField(labelAr),
+          loadLogo: teamRepository.logo,
+          uploadLogo: (Uint8List bytes) => teamRepository.uploadLogo(bytes),
+          loadBranches: teamRepository.branches,
+          addBranch: (String name) => teamRepository.addBranch(name),
+          deleteBranch: (String id) => teamRepository.deleteBranch(id),
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),
           requestPasswordReset: RequestPasswordReset(passwordResetRepository),

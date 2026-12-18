@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
@@ -47,6 +49,11 @@ class AppDependencies {
     this.addTask,
     this.createReply,
     this.createField,
+    this.loadLogo,
+    this.uploadLogo,
+    this.loadBranches,
+    this.addBranch,
+    this.deleteBranch,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -83,6 +90,13 @@ class AppDependencies {
   final Future<void> Function(String title)? addTask;
   final Future<void> Function(String title, String body)? createReply;
   final Future<void> Function(String labelAr)? createField;
+
+  /// Company settings that live on the server.
+  final Future<Uint8List?> Function()? loadLogo;
+  final Future<void> Function(Uint8List bytes)? uploadLogo;
+  final Future<List<(String, String)>> Function()? loadBranches;
+  final Future<void> Function(String name)? addBranch;
+  final Future<void> Function(String id)? deleteBranch;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

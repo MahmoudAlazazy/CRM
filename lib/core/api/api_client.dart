@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart' show debugPrint;
@@ -82,6 +83,36 @@ class ApiClient {
 
   Future<ApiResponse> delete(String path, {bool auth = true}) =>
       _send('DELETE', path, auth: auth);
+
+  /// Raw bytes, for an image the API serves rather than a JSON body.
+  Future<Uint8List> getBytes(String path) async {
+    final Uri uri = Uri.parse('$baseUrl$path');
+    final Map<String, String> headers = <String, String>{
+      if (accessToken != null) 'authorization': 'Bearer $accessToken',
+    };
+    if (baseUrl.isEmpty) {
+      throw const ApiUnreachable(
+        'التطبيق مش متظبّط على عنوان السيرفر. اتصل بالدعم أو أعد تثبيت النسخة الصح.',
+      );
+    }
+    try {
+      final http.Response response =
+          await _http.get(uri, headers: headers).timeout(_timeout);
+      if (response.statusCode >= 400) {
+        throw ApiException(
+          statusCode: response.statusCode,
+          code: 'HTTP_${response.statusCode}',
+          message: 'مقدرناش نجيب الصورة.',
+        );
+      }
+      return response.bodyBytes;
+    } on ApiException {
+      rethrow;
+    } catch (error) {
+      debugPrint('API unreachable: GET $uri -> $error');
+      throw const ApiUnreachable('تعذّر الاتصال بالسيرفر. راجع الإنترنت وجرّب تاني.');
+    }
+  }
 
   Future<ApiResponse> _send(
     String method,

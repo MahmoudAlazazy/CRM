@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import '../../../core/api/api_client.dart';
 
 /// Team administration against the server: roles and invitations.
@@ -29,6 +32,53 @@ class ApiTeamRepository {
     final String pipelineId = (list.first as Map<String, dynamic>)['id'] as String;
     await _client.post('/pipelines/$pipelineId/stages', body: <String, Object?>{
       'name': name.trim(),
+    });
+  }
+
+  /// The stored logo, if the company has one: its id and its bytes.
+  Future<Uint8List?> logo() async {
+    final ApiResponse current = await _client.get('/files/logo');
+    final Map<String, dynamic> data = current.asObject;
+    final Map<String, dynamic>? logo = data['logo'] as Map<String, dynamic>?;
+    if (logo == null) {
+      return null;
+    }
+    final String id = logo['id'] as String;
+    return _client.getBytes('/files/$id');
+  }
+
+  /// The company's branches, newest last.
+  Future<List<(String, String)>> branches() async {
+    final ApiResponse response = await _client.get('/branches');
+    final List<dynamic> rows =
+        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+    return rows
+        .map((dynamic row) {
+          final Map<String, dynamic> map = row as Map<String, dynamic>;
+          return (
+            map['id'] as String,
+            (map['city'] as String?)?.isNotEmpty == true
+                ? '${map['name']} — ${map['city']}'
+                : map['name'] as String,
+          );
+        })
+        .toList();
+  }
+
+  Future<void> addBranch(String name) async {
+    await _client.post('/branches', body: <String, Object?>{'name': name.trim()});
+  }
+
+  Future<void> deleteBranch(String id) async {
+    await _client.delete('/branches/$id');
+  }
+
+  /// Stores the company logo on the server.
+  Future<void> uploadLogo(Uint8List bytes) async {
+    await _client.post('/files/logo', body: <String, Object?>{
+      'filename': 'company-logo.png',
+      'mimeType': 'image/png',
+      'base64': base64Encode(bytes),
     });
   }
 

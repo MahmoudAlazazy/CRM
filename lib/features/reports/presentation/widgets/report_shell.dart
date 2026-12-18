@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/strings/app_strings.dart';
@@ -26,13 +29,16 @@ class ReportFilters extends StatelessWidget {
         .replaceAll(':', '-')
         .split('.')
         .first;
-    final String path = '${Directory.systemTemp.path}/report-$stamp.csv';
     try {
-      await File(path).writeAsString('\uFEFF$csv', flush: true);
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('اتعمل ملف CSV فيه بيانات التقرير: $path'),
+      // A folder the user can find, then the share sheet so the file can be
+      // saved or sent somewhere real.
+      final Directory dir = await getTemporaryDirectory();
+      final File file = File('${dir.path}/report-$stamp.csv');
+      await file.writeAsString('\uFEFF$csv', flush: true);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: <XFile>[XFile(file.path, mimeType: 'text/csv')],
+          subject: 'تقرير سكنا',
         ),
       );
     } catch (_) {
