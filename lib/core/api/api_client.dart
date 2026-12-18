@@ -81,9 +81,13 @@ class ApiClient {
   static const Duration _timeout = Duration(seconds: 60);
 
   /// How long to wait before each wake-up retry.
+  /// Measured on the free instance: a sleeping service answers 502 at once and
+  /// takes 60-90s to serve again, so the waits reach out past a minute.
   static const List<Duration> _wakeWaits = <Duration>[
-    Duration(seconds: 4),
-    Duration(seconds: 12),
+    Duration(seconds: 5),
+    Duration(seconds: 20),
+    Duration(seconds: 40),
+    Duration(seconds: 30),
   ];
 
   Future<ApiResponse> get(String path, {Map<String, Object?>? query, bool auth = true}) =>
