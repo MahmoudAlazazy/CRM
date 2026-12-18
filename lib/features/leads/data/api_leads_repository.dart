@@ -67,11 +67,24 @@ class ApiLeadsRepository implements LeadsRepository {
         LeadFact(label: 'الموبايل', value: json['phone'] as String),
     ];
 
+    String matchingUnitsSummary = 'مفيش وحدات مطابقة لطلبه لحد دلوقتي';
+    try {
+      final ApiResponse matches = await _client.get('/units/match/$leadId');
+      final int count = matches.asList.length;
+      if (count > 0) {
+        final String firstName = lead.name.trim().split(' ').first;
+        matchingUnitsSummary =
+            '$count ${count == 1 ? 'نتيجة' : 'نتائج'} حسب طلب $firstName';
+      }
+    } on ApiException {
+      matchingUnitsSummary = 'مقدرناش نجيب الوحدات المطابقة دلوقتي';
+    }
+
     return LeadProfile(
       lead: lead,
       heroSubtitle: lead.sourceAndOwner,
       facts: facts,
-      matchingUnitsSummary: 'الوحدات لسه مش مربوطة بالخادم',
+      matchingUnitsSummary: matchingUnitsSummary,
       contactLog: contactLog,
     );
   }
