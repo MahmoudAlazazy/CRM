@@ -57,12 +57,21 @@ class _PlansScreenState extends State<PlansScreen> {
     super.dispose();
   }
 
+  String get _selectedName => _catalogue
+      .where((PlanOption plan) => plan.code == _selected)
+      .map((PlanOption plan) => plan.name)
+      .firstOrNull ??
+      '';
+
+  List<PlanOption> _catalogue = const <PlanOption>[];
+
   void _continue() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ReadyScreen(
           draft: widget.draft.copyWith(
             planCode: _selected,
+            planName: _selectedName,
             billingCycle: _yearly ? 'yearly' : 'monthly',
           ),
           options: widget.options,
@@ -77,10 +86,11 @@ class _PlansScreenState extends State<PlansScreen> {
       future: _plans,
       builder: (BuildContext context, AsyncSnapshot<List<PlanOption>> snapshot) {
         final List<PlanOption> plans = snapshot.data ?? const <PlanOption>[];
+        _catalogue = plans;
         if (snapshot.hasError) {
           return SetupScaffold(
             header: const SetupHeader(
-              step: 7,
+              step: 8,
               stepTitle: AppStrings.plansStepTitle,
               eyebrow: AppStrings.plansEyebrow,
               title: AppStrings.plansTitle,
@@ -99,7 +109,7 @@ class _PlansScreenState extends State<PlansScreen> {
         if (snapshot.connectionState != ConnectionState.done) {
           return SetupScaffold(
             header: const SetupHeader(
-              step: 7,
+              step: 8,
               stepTitle: AppStrings.plansStepTitle,
               eyebrow: AppStrings.plansEyebrow,
               title: AppStrings.plansTitle,
@@ -114,7 +124,7 @@ class _PlansScreenState extends State<PlansScreen> {
 
         return SetupScaffold(
           header: SetupHeader(
-            step: 7,
+            step: 8,
             stepTitle: AppStrings.plansStepTitle,
             eyebrow: AppStrings.plansEyebrow,
             title: AppStrings.plansTitle,

@@ -179,6 +179,7 @@ abstract final class AppStrings {
       'الخطوة ${ArabicDigits.of(step)} من ${ArabicDigits.of(total)}';
 
   // Setup: register.
+  static const String registerStepTitle = 'الحساب';
   static const String registerEyebrow = 'تجربة سكنا';
   static const String registerTitle = 'إنشاء حساب';
   static const String registerSubtitle =
@@ -191,9 +192,9 @@ abstract final class AppStrings {
   static const String registerPhoneHint = 'اكتب رقم الموبايل';
   static const String registerPasswordLabel = 'كلمة المرور';
   static const String registerPasswordHint = 'اكتب كلمة مرور';
-  static const String registerTrialPanel = 'تجربة مجانية 14 يوم من غير فيزا';
+  static const String registerTrialPanel = 'تجربة مجانية ٣٠ يوم من غير فيزا';
   static const String registerHaveAccount = 'عندك حساب؟ سجل دخول';
-  static const String registerAction = 'ابدأ التجربة المجانية';
+  static const String registerAction = 'ابدأ';
 
   // Setup: company.
   static const String companyStepTitle = 'بيانات الشركة';
@@ -323,6 +324,7 @@ abstract final class AppStrings {
   static const String readyTitle = 'الحساب جاهز';
   static const String readySubtitle = 'راجع اختياراتك قبل ما تفتح الرئيسية.';
   static const String readyCardTitle = 'اتظبط إيه؟';
+  static const String readyPlan = 'الباقة';
   static const String readyCompany = 'الشركة';
   static const String readyStages = 'مراحل العملاء';
   static const String readyWhatsapp = 'واتساب الشركة';

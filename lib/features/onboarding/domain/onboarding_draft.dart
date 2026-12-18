@@ -29,7 +29,9 @@ class OnboardingDraft {
     this.lateReplyMinutes = '',
     this.lateReplyTarget = '',
     this.maxOpenChats = '',
+    this.specialties = const <String>[],
     this.planCode = 'trial',
+    this.planName = '',
     this.billingCycle = 'monthly',
   });
 
@@ -62,8 +64,12 @@ class OnboardingDraft {
   final String lateReplyTarget;
   final String maxOpenChats;
 
+  /// What the company does inside its industry, picked from the suggestions.
+  final List<String> specialties;
+
   /// The plan picked in the signup step; the trial is the default.
   final String planCode;
+  final String planName;
   final String billingCycle;
 
   OnboardingDraft copyWith({
@@ -90,7 +96,9 @@ class OnboardingDraft {
     String? lateReplyMinutes,
     String? lateReplyTarget,
     String? maxOpenChats,
+    List<String>? specialties,
     String? planCode,
+    String? planName,
     String? billingCycle,
   }) {
     return OnboardingDraft(
@@ -117,7 +125,9 @@ class OnboardingDraft {
       lateReplyMinutes: lateReplyMinutes ?? this.lateReplyMinutes,
       lateReplyTarget: lateReplyTarget ?? this.lateReplyTarget,
       maxOpenChats: maxOpenChats ?? this.maxOpenChats,
+      specialties: specialties ?? this.specialties,
       planCode: planCode ?? this.planCode,
+      planName: planName ?? this.planName,
       billingCycle: billingCycle ?? this.billingCycle,
     );
   }

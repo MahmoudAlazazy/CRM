@@ -110,6 +110,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         }
         return SetupScaffold(
           header: const SetupHeader(
+            step: 1,
+            stepTitle: AppStrings.registerStepTitle,
             eyebrow: AppStrings.registerEyebrow,
             title: AppStrings.registerTitle,
             subtitle: AppStrings.registerSubtitle,

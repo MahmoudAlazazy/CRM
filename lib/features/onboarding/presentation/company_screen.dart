@@ -96,7 +96,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 1,
+        step: 2,
         stepTitle: AppStrings.companyStepTitle,
         eyebrow: AppStrings.companyEyebrow,
         title: AppStrings.companyTitle,

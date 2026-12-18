@@ -50,8 +50,22 @@ class _ReadyScreenState extends State<ReadyScreen> {
       ? AppStrings.readyNoTeam
       : AppStrings.readyTeamCount(ArabicDigits.of(draft.team.length));
 
+  String get _planValue {
+    if (draft.planCode == 'trial') {
+      return 'تجربة مجانية ٣٠ يوم';
+    }
+    final String cycle = draft.billingCycle == 'yearly' ? 'سنوي' : 'شهري';
+    final String name = draft.planName.isEmpty ? draft.planCode : draft.planName;
+    return '$name · $cycle (طلب لمسؤول المنصة)';
+  }
+
   List<SummaryEntry> get _entries {
     return <SummaryEntry>[
+      SummaryEntry(
+        icon: Icons.workspace_premium_outlined,
+        label: AppStrings.readyPlan,
+        value: _planValue,
+      ),
       SummaryEntry(
         icon: Icons.apartment_rounded,
         label: AppStrings.readyCompany,
@@ -128,7 +142,7 @@ class _ReadyScreenState extends State<ReadyScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 7,
+        step: 9,
         stepTitle: AppStrings.readyStepTitle,
         eyebrow: AppStrings.readyEyebrow,
         title: AppStrings.readyTitle,

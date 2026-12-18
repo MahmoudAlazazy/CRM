@@ -39,7 +39,7 @@ class SetupScaffold extends StatelessWidget {
                 AppSpacing.page,
                 12,
                 AppSpacing.page,
-                AppSpacing.sm,
+                AppSpacing.xl,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

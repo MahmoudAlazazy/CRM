@@ -92,7 +92,7 @@ class _TeamScreenState extends State<TeamScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 4,
+        step: 5,
         stepTitle: AppStrings.teamStepTitle,
         eyebrow: AppStrings.teamEyebrow,
         title: AppStrings.teamTitle,

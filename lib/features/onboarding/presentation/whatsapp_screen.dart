@@ -38,7 +38,7 @@ class _WhatsappScreenState extends State<WhatsappScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 3,
+        step: 4,
         stepTitle: AppStrings.whatsappStepTitle,
         eyebrow: AppStrings.whatsappEyebrow,
         title: AppStrings.whatsappTitle,
