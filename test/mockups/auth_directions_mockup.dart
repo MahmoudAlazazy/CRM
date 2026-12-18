@@ -6,6 +6,9 @@ import 'package:sakna_crm/core/theme/app_colors.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
 import 'package:sakna_crm/core/theme/app_typography.dart';
 
+// Big titles need air for Arabic ascenders and descenders.
+const double _titleHeight = 1.55;
+
 /// Three art directions for the auth screens, drawn only to be looked at.
 ///
 /// A: the blob owns the top half and the white sheet grows out of its wave.
@@ -168,7 +171,7 @@ Widget directionALogin() => _phone(
                       Text('كل عميل.\nخطوة جاية واضحة.',
                           style: AppTypography.heroTitle.copyWith(
                             fontSize: 34,
-                            height: 1.15,
+                            height: _titleHeight,
                             color: AppColors.textOnPrimary,
                           )),
                       const SizedBox(height: 10),
@@ -368,7 +371,7 @@ Widget directionBLogin() => _phone(
                 Text('ادخل،\nوكمّل من حيث ما وقفت.',
                     style: AppTypography.heroTitle.copyWith(
                       fontSize: 36,
-                      height: 1.1,
+                      height: _titleHeight,
                       color: AppColors.textPrimary,
                     )),
                 const SizedBox(height: 10),
@@ -464,7 +467,7 @@ Widget directionBCode() => _phone(
                 Text('الكود\nوالكلمة الجديدة.',
                     style: AppTypography.heroTitle.copyWith(
                       fontSize: 34,
-                      height: 1.1,
+                      height: _titleHeight,
                       color: AppColors.textPrimary,
                     )),
                 const SizedBox(height: 10),
@@ -567,7 +570,7 @@ Widget directionCLogin() => _skySheet(
           Text('دخول سريع،\nوشغل واضح.',
               style: AppTypography.heroTitle.copyWith(
                 fontSize: 32,
-                height: 1.15,
+                height: _titleHeight,
                 color: AppColors.textOnPrimary,
               )),
         ],

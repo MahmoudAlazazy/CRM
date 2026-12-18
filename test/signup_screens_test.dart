@@ -29,7 +29,13 @@ import 'package:sakna_crm/features/leads/domain/usecases/get_lead_profile.dart';
 import 'package:sakna_crm/features/leads/domain/usecases/get_leads.dart';
 import 'package:sakna_crm/features/leads/domain/usecases/get_pipeline.dart';
 import 'package:sakna_crm/features/onboarding/data/api_billing_repository.dart';
+import 'package:sakna_crm/features/onboarding/data/api_onboarding_repository.dart';
 import 'package:sakna_crm/features/onboarding/data/mock_onboarding_repository.dart';
+import 'package:sakna_crm/features/onboarding/domain/signup_start.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/resend_signup.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/start_signup.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/verify_signup.dart';
+import 'package:sakna_crm/features/onboarding/presentation/verify_email_screen.dart';
 import 'package:sakna_crm/features/onboarding/domain/onboarding_draft.dart';
 import 'package:sakna_crm/features/onboarding/domain/plan_option.dart';
 import 'package:sakna_crm/features/onboarding/domain/setup_options.dart';
@@ -115,6 +121,51 @@ class _FakeBilling extends ApiBillingRepository {
   }
 }
 
+/// Stands in for the server's signup-code endpoints.
+class _FakeSignup extends ApiOnboardingRepository {
+  _FakeSignup({this.failStart = false}) : super(client: ApiClient(baseUrl: ''));
+
+  final bool failStart;
+  OnboardingDraft? startedDraft;
+  String? startedFor;
+  String? verifiedId;
+  String? verifiedCode;
+  int resends = 0;
+
+  @override
+  Future<SignupStart> startSignup(OnboardingDraft draft) async {
+    if (failStart) {
+      throw const ApiUnreachable('تعذّر الاتصال بالسيرفر. راجع الإنترنت وجرّب تاني.');
+    }
+    startedDraft = draft;
+    startedFor = draft.workEmail;
+    return const SignupStart(
+      verificationId: 'verification-1',
+      message: 'بعتنالك كود من ٦ أرقام على new-owner@example.com.',
+      sandbox: true,
+    );
+  }
+
+  @override
+  Future<void> verifySignup({
+    required String verificationId,
+    required String code,
+  }) async {
+    verifiedId = verificationId;
+    verifiedCode = code;
+  }
+
+  @override
+  Future<SignupStart> resendSignup(String verificationId) async {
+    resends += 1;
+    return const SignupStart(
+      verificationId: 'verification-1',
+      message: 'بعتنالك كود جديد على new-owner@example.com.',
+      sandbox: true,
+    );
+  }
+}
+
 class _RecordingOnboarding extends MockOnboardingRepository {
   String? planCode;
   String? billingCycle;
@@ -158,6 +209,7 @@ void main() {
     Widget screen, {
     ApiBillingRepository? billing,
     _RecordingOnboarding? onboarding,
+    _FakeSignup? signup,
   }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -188,6 +240,9 @@ void main() {
             getPipeline: const GetPipeline(MockLeadsRepository()),
             getSetupOptions: const GetSetupOptions(MockOnboardingRepository()),
             completeOnboarding: CompleteOnboarding(onboarding ?? _RecordingOnboarding()),
+            startSignup: StartSignup(signup ?? _FakeSignup()),
+            verifySignup: VerifySignup(signup ?? _FakeSignup()),
+            resendSignup: ResendSignup(signup ?? _FakeSignup()),
             getPlans: GetPlans(billingRepository),
             getEmployeeProfile: const GetEmployeeProfile(MockStaffRepository()),
             getTodayWork: const GetTodayWork(MockTodayRepository()),
@@ -228,11 +283,11 @@ void main() {
   }
 
   testWidgets('the plan step starts on the trial', (WidgetTester tester) async {
-    final _RecordingOnboarding onboarding = _RecordingOnboarding();
+    final _FakeSignup signup = _FakeSignup();
     await pump(
       tester,
       const PlansScreen(draft: _draft, options: _options),
-      onboarding: onboarding,
+      signup: signup,
     );
     await tester.pumpAndSettle();
 
@@ -244,14 +299,23 @@ void main() {
 
     await tester.tap(find.byType(AppPrimaryButton));
     await tester.pumpAndSettle();
-    expect(onboarding.calls, 1);
-    expect(onboarding.planCode, 'trial');
-    expect(onboarding.billingCycle, 'monthly');
+
+    // The summary asks for a code; nothing is created before that code comes back.
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+    expect(signup.startedFor, 'new-owner@example.com');
+
+    await tester.enterText(find.byType(TextField).first, '123456');
+    await tester.tap(find.byType(AppPrimaryButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(signup.verifiedId, 'verification-1');
+    expect(signup.verifiedCode, '123456');
   });
 
-  testWidgets('a paid plan and the yearly switch reach the register call',
+  testWidgets('a paid plan and the yearly switch reach the signup call',
       (WidgetTester tester) async {
-    final _RecordingOnboarding onboarding = _RecordingOnboarding();
+    final _FakeSignup signup = _FakeSignup();
     // The paid plan is shown first so the tap lands on a card that is on screen.
     await pump(
       tester,
@@ -262,7 +326,7 @@ void main() {
           _FakeBilling.catalogue[0],
         ],
       ),
-      onboarding: onboarding,
+      signup: signup,
     );
     await tester.pumpAndSettle();
 
@@ -277,8 +341,9 @@ void main() {
     await tester.tap(find.byType(AppPrimaryButton));
     await tester.pumpAndSettle();
 
-    expect(onboarding.planCode, 'growth');
-    expect(onboarding.billingCycle, 'yearly');
+    expect(signup.startedDraft?.planCode, 'growth');
+    expect(signup.startedDraft?.billingCycle, 'yearly');
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
   });
 
   testWidgets('a catalogue that cannot be read says so and does not move on',
@@ -335,6 +400,47 @@ void main() {
 
   testWidgets('screenshot: assignment step', (WidgetTester tester) async {
     await shot(tester, const AssignmentScreen(draft: _draft, options: _options), '07-assignment');
+  });
+
+  testWidgets('the verify step refuses a short code and asks for a new one later',
+      (WidgetTester tester) async {
+    final _FakeSignup signup = _FakeSignup();
+    await pump(
+      tester,
+      const VerifyEmailScreen(draft: _draft, verificationId: 'verification-1'),
+      signup: signup,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, '12');
+    await tester.tap(find.byType(AppPrimaryButton));
+    await tester.pumpAndSettle();
+    expect(find.text('الكود ٦ أرقام.'), findsOneWidget);
+    expect(signup.verifiedCode, isNull);
+
+    expect(find.textContaining('ابعته تاني بعد'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 61));
+    expect(find.text('ابعته تاني'), findsOneWidget);
+    await tester.tap(find.text('ابعته تاني'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(signup.resends, 1);
+  });
+
+  testWidgets('screenshot: verify email step', (WidgetTester tester) async {
+    await pump(
+      tester,
+      const VerifyEmailScreen(
+        draft: _draft,
+        verificationId: 'verification-1',
+        sandbox: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/signup/11-verify-email.png'),
+    );
   });
 
   testWidgets('screenshot: plans step', (WidgetTester tester) async {

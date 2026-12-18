@@ -60,7 +60,7 @@ export class MailService {
         return {
           sent: false,
           error: body.message ?? `HTTP ${response.status}`,
-          recipientNotAllowed: response.status === 403,
+          recipientNotAllowed: response.status === 403 || response.status === 422,
         };
       }
       this.logger.log(`[mail:sent] to=${message.to} id=${body.id ?? 'unknown'}`);

@@ -96,6 +96,24 @@ model PasswordResetCode {
   @@map("password_reset_codes")
 }
 
+/// A signup waiting for its emailed code. The account is created only when the
+/// code comes back; until then the form lives here, with the password already
+/// hashed and never in the clear.
+model SignupVerification {
+  id          String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  email       String
+  codeHash    String    @map("code_hash")
+  payload     Json
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt  DateTime? @map("consumed_at") @db.Timestamptz(6)
+  attempts    Int       @default(0) @db.SmallInt
+  requestedIp String?   @map("requested_ip")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([email, createdAt])
+  @@map("signup_verifications")
+}
+
 model Role {
   id           String   @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
   tenantId     String   @map("tenant_id") @db.Uuid

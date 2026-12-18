@@ -1,5 +1,10 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sakna_crm/core/theme/app_palette.dart';
+import 'package:sakna_crm/core/theme/app_theme.dart';
 
 import 'mockups/auth_directions_mockup.dart';
 import 'support/load_fonts.dart';
@@ -19,6 +24,14 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(AppPalette.sky),
+        locale: const Locale('ar'),
+        supportedLocales: const <Locale>[Locale('ar')],
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         home: MediaQuery(
           data: const MediaQueryData(
             size: Size(390, 844),

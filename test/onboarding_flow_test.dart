@@ -30,7 +30,13 @@ import 'package:sakna_crm/features/leads/data/mock_leads_repository.dart';
 import 'package:sakna_crm/features/leads/domain/usecases/get_lead_profile.dart';
 import 'package:sakna_crm/features/leads/domain/usecases/get_leads.dart';
 import 'package:sakna_crm/features/leads/domain/usecases/get_pipeline.dart';
+import 'package:sakna_crm/features/onboarding/data/api_onboarding_repository.dart';
 import 'package:sakna_crm/features/onboarding/data/mock_onboarding_repository.dart';
+import 'package:sakna_crm/features/onboarding/domain/signup_start.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/resend_signup.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/start_signup.dart';
+import 'package:sakna_crm/features/onboarding/domain/usecases/verify_signup.dart';
+import 'package:sakna_crm/features/onboarding/presentation/verify_email_screen.dart';
 import 'package:sakna_crm/features/onboarding/domain/onboarding_draft.dart';
 import 'package:sakna_crm/features/onboarding/domain/onboarding_repository.dart';
 import 'package:sakna_crm/features/onboarding/domain/setup_options.dart';
@@ -53,6 +59,44 @@ import 'support/load_fonts.dart';
 
 /// The signup flow: a company only exists once the server says so, and the
 /// workspace never opens before that. `flutter test test/onboarding_flow_test.dart`
+
+/// Stands in for the signup-code endpoints: the form goes up, the code comes back.
+class _FakeStartSignup extends ApiOnboardingRepository {
+  _FakeStartSignup({this.failure}) : super(client: ApiClient(baseUrl: ''));
+
+  final Object? failure;
+  int calls = 0;
+  OnboardingDraft? lastDraft;
+  String? verifiedCode;
+
+  @override
+  Future<SignupStart> startSignup(OnboardingDraft draft) async {
+    calls += 1;
+    lastDraft = draft;
+    if (failure != null) throw failure!;
+    return const SignupStart(
+      verificationId: 'verification-1',
+      message: 'بعتنالك كود من ٦ أرقام على new-owner@example.com.',
+      sandbox: false,
+    );
+  }
+
+  @override
+  Future<void> verifySignup({
+    required String verificationId,
+    required String code,
+  }) async {
+    verifiedCode = code;
+  }
+
+  @override
+  Future<SignupStart> resendSignup(String verificationId) async =>
+      const SignupStart(
+        verificationId: 'verification-1',
+        message: 'بعتنالك كود جديد.',
+        sandbox: false,
+      );
+}
 
 class _FakeOnboarding implements OnboardingRepository {
   _FakeOnboarding({this.failure});
@@ -86,7 +130,12 @@ const OnboardingDraft _draft = OnboardingDraft(
 void main() {
   setUpAll(loadAppFonts);
 
-  Future<void> pump(WidgetTester tester, OnboardingRepository repository, Widget screen) async {
+  Future<void> pump(
+    WidgetTester tester,
+    OnboardingRepository repository,
+    Widget screen, {
+    _FakeStartSignup? signup,
+  }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -121,6 +170,9 @@ void main() {
             getPipeline: const GetPipeline(leads),
             getSetupOptions: GetSetupOptions(repository),
             completeOnboarding: CompleteOnboarding(repository),
+            startSignup: StartSignup(signup ?? _FakeStartSignup()),
+            verifySignup: VerifySignup(signup ?? _FakeStartSignup()),
+            resendSignup: ResendSignup(signup ?? _FakeStartSignup()),
             getEmployeeProfile: const GetEmployeeProfile(staff),
             getTodayWork: const GetTodayWork(today),
             getAgenda: const GetAgenda(agenda),
@@ -156,20 +208,25 @@ void main() {
     lateReplyTargets: <String>[],
   );
 
-  testWidgets('a failed register keeps the person on the last step', (WidgetTester tester) async {
-    final _FakeOnboarding repository = _FakeOnboarding(
+  testWidgets('a failed signup keeps the person on the last step', (WidgetTester tester) async {
+    final _FakeStartSignup signup = _FakeStartSignup(
       failure: ApiException(
         statusCode: 409,
         code: 'CONFLICT',
         message: 'هذا البريد مسجل بالفعل. سجّل الدخول أو استخدم بريداً آخر.',
       ),
     );
-    await pump(tester, repository, const ReadyScreen(draft: _draft, options: options));
+    await pump(
+      tester,
+      _FakeOnboarding(),
+      const ReadyScreen(draft: _draft, options: options),
+      signup: signup,
+    );
 
     await tester.tap(find.byType(AppPrimaryButton));
     await tester.pumpAndSettle();
 
-    expect(repository.calls, 1);
+    expect(signup.calls, 1);
     expect(find.byType(HomeScreen), findsNothing);
     expect(find.byType(LoginScreen), findsNothing);
     expect(find.byType(ReadyScreen), findsOneWidget);
@@ -177,10 +234,15 @@ void main() {
   });
 
   testWidgets('a network failure also keeps the person on the last step', (WidgetTester tester) async {
-    final _FakeOnboarding repository = _FakeOnboarding(
+    final _FakeStartSignup signup = _FakeStartSignup(
       failure: const ApiUnreachable('تعذر الوصول للسيرفر. راجع الاتصال وحاول تاني.'),
     );
-    await pump(tester, repository, const ReadyScreen(draft: _draft, options: options));
+    await pump(
+      tester,
+      _FakeOnboarding(),
+      const ReadyScreen(draft: _draft, options: options),
+      signup: signup,
+    );
 
     await tester.tap(find.byType(AppPrimaryButton));
     await tester.pumpAndSettle();
@@ -189,17 +251,31 @@ void main() {
     expect(find.text('تعذر الوصول للسيرفر. راجع الاتصال وحاول تاني.'), findsOneWidget);
   });
 
-  testWidgets('a successful register opens the sign-in screen, not the workspace',
+  testWidgets('the summary asks for the mailed code, and the code opens sign-in',
       (WidgetTester tester) async {
-    final _FakeOnboarding repository = _FakeOnboarding();
-    await pump(tester, repository, const ReadyScreen(draft: _draft, options: options));
+    final _FakeStartSignup signup = _FakeStartSignup();
+    await pump(
+      tester,
+      _FakeOnboarding(),
+      const ReadyScreen(draft: _draft, options: options),
+      signup: signup,
+    );
 
     await tester.tap(find.byType(AppPrimaryButton));
     await tester.pumpAndSettle();
 
-    expect(repository.calls, 1);
-    expect(repository.lastDraft!.workEmail, 'new-owner@example.com');
-    expect(repository.lastDraft!.companyName, 'شركة النخبة');
+    expect(signup.calls, 1);
+    expect(signup.lastDraft!.workEmail, 'new-owner@example.com');
+    expect(signup.lastDraft!.companyName, 'شركة النخبة');
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
+
+    await tester.enterText(find.byType(TextField).first, '123456');
+    await tester.tap(find.byType(AppPrimaryButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(signup.verifiedCode, '123456');
     expect(find.byType(LoginScreen), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
   });

@@ -13,6 +13,9 @@ import '../../auth/presentation/login_screen.dart';
 import '../domain/onboarding_draft.dart';
 import '../domain/setup_options.dart';
 import 'onboarding_labels.dart';
+import 'verify_email_screen.dart';
+import '../domain/signup_start.dart';
+import '../domain/usecases/start_signup.dart';
 import 'widgets/setup_summary_card.dart';
 
 /// Setup step 7 of 7: review and create the company.
@@ -112,8 +115,26 @@ class _ReadyScreenState extends State<ReadyScreen> {
       _error = null;
     });
 
+    final StartSignup? startSignup = AppScope.of(context).startSignup;
+    if (startSignup == null) {
+      await _openLogin();
+      return;
+    }
+
     try {
-      await AppScope.of(context).completeOnboarding(draft);
+      final SignupStart started = await startSignup(draft);
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => VerifyEmailScreen(
+            draft: draft,
+            verificationId: started.verificationId,
+            sandbox: started.sandbox,
+          ),
+        ),
+      );
+      return;
     } on ApiException catch (error) {
       if (!mounted) return;
       setState(() {
@@ -130,6 +151,10 @@ class _ReadyScreenState extends State<ReadyScreen> {
       return;
     }
 
+    await _openLogin();
+  }
+
+  Future<void> _openLogin() async {
     if (!mounted) return;
     setState(() => _submitting = false);
     await Navigator.of(context).pushAndRemoveUntil(

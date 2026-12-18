@@ -20,6 +20,9 @@ import '../../features/leads/domain/usecases/get_pipeline.dart';
 import '../../features/onboarding/domain/usecases/complete_onboarding.dart';
 import '../../features/onboarding/domain/usecases/get_plans.dart';
 import '../../features/onboarding/domain/usecases/get_setup_options.dart';
+import '../../features/onboarding/domain/usecases/resend_signup.dart';
+import '../../features/onboarding/domain/usecases/start_signup.dart';
+import '../../features/onboarding/domain/usecases/verify_signup.dart';
 import '../../features/staff/domain/usecases/get_employee_profile.dart';
 import '../../features/today/domain/usecases/get_today_work.dart';
 
@@ -51,6 +54,9 @@ class AppDependencies {
     this.resetPassword,
     this.getBillingOverview,
     this.requestPlan,
+    this.startSignup,
+    this.verifySignup,
+    this.resendSignup,
   });
 
   final GetHomeOverview getHomeOverview;
@@ -80,6 +86,11 @@ class AppDependencies {
   /// The settings billing screen: the company's subscription and plan requests.
   final GetBillingOverview? getBillingOverview;
   final RequestPlan? requestPlan;
+
+  /// Signup with an emailed confirmation code.
+  final StartSignup? startSignup;
+  final VerifySignup? verifySignup;
+  final ResendSignup? resendSignup;
 }
 
 /// Provides the use cases and the active session down the widget tree.

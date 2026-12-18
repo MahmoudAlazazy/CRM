@@ -37,6 +37,23 @@ abstract final class AppStrings {
   static const String forgotDeliveryFailed =
       'الإرسال مش شغال دلوقتي. جرّب تاني بعد شوية أو كلّم الدعم.';
   static const String forgotUnavailable = 'الخدمة مش متاحة في النسخة دي.';
+  // Signup email confirmation.
+  static const String verifyEyebrow = 'تأكيد البريد';
+  static const String verifyTitle = 'أكد بريدك';
+  static const String verifySubtitle = 'بعتنالك كود من ٦ أرقام على بريدك.';
+  static const String verifySentTo = 'الكود اتبعت على';
+  static const String verifyCodeLabel = 'كود التأكيد';
+  static const String verifyHint =
+      'الكود صالح ١٠ دقايق ولمرة واحدة. الحساب مش هيتعمل غير لما يتأكد.';
+  static const String verifyAction = 'تأكيد وإنشاء الحساب';
+  static const String verifyCodeInvalid = 'الكود ٦ أرقام.';
+  static const String verifyResend = 'ابعته تاني';
+  static String verifyResendIn(int seconds) =>
+      'ابعته تاني بعد ${ArabicDigits.of(seconds)} ثانية';
+  static const String verifyUnavailable = 'التأكيد مش متاح في النسخة دي.';
+  static const String verifySandboxNote =
+      'الإرسال التجريبي بيوصل لبريد صاحب الحساب بس لحد ما نفعّل الدومين.';
+
   static const String resetEyebrow = 'استعادة الحساب';
   static const String resetTitle = 'كود التحقق';
   static const String resetSubtitle = 'الكود صالح ٣٠ دقيقة ولمرة واحدة.';

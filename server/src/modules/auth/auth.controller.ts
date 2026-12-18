@@ -1,7 +1,16 @@
 import { Body, Controller, Get, Headers, HttpCode, Ip, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
-import { AcceptInvitationDto, ForgotPasswordDto, LoginDto, RefreshDto, RegisterDto, ResetPasswordDto } from './dto/auth.dto';
+import {
+  AcceptInvitationDto,
+  ForgotPasswordDto,
+  LoginDto,
+  RefreshDto,
+  RegisterDto,
+  ResendSignupDto,
+  ResetPasswordDto,
+  VerifySignupDto,
+} from './dto/auth.dto';
 import { Public } from '../../common/decorators/public.decorator';
 import { AuthenticatedOnly } from '../../common/decorators/authenticated-only.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
@@ -29,6 +38,33 @@ export class AuthController {
   @ApiOperation({ summary: 'تسجيل شركة جديدة وحساب صاحبها (تجربة ٣٠ يوم)' })
   register(@Body() dto: RegisterDto) {
     return this.auth.register(dto);
+  }
+
+  @Public()
+  @RateLimit({ limit: 5, windowSeconds: 300, perEmail: true })
+  @Post('register/start')
+  @HttpCode(201)
+  @ApiOperation({ summary: 'بدء تسجيل: يبعت كود تأكيد على البريد قبل إنشاء أي حساب' })
+  startSignup(@Body() dto: RegisterDto, @Ip() ip: string) {
+    return this.auth.startSignup(dto, ip);
+  }
+
+  @Public()
+  @RateLimit({ limit: 10, windowSeconds: 300 })
+  @Post('register/verify')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'تأكيد البريد بالكود وإنشاء الشركة والحساب' })
+  verifySignup(@Body() dto: VerifySignupDto) {
+    return this.auth.verifySignup(dto);
+  }
+
+  @Public()
+  @RateLimit({ limit: 5, windowSeconds: 300 })
+  @Post('register/resend')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'إعادة إرسال كود تأكيد التسجيل' })
+  resendSignup(@Body() dto: ResendSignupDto) {
+    return this.auth.resendSignup(dto);
   }
 
   @Public()

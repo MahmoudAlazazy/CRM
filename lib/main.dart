@@ -36,6 +36,9 @@ import 'features/settings/domain/usecases/get_billing_overview.dart';
 import 'features/settings/domain/usecases/request_plan.dart';
 import 'features/onboarding/domain/usecases/complete_onboarding.dart';
 import 'features/onboarding/domain/usecases/get_setup_options.dart';
+import 'features/onboarding/domain/usecases/resend_signup.dart';
+import 'features/onboarding/domain/usecases/start_signup.dart';
+import 'features/onboarding/domain/usecases/verify_signup.dart';
 import 'features/projects/data/mock_projects_repository.dart';
 import 'features/projects/domain/usecases/get_projects.dart';
 import 'features/projects/domain/usecases/get_unit_matches.dart';
@@ -111,6 +114,9 @@ Future<void> main() async {
           getPipeline: GetPipeline(leadsRepository),
           getSetupOptions: GetSetupOptions(onboardingRepository),
           completeOnboarding: CompleteOnboarding(onboardingRepository),
+          startSignup: StartSignup(onboardingRepository),
+          verifySignup: VerifySignup(onboardingRepository),
+          resendSignup: ResendSignup(onboardingRepository),
           getEmployeeProfile: const GetEmployeeProfile(staffRepository),
           getTodayWork: const GetTodayWork(todayRepository),
           getAgenda: const GetAgenda(agendaRepository),

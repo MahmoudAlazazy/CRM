@@ -108,6 +108,25 @@ export class ResetPasswordDto {
   newPassword: string;
 }
 
+export class StartSignupDto extends RegisterDto {}
+
+export class VerifySignupDto {
+  @ApiProperty()
+  @IsUUID()
+  verificationId: string;
+
+  @ApiProperty({ example: '482915', minLength: 6, maxLength: 6 })
+  @Transform(({ value }) => (typeof value === 'string' ? value.replace(/\s/g, '') : value))
+  @Matches(/^[0-9]{6}$/, { message: 'code' })
+  code: string;
+}
+
+export class ResendSignupDto {
+  @ApiProperty()
+  @IsUUID()
+  verificationId: string;
+}
+
 export class RefreshDto {
   @ApiProperty()
   @IsString()

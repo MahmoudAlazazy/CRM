@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '@prisma/client';
 import { createHash, randomBytes, randomInt, randomUUID } from 'crypto';
+import { Prisma } from '@prisma/client';
 import { env } from '../../config/env';
 import { AppError, ErrorCode } from '../../common/errors/app-error';
 import { AuthContext } from '../../common/types/auth-context';
@@ -9,7 +10,15 @@ import { TenantService } from '../../common/tenant/tenant.service';
 import { AuditService } from '../audit/audit.service';
 import { PasswordService } from './password.service';
 import { IssuedTokens, TokenService } from './token.service';
-import { AcceptInvitationDto, ForgotPasswordDto, LoginDto, RegisterDto, ResetPasswordDto } from './dto/auth.dto';
+import {
+  AcceptInvitationDto,
+  ForgotPasswordDto,
+  LoginDto,
+  RegisterDto,
+  ResendSignupDto,
+  ResetPasswordDto,
+  VerifySignupDto,
+} from './dto/auth.dto';
 import { MailService } from '../../common/mail/mail.service';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
@@ -36,14 +45,22 @@ export class AuthService {
    */
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
+    await this.assertEmailFree(email);
+    const passwordHash = await this.passwords.hash(dto.password);
+    return this.createAccount(dto, email, passwordHash);
+  }
+
+  private async assertEmailFree(email: string): Promise<void> {
     const taken = await this.prisma.user.findUnique({ where: { email }, select: { id: true } });
     if (taken) {
       throw AppError.conflict('هذا البريد مسجل بالفعل. سجّل الدخول أو استخدم بريداً آخر.', [
         { field: 'email', code: 'taken' },
       ]);
     }
+  }
 
-    const passwordHash = await this.passwords.hash(dto.password);
+  /** The whole company, owner, roles, pipeline and trial — in one transaction. */
+  private async createAccount(dto: RegisterDto, email: string, passwordHash: string) {
     const permissions = await this.prisma.permission.findMany({ select: { id: true, key: true } });
     const permissionByKey = new Map(permissions.map((row) => [row.key, row.id]));
     const timezone = dto.timezone?.trim() || 'Africa/Cairo';
@@ -450,6 +467,169 @@ export class AuthService {
 
   private resetCodeHash(userId: string, code: string): string {
     return createHash('sha256').update(`${userId}:${code}`).digest('hex');
+  }
+
+  /**
+   * Signup step one: keep the form server-side and mail a six-digit code.
+   * Nothing is created yet — no company, no user — so an abandoned form leaves
+   * no account behind, and an existing address is refused before any mail goes out.
+   */
+  async startSignup(dto: RegisterDto, ipAddress?: string) {
+    const email = dto.email.trim().toLowerCase();
+    await this.assertEmailFree(email);
+
+    const passwordHash = await this.passwords.hash(dto.password);
+    const payload = {
+      ownerName: dto.ownerName.trim(),
+      email,
+      phone: dto.phone?.trim() ?? null,
+      companyName: dto.companyName.trim(),
+      city: dto.city?.trim() ?? null,
+      timezone: dto.timezone?.trim() ?? null,
+      planCode: dto.planCode?.trim() ?? null,
+      billingCycle: dto.billingCycle ?? 'monthly',
+      passwordHash,
+    };
+
+    const { id, code, expiresAt } = await this.mintSignupCode(email, payload, ipAddress);
+    const delivery = await this.mail.send(this.signupMail(email, dto.ownerName.trim(), code));
+
+    return {
+      verificationId: id,
+      email,
+      expiresInMinutes: env.signupCodeTtlMinutes,
+      message: `بعتنالك كود من ٦ أرقام على ${email}. اكتبه عشان نكمّل إنشاء الحساب.`,
+      delivery: delivery.sent ? 'sent' : env.mailSandboxMode ? 'sandbox' : 'failed',
+    };
+  }
+
+  /** Signup step two: the code creates the company. No session is issued. */
+  async verifySignup(dto: VerifySignupDto) {
+    const record = await this.prisma.signupVerification.findUnique({ where: { id: dto.verificationId } });
+    const invalid = AppError.validation(
+      [{ field: 'code', code: 'invalid' }],
+      'الكود غلط أو انتهت صلاحيته. اطلب كود جديد.',
+    );
+    if (!record || record.consumedAt) throw invalid;
+    if (record.expiresAt.getTime() <= Date.now()) throw invalid;
+    if (record.attempts >= env.signupMaxAttempts) {
+      throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
+    }
+    if (this.signupCodeHash(record.email, dto.code.trim()) !== record.codeHash) {
+      await this.prisma.signupVerification.update({
+        where: { id: record.id },
+        data: { attempts: { increment: 1 } },
+      });
+      throw invalid;
+    }
+
+    const payload = record.payload as {
+      ownerName: string;
+      email: string;
+      phone: string | null;
+      companyName: string;
+      city: string | null;
+      timezone: string | null;
+      planCode: string | null;
+      billingCycle: string;
+      passwordHash: string;
+    };
+
+    await this.assertEmailFree(record.email);
+
+    const created = await this.createAccount(
+      {
+        ownerName: payload.ownerName,
+        email: payload.email,
+        phone: payload.phone ?? undefined,
+        companyName: payload.companyName,
+        city: payload.city ?? undefined,
+        timezone: payload.timezone ?? undefined,
+        planCode: payload.planCode ?? undefined,
+        billingCycle: payload.billingCycle,
+      } as RegisterDto,
+      payload.email,
+      payload.passwordHash,
+    );
+
+    await this.prisma.signupVerification.update({
+      where: { id: record.id },
+      data: { consumedAt: new Date() },
+    });
+
+    return {
+      ...created,
+      message: 'تم تأكيد بريدك وإنشاء الحساب. ادخل بكلمة المرور اللي اخترتها.',
+    };
+  }
+
+  /** A fresh code for the same pending signup; the previous one stops working. */
+  async resendSignup(dto: ResendSignupDto) {
+    const record = await this.prisma.signupVerification.findUnique({ where: { id: dto.verificationId } });
+    if (!record || record.consumedAt) {
+      throw AppError.validation([{ field: 'verificationId', code: 'invalid' }], 'ابدأ التسجيل من الأول.');
+    }
+    await this.assertEmailFree(record.email);
+    const payload = record.payload as Record<string, unknown>;
+    const ownerName = `${payload.ownerName ?? ''}`;
+
+    const { code } = await this.mintSignupCode(record.email, payload, record.requestedIp ?? undefined);
+    const delivery = await this.mail.send(this.signupMail(record.email, ownerName, code));
+
+    return {
+      verificationId: record.id,
+      email: record.email,
+      expiresInMinutes: env.signupCodeTtlMinutes,
+      message: `بعتنالك كود جديد على ${record.email}.`,
+      delivery: delivery.sent ? 'sent' : env.mailSandboxMode ? 'sandbox' : 'failed',
+    };
+  }
+
+  private async mintSignupCode(
+    email: string,
+    payload: Record<string, unknown>,
+    ipAddress?: string,
+  ): Promise<{ id: string; code: string; expiresAt: Date }> {
+    const code = randomInt(0, 1_000_000).toString().padStart(6, '0');
+    const expiresAt = new Date(Date.now() + env.signupCodeTtlMinutes * 60 * 1000);
+    await this.prisma.signupVerification.updateMany({
+      where: { email, consumedAt: null },
+      data: { consumedAt: new Date() },
+    });
+    const created = await this.prisma.signupVerification.create({
+      data: {
+        email,
+        codeHash: this.signupCodeHash(email, code),
+        payload: payload as Prisma.InputJsonValue,
+        expiresAt,
+        requestedIp: ipAddress ?? null,
+      },
+    });
+    return { id: created.id, code, expiresAt };
+  }
+
+  private signupCodeHash(email: string, code: string): string {
+    return createHash('sha256').update(`${email}:${code}`).digest('hex');
+  }
+
+  private signupMail(email: string, ownerName: string, code: string) {
+    return {
+      to: email,
+      subject: 'كود تأكيد بريدك - سكنى CRM',
+      text:
+        `أهلاً ${ownerName},\n\n` +
+        `كود تأكيد البريد: ${code}\n` +
+        `الكود صالح ${env.signupCodeTtlMinutes} دقيقة ولمرة واحدة.\n` +
+        'لو مش إنت اللي بتسجّل، تجاهل الرسالة ومش هيتعمل أي حساب.',
+      html:
+        '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
+        '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
+        '<h2 style="margin:0 0 8px;color:#0E2A44">أكّد بريدك</h2>' +
+        `<p style="margin:0 0 24px;color:#4A6072">أهلاً ${ownerName}، استخدم الكود ده عشان نكمّل إنشاء حساب شركتك.</p>` +
+        `<div style="font-size:34px;letter-spacing:10px;font-weight:700;color:#1D6FA5;background:#EAF3FA;border-radius:12px;padding:18px;text-align:center">${code}</div>` +
+        `<p style="margin:24px 0 0;color:#4A6072">الكود صالح ${env.signupCodeTtlMinutes} دقيقة. لو مش إنت اللي بتسجّل، تجاهل الرسالة.</p>` +
+        '</div></div>',
+    };
   }
 
   async logout(ctx: AuthContext): Promise<{ loggedOut: true }> {

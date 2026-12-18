@@ -33,6 +33,8 @@ export const env = {
   appPublicUrl: process.env.APP_PUBLIC_URL ?? 'https://sakna.app',
   passwordResetTtlMinutes: int('PASSWORD_RESET_TTL_MINUTES', 30),
   passwordResetMaxAttempts: int('PASSWORD_RESET_MAX_ATTEMPTS', 5),
+  signupCodeTtlMinutes: int('SIGNUP_CODE_TTL_MINUTES', 10),
+  signupMaxAttempts: int('SIGNUP_MAX_ATTEMPTS', 5),
 };
 
 export function assertEnvironment(): void {
