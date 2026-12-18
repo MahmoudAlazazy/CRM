@@ -9,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
 import 'widgets/report_shell.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: تقرير المراحل — how far customers get, and where they stop.
 class ReportFunnelScreen extends StatelessWidget {
@@ -91,7 +92,7 @@ class ReportFunnelScreen extends StatelessWidget {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
-                                value: _stages[i].$2 / _stages[0].$2,
+                                value: safeRatio(_stages[i].$2, _stages[0].$2),
                                 minHeight: 7,
                                 backgroundColor: AppColors.progressTrack,
                                 valueColor: AlwaysStoppedAnimation<Color>(

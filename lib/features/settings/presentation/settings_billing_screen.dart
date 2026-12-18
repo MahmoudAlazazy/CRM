@@ -20,6 +20,7 @@ import '../../../core/widgets/plan_card.dart';
 import '../domain/billing_overview.dart';
 import '../domain/usecases/get_billing_overview.dart';
 import '../domain/usecases/request_plan.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: الاشتراك — the current plan, the renewal and this month's usage.
 ///
@@ -296,7 +297,7 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),
                     child: LinearProgressIndicator(
-                      value: overview.usage[i].ratio,
+                      value: safeShare(overview.usage[i].ratio),
                       minHeight: 6,
                       backgroundColor: AppColors.progressTrack,
                       valueColor: AlwaysStoppedAnimation<Color>(

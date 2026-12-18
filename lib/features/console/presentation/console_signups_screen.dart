@@ -12,6 +12,7 @@ import '../../../core/widgets/app_card.dart';
 import '../data/api_console_repository.dart';
 import '../../../core/widgets/app_info_panel.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: التسجيلات — where new companies stop on the way to paying.
 class ConsoleSignupsScreen extends StatefulWidget {
@@ -131,7 +132,7 @@ class _ConsoleSignupsScreenState extends State<ConsoleSignupsScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
-                                value: _steps[i].$2 / _steps[0].$2,
+                                value: safeRatio(_steps[i].$2, _steps[0].$2),
                                 minHeight: 8,
                                 backgroundColor: AppColors.progressTrack,
                                 valueColor: AlwaysStoppedAnimation<Color>(

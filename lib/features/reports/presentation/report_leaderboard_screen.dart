@@ -9,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
 import 'widgets/report_shell.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: تقرير الترتيب — the month's points table.
 class ReportLeaderboardScreen extends StatelessWidget {
@@ -125,7 +126,7 @@ class ReportLeaderboardScreen extends StatelessWidget {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
-                                value: _people[i].$2 / _people[0].$2,
+                                value: safeRatio(_people[i].$2, _people[0].$2),
                                 minHeight: 6,
                                 backgroundColor: AppColors.progressTrack,
                                 valueColor: AlwaysStoppedAnimation<Color>(

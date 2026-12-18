@@ -14,6 +14,7 @@ import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page_hero.dart';
 import '../domain/project.dart';
 import 'units_screen.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: المشاريع — every project the company sells.
 class ProjectsScreen extends StatefulWidget {
@@ -226,7 +227,7 @@ class _ProjectCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: LinearProgressIndicator(
-                  value: project.soldShare,
+                  value: safeShare(project.soldShare),
                   minHeight: AppSpacing.progressBarHeight,
                   backgroundColor: AppColors.progressTrack,
                   valueColor: AlwaysStoppedAnimation<Color>(

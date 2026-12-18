@@ -9,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
 import 'widgets/report_shell.dart';
+import '../../../core/widgets/safe_ratio.dart';
 
 /// Guide screen: تقرير أسباب الخسارة — why customers are lost.
 class ReportLossScreen extends StatelessWidget {
@@ -97,7 +98,7 @@ class ReportLossScreen extends StatelessWidget {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
-                                value: _reasons[i].$2 / _reasons[0].$2,
+                                value: safeRatio(_reasons[i].$2, _reasons[0].$2),
                                 minHeight: 7,
                                 backgroundColor: AppColors.progressTrack,
                                 valueColor: AlwaysStoppedAnimation<Color>(
