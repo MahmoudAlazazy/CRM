@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import '../../../core/api/api_client.dart';
+import '../../onboarding/data/pending_company_extras.dart';
 import '../../../core/storage/token_store.dart';
 import '../domain/app_role.dart';
 import '../domain/demo_account.dart';
@@ -65,6 +68,8 @@ class ApiSessionRepository implements SessionRepository {
       final Map<String, dynamic> data = response.asObject;
       await _persist(data);
       _session = _toSession(data);
+      // What the owner set during signup follows the first sign-in to the server.
+      unawaited(PendingCompanyExtras.pushPending(_client));
       return _session;
     } on ApiException catch (error) {
       if (error.isUnauthorized) return null;

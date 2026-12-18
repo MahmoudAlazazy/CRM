@@ -27,6 +27,20 @@ export class FilesController {
     return this.files.uploadImage(ctx, dto);
   }
 
+  @Post('logo')
+  @RequirePermissions('settings.manage')
+  @ApiOperation({ summary: 'رفع شعار الشركة وربطه بالشركة' })
+  async uploadLogo(@CurrentUser() ctx: AuthContext, @Body() dto: UploadImageDto) {
+    return this.files.uploadLogo(ctx, dto);
+  }
+
+  @Get('logo')
+  @RequirePermissions('settings.manage')
+  @ApiOperation({ summary: 'شعار الشركة الحالي' })
+  logo(@CurrentUser() ctx: AuthContext) {
+    return this.files.currentLogo(ctx);
+  }
+
   @Get(':id')
   @RequirePermissions('settings.manage')
   @ApiOperation({ summary: 'قراءة صورة مرفوعة' })

@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
+import '../data/pending_company_extras.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/strings/app_strings.dart';
@@ -113,6 +114,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
       return;
     }
     setState(() => _logo = bytes);
+    await PendingCompanyExtras.saveLogo(bytes);
   }
 
   @override
@@ -141,7 +143,10 @@ class _CompanyScreenState extends State<CompanyScreen> {
           teamSize: _teamSize,
           onPickTimezone: _pickTimezone,
           onPickTeamSize: _pickTeamSize,
-          onAddBranch: () => setState(() => _branches += 1),
+          onAddBranch: () {
+            setState(() => _branches += 1);
+            PendingCompanyExtras.saveBranches(_branches);
+          },
         ),
         CompanyScheduleCard(fromController: _from, toController: _to),
       ],

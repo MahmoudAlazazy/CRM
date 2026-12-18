@@ -64,6 +64,33 @@ export class FilesService {
     });
   }
 
+  /** Uploads the picture and records its id on the company, so every screen
+   * reads the same logo from the tenant record. */
+  async uploadLogo(ctx: AuthContext, input: UploadImageInput) {
+    const file = await this.uploadImage(ctx, { ...input, entityType: 'tenant_logo' });
+    await this.tenant.run(ctx.tenantId, async (tx) => {
+      const tenant = await tx.tenant.findUnique({ where: { id: ctx.tenantId } });
+      const settings = (tenant?.settings ?? {}) as Record<string, unknown>;
+      await tx.tenant.update({
+        where: { id: ctx.tenantId },
+        data: { settings: { ...settings, logoFileId: file.id } },
+      });
+    });
+    return file;
+  }
+
+  async currentLogo(ctx: AuthContext) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const tenant = await tx.tenant.findUnique({ where: { id: ctx.tenantId } });
+      const settings = (tenant?.settings ?? {}) as Record<string, unknown>;
+      const id = settings.logoFileId;
+      if (typeof id !== 'string') {
+        return { logo: null };
+      }
+      return { logo: { id, url: `/api/v1/files/${id}` } };
+    });
+  }
+
   async read(ctx: AuthContext, id: string) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const file = await tx.fileObject.findFirst({
