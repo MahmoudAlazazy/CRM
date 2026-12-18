@@ -6,9 +6,10 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/plan_option.dart';
 
-/// The approved plan card: a tall white card, the name on white above a sky
-/// blob with a wavy bottom and a darker layer under it, the features centred,
-/// and a gold bar with dark ends that runs past the card's sides.
+/// The approved plan card: a tall white card, the name on white above a
+/// full-width sky blob whose wavy bottom is the only thing meeting the card's
+/// sides, the features centred, and a gold bar with darker ends that runs past
+/// the card's sides.
 class PlanWaveCard extends StatelessWidget {
   const PlanWaveCard({
     required this.plan,
@@ -23,189 +24,229 @@ class PlanWaveCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// Proportions taken from the approved reference card.
+  static const double _blobTop = 0.128;
+  static const double _blobBottom = 0.43;
+  static const double _featuresTop = 0.46;
+  static const double _featuresBottom = 0.75;
+  static const double _barTop = 0.79;
+  static const double _barHeight = 0.11;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: selected ? AppColors.gold : AppColors.border,
-            width: selected ? 1.4 : 1,
-          ),
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.14),
-              blurRadius: 24,
-              offset: const Offset(0, 14),
-            ),
-          ],
-        ),
-        child: Column(
-          children: <Widget>[
-            const SizedBox(height: 18),
-            Text(
-              plan.name,
-              style: AppTypography.cardTitle.copyWith(
-                fontSize: 18,
-                fontWeight: FontWeight.w900,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 14),
-            SizedBox(
-              height: 132,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: <Widget>[
-                  // A light layer under the wave: depth without weight.
-                  Positioned.fill(
-                    left: 6,
-                    right: 6,
-                    top: 12,
-                    bottom: -6,
-                    child: ImageFiltered(
-                      imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7),
-                      child: ClipPath(
-                        clipper: _WaveClipper(),
-                        child: ColoredBox(
-                          color: AppColors.primary.withValues(alpha: 0.45),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double h = constraints.maxHeight;
+          return Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              // The card
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: selected ? AppColors.gold : AppColors.border,
+                      width: selected ? 1.4 : 1,
+                    ),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.10),
+                        blurRadius: 18,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: <Widget>[
+                      SizedBox(height: h * 0.045),
+                      Text(
+                        plan.name,
+                        style: AppTypography.cardTitle.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
                         ),
                       ),
-                    ),
-                  ),
-                  Positioned.fill(
-                    left: 10,
-                    right: 10,
-                    bottom: 8,
-                    child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                      child: ClipPath(
-                        clipper: _WaveClipper(),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: <Color>[
-                                AppColors.headerChip,
-                                AppColors.primary,
-                              ],
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 26),
-                            child: Column(
-                              children: <Widget>[
+                      SizedBox(height: h * _blobTop - h * 0.045 - 22),
+                      // Blob: the card's full width, no side margins.
+                      SizedBox(
+                        height: h * (_blobBottom - _blobTop),
+                        width: double.infinity,
+                        child: _Blob(plan: plan, yearly: yearly),
+                      ),
+                      SizedBox(height: h * _featuresTop - h * _blobBottom),
+                      SizedBox(
+                        height: h * (_featuresBottom - _featuresTop),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: <Widget>[
+                              for (final String limit in plan.limits)
                                 Text(
-                                  plan.isTrial ? 'مجانًا' : '${plan.priceFor(yearly: yearly)}',
-                                  style: AppTypography.metric.copyWith(
-                                    fontSize: 30,
-                                    height: 1,
-                                    color: AppColors.textOnPrimary,
-                                  ),
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  plan.isTrial
-                                      ? 'تجربة ${plan.trialDays} يوم'
-                                      : yearly
-                                          ? 'ج.م / سنة'
-                                          : 'ج.م / شهر',
+                                  limit,
+                                  textAlign: TextAlign.center,
                                   style: AppTypography.caption.copyWith(
-                                    fontSize: 10.5,
-                                    color: AppColors.textOnPrimaryMuted,
+                                    fontSize: 10,
+                                    color: AppColors.textMuted,
                                   ),
                                 ),
-                              ],
-                            ),
+                            ],
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            for (final String limit in plan.limits)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 9),
-                child: Text(
-                  limit,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.caption.copyWith(
-                    fontSize: 11.5,
-                    color: AppColors.textPrimary,
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 26),
+                        child: Text(
+                          plan.isTrial
+                              ? 'تجربة ${plan.trialDays} يوم من غير كارت بنك'
+                              : 'تجربة ${plan.trialDays} يوم قبل أي دفع',
+                          style: AppTypography.caption.copyWith(
+                            fontSize: 9,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            const Spacer(),
-            Text(
-              plan.isTrial
-                  ? 'تجربة ${plan.trialDays} يوم من غير كارت بنك'
-                  : 'تجربة ${plan.trialDays} يوم قبل أي دفع',
-              style: AppTypography.caption.copyWith(
-                fontSize: 9.5,
-                color: AppColors.textMuted,
-              ),
-            ),
-            const SizedBox(height: 10),
-            // The bar that runs past the card's sides, with dark ends.
-            SizedBox(
-              height: 46,
-              child: Row(
-                children: <Widget>[
-                  _Bracket(),
-                  Expanded(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: <Color>[
-                            AppColors.gold.withValues(alpha: 0.55),
-                            AppColors.gold,
-                          ],
+              // The bar, running past the card's sides with darker ends.
+              Positioned(
+                top: h * _barTop,
+                left: -12,
+                right: -12,
+                height: h * _barHeight,
+                child: Row(
+                  children: <Widget>[
+                    _BarEnd(),
+                    Expanded(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: <Color>[
+                              AppColors.gold.withValues(alpha: 0.75),
+                              AppColors.gold,
+                            ],
+                          ),
                         ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          selected ? 'مختار' : 'اختار الباقة',
-                          style: AppTypography.button.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.textPrimary,
+                        child: Center(
+                          child: Text(
+                            selected ? 'مختار' : 'اختار الباقة',
+                            style: AppTypography.button.copyWith(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  _Bracket(),
-                ],
+                    _BarEnd(),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// The dark end piece the design has on both sides of the bar.
-class _Bracket extends StatelessWidget {
+class _BarEnd extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    // A shade darker than the bar, a couple of pixels taller, 7 wide.
     return Container(
       width: 7,
-      height: 50,
       decoration: BoxDecoration(
-        color: AppColors.gold.withValues(alpha: 0.75),
+        color: Color.lerp(AppColors.gold, const Color(0xFF6B4E0F), 0.45),
         borderRadius: BorderRadius.circular(2),
       ),
+    );
+  }
+}
+
+/// The blob: full width, rounded at the top like the card, wavy at the bottom,
+/// with a soft shadow of its own hue just under the wave.
+class _Blob extends StatelessWidget {
+  const _Blob({required this.plan, required this.yearly});
+
+  final PlanOption plan;
+  final bool yearly;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        Positioned.fill(
+          child: Transform.translate(
+            offset: const Offset(-2, 5),
+            child: ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: ClipPath(
+                clipper: _WaveClipper(),
+                child: ColoredBox(
+                  color: AppColors.primary.withValues(alpha: 0.55),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+            child: ClipPath(
+              clipper: _WaveClipper(),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[AppColors.headerChip, AppColors.primary],
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Column(
+                    children: <Widget>[
+                      Text(
+                        plan.isTrial ? 'مجانًا' : '${plan.priceFor(yearly: yearly)}',
+                        style: AppTypography.metric.copyWith(
+                          fontSize: 34,
+                          height: 1,
+                          color: AppColors.textOnPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        plan.isTrial
+                            ? 'تجربة ${plan.trialDays} يوم'
+                            : yearly
+                                ? 'ج.م / سنة'
+                                : 'ج.م / شهر',
+                        style: AppTypography.caption.copyWith(
+                          fontSize: 10,
+                          color: AppColors.textOnPrimaryMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -215,7 +256,7 @@ class _WaveClipper extends CustomClipper<Path> {
   Path getClip(Size size) {
     final double w = size.width;
     final double h = size.height;
-    final Path path = Path()
+    return Path()
       ..moveTo(0, 0)
       ..lineTo(w, 0)
       ..lineTo(w, h * 0.50)
@@ -223,7 +264,6 @@ class _WaveClipper extends CustomClipper<Path> {
       ..cubicTo(w * 0.11, h * 0.84, w * 0.06, h * 0.68, 0, h * 0.62)
       ..lineTo(0, 0)
       ..close();
-    return path;
   }
 
   @override
