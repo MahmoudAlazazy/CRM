@@ -99,6 +99,90 @@ export class MembershipsService {
     });
   }
 
+  /** Pending invitations, newest first: who was invited, to what, and until when. */
+  async listInvitations(ctx: AuthContext) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const rows = await tx.invitation.findMany({
+        where: { tenantId: ctx.tenantId, status: 'pending' },
+        orderBy: { createdAt: 'desc' },
+      });
+      const roles = await tx.role.findMany({ where: { tenantId: ctx.tenantId } });
+      const roleKey = new Map(roles.map((role) => [role.id, role.key]));
+      const now = Date.now();
+      return rows.map((row) => ({
+        id: row.id,
+        email: row.email,
+        roleKey: roleKey.get(row.roleId) ?? null,
+        status: row.expiresAt.getTime() <= now ? 'expired' : row.status,
+        expiresAt: row.expiresAt,
+        createdAt: row.createdAt,
+      }));
+    });
+  }
+
+  /** Cancels a pending invitation: the link stops working immediately. */
+  async revokeInvitation(ctx: AuthContext, invitationId: string) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const invitation = await tx.invitation.findFirst({
+        where: { id: invitationId, tenantId: ctx.tenantId },
+      });
+      if (!invitation) throw AppError.notFound('الدعوة غير موجودة.');
+      if (invitation.status !== 'pending') {
+        throw AppError.conflict('هذه الدعوة لم تعد معلّقة.');
+      }
+      const updated = await tx.invitation.update({
+        where: { id: invitation.id },
+        data: { status: 'revoked' },
+      });
+      await this.audit.record(tx, ctx, {
+        action: 'membership.invite.revoke',
+        entityType: 'invitation',
+        entityId: invitation.id,
+        before: { email: invitation.email, status: invitation.status },
+        after: { status: 'revoked' },
+      });
+      return { id: updated.id, email: updated.email, status: updated.status };
+    });
+  }
+
+  /** Issues a fresh token and seven more days; the previous link stops working. */
+  async resendInvitation(ctx: AuthContext, invitationId: string) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const invitation = await tx.invitation.findFirst({
+        where: { id: invitationId, tenantId: ctx.tenantId },
+      });
+      if (!invitation) throw AppError.notFound('الدعوة غير موجودة.');
+      if (invitation.status === 'accepted') {
+        throw AppError.conflict('هذه الدعوة مقبولة بالفعل.');
+      }
+      const role = await tx.role.findFirst({ where: { tenantId: ctx.tenantId, id: invitation.roleId } });
+
+      const token = AuthService.generateInvitationToken();
+      const updated = await tx.invitation.update({
+        where: { id: invitation.id },
+        data: {
+          tokenHash: this.tokens.hashToken(token),
+          status: 'pending',
+          expiresAt: new Date(Date.now() + env.invitationTtlDays * 24 * 60 * 60 * 1000),
+        },
+      });
+      await this.audit.record(tx, ctx, {
+        action: 'membership.invite.resend',
+        entityType: 'invitation',
+        entityId: invitation.id,
+        after: { email: invitation.email },
+      });
+      return {
+        id: updated.id,
+        email: updated.email,
+        roleKey: role?.key ?? null,
+        status: updated.status,
+        expiresAt: updated.expiresAt,
+        invitationToken: token,
+      };
+    });
+  }
+
   async update(ctx: AuthContext, membershipId: string, input: { roleKey?: string; status?: string; jobTitle?: string }) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const target = await tx.membership.findFirst({

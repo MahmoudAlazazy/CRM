@@ -44,6 +44,34 @@ export class MembershipsController {
     return this.memberships.invite(ctx, dto);
   }
 
+  @Get('invitations')
+  @RequirePermissions('settings.manage')
+  @ApiOperation({ summary: 'الدعوات المعلّقة' })
+  invitations(@CurrentUser() ctx: AuthContext) {
+    return this.memberships.listInvitations(ctx);
+  }
+
+  @Delete('invitations/:id')
+  @RequirePermissions('settings.manage')
+  @ApiOperation({ summary: 'إلغاء دعوة' })
+  revokeInvitation(
+    @CurrentUser() ctx: AuthContext,
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ) {
+    return this.memberships.revokeInvitation(ctx, id);
+  }
+
+  @Post('invitations/:id/resend')
+  @RequirePermissions('settings.manage')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'إعادة إرسال الدعوة بتوكن جديد' })
+  resendInvitation(
+    @CurrentUser() ctx: AuthContext,
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ) {
+    return this.memberships.resendInvitation(ctx, id);
+  }
+
   @Patch(':id')
   @RequirePermissions('settings.manage')
   @ApiOperation({ summary: 'تغيير الدور أو الحالة' })
