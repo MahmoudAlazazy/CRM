@@ -66,6 +66,7 @@ Future<void> main() async {
     ),
   );
 
+  await AppConfig.loadSaved();
   final ApiClient apiClient = ApiClient(baseUrl: AppConfig.apiBaseUrl);
   final ApiSessionRepository sessionRepository = ApiSessionRepository(
     client: apiClient,

@@ -356,7 +356,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ReadyScreen), findsNothing);
-    expect(find.textContaining('مش قادرين نجيب الباقات'), findsOneWidget);
+    // The screen shows the reason the API layer gave, not a generic line.
+    expect(
+      find.textContaining('تعذّر الاتصال بالسيرفر'),
+      findsOneWidget,
+    );
     expect(find.text('حاول تاني'), findsOneWidget);
   });
 

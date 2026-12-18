@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/api/api_client.dart';
 import '../../../core/di/app_scope.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -42,6 +43,14 @@ class _PlansScreenState extends State<PlansScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _plans ??= _load();
+  }
+
+  /// What went wrong, in the words the API layer already chose.
+  static String _failureText(Object? error) {
+    if (error is ApiUnreachable) {
+      return error.message;
+    }
+    return 'مش قادرين نجيب الباقات دلوقتي. جرّب تاني بعد شوية.';
   }
 
   Future<List<PlanOption>> _load() async {
@@ -104,10 +113,10 @@ class _PlansScreenState extends State<PlansScreen> {
                 _plans = retry;
               });
             },
-            children: const <Widget>[
+            children: <Widget>[
               AppInfoPanel(
                 icon: Icons.error_outline_rounded,
-                title: 'مش قادرين نجيب الباقات دلوقتي. راجع الاتصال وحاول تاني.',
+                title: _failureText(snapshot.error),
               ),
             ],
           );
