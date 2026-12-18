@@ -90,7 +90,7 @@ export function codeMail(input: CodeMailInput): CodeMail {
 </table>
 </td></tr>
 </table>
-<div style="font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#9DB4C4;text-align:center;padding-top:14px;">سكنى CRM · رسالة آلية، مش محتاج ترد عليها</div>
+<div style="font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#9DB4C4;text-align:center;padding-top:14px;">سكنا · رسالة آلية، مش محتاج ترد عليها</div>
 </div>
 </body>
 </html>`;
@@ -102,7 +102,7 @@ export function codeMail(input: CodeMailInput): CodeMail {
 
 export function signupCodeMail(ownerName: string, code: string, ttlMinutes: number): CodeMail {
   return codeMail({
-    subject: 'كود تأكيد بريدك - سكنى CRM',
+    subject: 'كود تأكيد بريدك - سكنا',
     heading: 'أكّد بريدك',
     intro: `أهلاً ${ownerName}، استخدم الكود ده عشان نكمّل إنشاء حساب شركتك.`,
     code,
@@ -113,7 +113,7 @@ export function signupCodeMail(ownerName: string, code: string, ttlMinutes: numb
 
 export function passwordResetMail(ownerName: string, code: string, ttlMinutes: number): CodeMail {
   return codeMail({
-    subject: 'كود إعادة تعيين كلمة السر - سكنى CRM',
+    subject: 'كود إعادة تعيين كلمة السر - سكنا',
     heading: 'إعادة تعيين كلمة السر',
     intro: `أهلاً ${ownerName}، استخدم الكود ده لتعيين كلمة سر جديدة.`,
     code,

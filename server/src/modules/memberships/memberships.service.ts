@@ -223,12 +223,12 @@ export class MembershipsService {
     const link = `${env.appPublicUrl}/invite/${token}`;
     return this.mail.send({
       to: email,
-      subject: `دعوة للانضمام إلى ${tenantName} على سكنى`,
+      subject: `دعوة للانضمام إلى ${tenantName} على سكنا`,
       text:
         `أهلاً,
 
 ` +
-        `تمت دعوتك للانضمام إلى ${tenantName} على سكنى CRM بدور ${roleKey ?? 'عضو'}.
+        `تمت دعوتك للانضمام إلى ${tenantName} على سكنا بدور ${roleKey ?? 'عضو'}.
 ` +
         `افتح الرابط لإنشاء حسابك: ${link}
 ` +
@@ -237,7 +237,7 @@ export class MembershipsService {
         '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#F4F8FC;padding:32px">' +
         '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">' +
         `<h2 style="margin:0 0 8px;color:#0E2A44">دعوة للانضمام إلى ${tenantName}</h2>` +
-        `<p style="margin:0 0 24px;color:#4A6072">تمت دعوتك للانضمام إلى ${tenantName} على سكنى CRM. اضغط الزر لإنشاء حسابك.</p>` +
+        `<p style="margin:0 0 24px;color:#4A6072">تمت دعوتك للانضمام إلى ${tenantName} على سكنا. اضغط الزر لإنشاء حسابك.</p>` +
         `<a href="${link}" style="display:inline-block;background:#1D6FA5;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:12px;font-weight:700">قبول الدعوة</a>` +
         `<p style="margin:24px 0 0;color:#4A6072">الرابط صالح ${env.invitationTtlDays} أيام. لو مش متوقع الدعوة، تجاهل الرسالة.</p>` +
         '</div></div>',

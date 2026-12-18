@@ -9,9 +9,11 @@ export class LoginDto {
   @MaxLength(254)
   email: string;
 
-  @ApiProperty({ example: 'Sakna1234!', minLength: 8 })
+  // A wrong password must reach the credential check and come back as 401 with
+  // "wrong email or password", not as a validation error about its length.
+  @ApiProperty({ example: 'Sakna1234!' })
   @IsString()
-  @MinLength(8, { message: 'password' })
+  @MinLength(1, { message: 'password' })
   @MaxLength(128)
   password: string;
 

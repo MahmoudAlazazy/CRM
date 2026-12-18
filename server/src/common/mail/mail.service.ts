@@ -33,7 +33,13 @@ export class MailService {
   async send(message: MailMessage): Promise<MailResult> {
     this.outbox.push(message);
     if (!this.enabled) {
-      this.logger.log(`[mail:log] to=${message.to} subject="${message.subject}"`);
+      // Development only: the text body carries the code, so the signup flow can
+      // be walked through without a mail provider. Production never logs it.
+      const code = /(\d{6})/.exec(message.text)?.[1];
+      this.logger.log(
+        `[mail:log] to=${message.to} subject="${message.subject}"` +
+          (env.nodeEnv === 'production' ? '' : ` code=${code ?? '-'}`),
+      );
       return { sent: false };
     }
     try {

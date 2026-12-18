@@ -10,6 +10,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../core/navigation/nav_tab_router.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
@@ -141,6 +142,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         bottomNavigationBar: AppBottomNavBar(
+            onSelect: (AppNavTab tab) => openNavTab(context, tab),
           active: AppNavTab.agenda,
           tabs: navTabsFor(AppScope.sessionOf(context).session),
         ),

@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../core/navigation/nav_tab_router.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page_hero.dart';
 import '../domain/today_task.dart';
@@ -68,6 +69,7 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         bottomNavigationBar: AppBottomNavBar(
+            onSelect: (AppNavTab tab) => openNavTab(context, tab),
           tabs: navTabsFor(AppScope.sessionOf(context).session),
           active: null,
         ),
