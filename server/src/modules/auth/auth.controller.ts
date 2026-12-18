@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { AcceptInvitationDto, ForgotPasswordDto, LoginDto, RefreshDto, RegisterDto, ResetPasswordDto } from './dto/auth.dto';
 import { Public } from '../../common/decorators/public.decorator';
+import { AuthenticatedOnly } from '../../common/decorators/authenticated-only.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthContext } from '../../common/types/auth-context';
@@ -67,6 +68,7 @@ export class AuthController {
   }
 
   @ApiBearerAuth()
+  @AuthenticatedOnly()
   @Post('logout')
   @HttpCode(200)
   @ApiOperation({ summary: 'إبطال الجلسة الحالية' })
@@ -75,6 +77,7 @@ export class AuthController {
   }
 
   @ApiBearerAuth()
+  @AuthenticatedOnly()
   @Post('logout-all')
   @HttpCode(200)
   @ApiOperation({ summary: 'إبطال كل الأجهزة' })
@@ -83,6 +86,7 @@ export class AuthController {
   }
 
   @ApiBearerAuth()
+  @AuthenticatedOnly()
   @Get('sessions')
   @ApiOperation({ summary: 'قائمة الأجهزة' })
   sessions(@CurrentUser() ctx: AuthContext) {
@@ -96,6 +100,7 @@ export class AuthController {
 export class MeController {
   constructor(private readonly auth: AuthService) {}
 
+  @AuthenticatedOnly()
   @Get()
   @ApiOperation({ summary: 'العضو والشركة والصلاحيات الفعلية' })
   me(@CurrentUser() ctx: AuthContext) {

@@ -51,6 +51,3 @@ app.*.map.json
 .env
 .env.*
 !.env.example
-
-# Local embedded PostgreSQL data
-server/.localdb/

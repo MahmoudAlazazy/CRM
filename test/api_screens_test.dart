@@ -7,6 +7,8 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakna_crm/core/api/api_client.dart';
+import 'package:sakna_crm/features/onboarding/data/api_billing_repository.dart';
+import 'package:sakna_crm/features/onboarding/domain/plan_option.dart';
 import 'package:sakna_crm/core/di/app_scope.dart';
 import 'package:sakna_crm/core/storage/token_store.dart';
 import 'package:sakna_crm/core/theme/app_palette.dart';
@@ -80,6 +82,19 @@ class PrefetchedLeads implements LeadsRepository {
 }
 
 void main() {
+  test('the plan catalogue comes from the server', () async {
+    HttpOverrides.global = null;
+    final List<PlanOption> plans =
+        await ApiBillingRepository(ApiClient(baseUrl: baseUrl)).fetchPlans();
+    expect(plans.length, greaterThanOrEqualTo(3));
+    expect(plans.map((PlanOption plan) => plan.code), contains('trial'));
+    expect(plans.map((PlanOption plan) => plan.code), contains('growth'));
+    final PlanOption growth =
+        plans.firstWhere((PlanOption plan) => plan.code == 'growth');
+    expect(growth.monthlyPrice, greaterThan(0));
+    expect(growth.currency, isNotEmpty);
+  });
+
   late List<Lead> rows;
   late SessionController session;
   late SessionController ownerSession;
