@@ -50,7 +50,11 @@ class ReportResponseScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, String, String, int, int) row in _rows) <String>[row.$1, row.$2, row.$3, '${row.$4}', '${row.$5}'],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(
                       title: AppStrings.reportPerEmployee,

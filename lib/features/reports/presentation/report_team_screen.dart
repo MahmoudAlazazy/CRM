@@ -49,7 +49,11 @@ class ReportTeamScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, List<String>) row in _rows) <String>[row.$1, row.$2.join(' / ')],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(
                       title: AppStrings.reportTeamTable,

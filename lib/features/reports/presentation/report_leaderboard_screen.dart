@@ -50,7 +50,11 @@ class ReportLeaderboardScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, int, int, int) row in _people) <String>[row.$1, '${row.$2}', '${row.$3}', '${row.$4}'],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(
                       title: AppStrings.reportLeaderboardList,

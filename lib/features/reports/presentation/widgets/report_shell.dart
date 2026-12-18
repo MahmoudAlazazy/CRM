@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/strings/app_strings.dart';
@@ -9,7 +11,45 @@ import '../../../../core/widgets/app_status_chip.dart';
 
 /// Shared frame for every report: the three filters and the export button.
 class ReportFilters extends StatelessWidget {
-  const ReportFilters({super.key});
+  const ReportFilters({required this.csvRows, super.key});
+
+  /// The rows the report shows, in the order they appear: what the export
+  /// writes, so the file matches the screen.
+  final List<List<String>> csvRows;
+
+  Future<void> _export(BuildContext context) async {
+    final String csv = csvRows
+        .map((List<String> row) => row.map(_cell).join(','))
+        .join('\n');
+    final String stamp = DateTime.now()
+        .toIso8601String()
+        .replaceAll(':', '-')
+        .split('.')
+        .first;
+    final String path = '${Directory.systemTemp.path}/report-$stamp.csv';
+    try {
+      await File(path).writeAsString('\uFEFF$csv', flush: true);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('اتعمل ملف CSV فيه بيانات التقرير: $path'),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نعمل ملف التقرير دلوقتي.')),
+      );
+    }
+  }
+
+  /// A CSV cell: quoted when it carries a comma, a quote or a newline.
+  static String _cell(String value) {
+    final String clean = value.replaceAll('"', '""');
+    return clean.contains(',') || clean.contains('"') || clean.contains('\n')
+        ? '"$clean"'
+        : clean;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +93,7 @@ class ReportFilters extends StatelessWidget {
         AppOutlinedButton(
           label: AppStrings.reportExport,
           icon: Icons.download_rounded,
-          onPressed: () {},
+          onPressed: () => _export(context),
         ),
       ],
     );

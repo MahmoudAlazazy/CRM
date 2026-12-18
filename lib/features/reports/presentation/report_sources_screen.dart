@@ -57,7 +57,11 @@ class ReportSourcesScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, int, int, int, int) row in _sources) <String>[row.$1, '${row.$2}', '${row.$3}', '${row.$4}', '${row.$5}'],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(title: AppStrings.reportBySource),
                     AppCard(

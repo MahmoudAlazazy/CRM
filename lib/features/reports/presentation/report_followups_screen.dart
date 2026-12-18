@@ -50,7 +50,11 @@ class ReportFollowUpsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, String, String, String) row in _people) <String>[row.$1, row.$2, row.$3, row.$4],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(
                       title: AppStrings.reportOverdue,

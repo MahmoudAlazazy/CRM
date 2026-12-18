@@ -50,7 +50,11 @@ class ReportLossScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, int, String) row in _reasons) <String>[row.$1, '${row.$2}', row.$3],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(
                       title: AppStrings.reportLossReasons,

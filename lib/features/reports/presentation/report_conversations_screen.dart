@@ -52,7 +52,11 @@ class ReportConversationsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const ReportFilters(),
+                    ReportFilters(
+                      csvRows: <List<String>>[
+                        for (final (String, double) row in _hours) <String>[row.$1, '${row.$2}'],
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     const ReportSection(title: AppStrings.reportOpenedClosed),
                     AppCard(
