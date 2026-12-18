@@ -121,7 +121,6 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
         permission: AppPermission.companySettingsManage,
         builder: SettingsAuditScreen.new,
       ),
-      HubSection(label: 'الإشعارات', icon: Icons.notifications_none_rounded, eyebrow: 'الحساب والفريق', builder: () => const NotificationsScreen()),
       HubSection(label: 'شركات المنصة', icon: Icons.apartment_rounded, eyebrow: 'الحساب والفريق', permission: AppPermission.systemConsoleView, builder: () => const ConsoleCompaniesScreen()),
       HubSection(label: 'طلبات الاشتراك', icon: Icons.person_add_alt_1_outlined, eyebrow: 'الحساب والفريق', permission: AppPermission.systemConsoleView, builder: () => const ConsoleCompaniesScreen()),
     ],

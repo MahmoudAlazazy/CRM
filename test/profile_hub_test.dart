@@ -148,7 +148,8 @@ void main() {
     expect(find.text('التقارير'), findsNothing);
     expect(find.text('بيانات الشركة'), findsNothing);
     expect(find.text('الأتمتة والذكاء الاصطناعي'), findsNothing);
-    expect(find.text('الإشعارات'), findsOneWidget);
+    // Notifications live on the home header only now, not in the hub.
+    expect(find.text('الإشعارات'), findsNothing);
   });
 
   testWidgets('a section with a route opens its screen', (

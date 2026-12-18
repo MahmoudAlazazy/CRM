@@ -95,14 +95,6 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
                         icon: Icons.chevron_left_rounded,
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
-                      AppRoundIconButton(
-                        icon: Icons.notifications_none_rounded,
-                        onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const NotificationsScreen(),
-                        ),
-                      ),
-                      ),
                     ],
                   ),
                   if (work == null || tasks == null)

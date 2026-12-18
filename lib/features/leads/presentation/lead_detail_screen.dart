@@ -91,8 +91,6 @@ class _LeadDetailScreenState extends State<LeadDetailScreen> {
                   title: AppStrings.leadProfileTitle,
                   leadingIcon: Icons.chevron_left_rounded,
                   onLeading: () => Navigator.of(context).maybePop(),
-                  trailingIcon: Icons.notifications_none_rounded,
-                  onTrailing: () {},
                   roundedBottom: false,
                 ),
                 Expanded(
