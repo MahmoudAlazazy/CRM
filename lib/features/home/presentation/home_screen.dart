@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../core/navigation/nav_tab_router.dart';
 import '../../account/presentation/account_screen.dart';
 import '../../conversations/presentation/conversations_screen.dart';
 import '../../leads/presentation/leads_screen.dart';
@@ -99,21 +100,8 @@ class _HomeScreenState extends State<HomeScreen> {
               AppBottomNavBar(
                 tabs: navTabsFor(AppScope.sessionOf(context).session),
                 active: AppNavTab.home,
-                onSelect: (AppNavTab tab) {
-                  if (tab == AppNavTab.leads) {
-                    _openLeads();
-                  }
-                  if (tab == AppNavTab.conversations) {
-                    _openConversations();
-                  }
-                  if (tab == AppNavTab.profile) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const AccountScreen(),
-                      ),
-                    );
-                  }
-                },
+                onSelect: (AppNavTab tab) =>
+                    openNavTab(context, tab, current: AppNavTab.home),
               ),
             ],
           );

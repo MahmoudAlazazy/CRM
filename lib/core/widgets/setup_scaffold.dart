@@ -1,13 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../strings/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_typography.dart';
 import 'app_buttons.dart';
-import 'setup_header.dart';
 
 /// Frame shared by the setup screens: sky header, scrolling body and a fixed
 /// footer action.
@@ -132,15 +129,6 @@ class _SetupFooter extends StatelessWidget {
             label: label,
             onPressed: onPressed,
             isLoading: isLoading,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            AppStrings.setupPreviewNote,
-            textAlign: TextAlign.center,
-            style: AppTypography.caption.copyWith(
-              fontSize: 10.5,
-              color: AppColors.textMuted,
-            ),
           ),
         ],
       ),

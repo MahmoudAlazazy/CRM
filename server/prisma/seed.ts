@@ -200,9 +200,9 @@ async function main() {
   const permissionByKey = new Map(permissions.map((permission) => [permission.key, permission.id]));
 
   const tenants = [
-    { slug: 'sakna-demo', name: 'سكنى للعقارات', industry: 'real_estate' },
+    { slug: 'sakna-demo', name: 'سكنا للعقارات', industry: 'real_estate' },
     { slug: 'nile-estates', name: 'النيل للعقارات', industry: 'real_estate' },
-    { slug: 'sakna-platform', name: 'منصة سكنى', industry: 'software' },
+    { slug: 'sakna-platform', name: 'منصة سكنا', industry: 'software' },
   ];
 
   const tenantIds: Record<string, string> = {};

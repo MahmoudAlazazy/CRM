@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
 import '../../../core/navigation/nav_tabs.dart';
-import '../../../core/navigation/open_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';

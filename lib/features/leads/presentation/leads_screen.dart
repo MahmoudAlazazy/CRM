@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/arabic_digits.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../core/navigation/nav_tab_router.dart';
 import '../../../core/widgets/app_top_bar.dart';
 import '../domain/lead.dart';
 import 'lead_detail_screen.dart';
@@ -129,11 +130,8 @@ class _LeadsScreenState extends State<LeadsScreen> {
           AppBottomNavBar(
             tabs: navTabsFor(AppScope.sessionOf(context).session),
             active: AppNavTab.leads,
-            onSelect: (AppNavTab tab) {
-              if (tab == AppNavTab.home) {
-                Navigator.of(context).maybePop();
-              }
-            },
+            onSelect: (AppNavTab tab) =>
+                openNavTab(context, tab, current: AppNavTab.leads),
           ),
         ],
       ),

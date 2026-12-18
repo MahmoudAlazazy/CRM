@@ -16,9 +16,6 @@ abstract final class AppConfig {
 
   static const String _savedKey = 'api_base_url';
 
-  /// A release build (`dart.vm.product`) never falls back to a development host.
-  static const bool _isRelease = bool.fromEnvironment('dart.vm.product');
-
   static String _saved = '';
 
   /// Reads the address saved on this device, if one was. Called once at start.
