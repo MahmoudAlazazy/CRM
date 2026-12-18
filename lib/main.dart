@@ -133,6 +133,7 @@ Future<void> main() async {
               teamRepository.createRole(name: name, description: description),
           inviteStaff: (String email, String roleKey) =>
               teamRepository.invite(email: email, roleKey: roleKey),
+          createStage: (String name) => teamRepository.createStage(name),
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),
           requestPasswordReset: RequestPasswordReset(passwordResetRepository),

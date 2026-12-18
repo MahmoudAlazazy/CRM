@@ -14,6 +14,24 @@ class ApiTeamRepository {
     });
   }
 
+  /// Adds a stage to the company's first pipeline (the default board).
+  Future<void> createStage(String name) async {
+    final ApiResponse pipelines = await _client.get('/pipelines');
+    final List<dynamic> list =
+        (pipelines.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+    if (list.isEmpty) {
+      throw ApiException(
+        statusCode: 404,
+        code: 'NOT_FOUND',
+        message: 'مفيش مسار بيع في الشركة.',
+      );
+    }
+    final String pipelineId = (list.first as Map<String, dynamic>)['id'] as String;
+    await _client.post('/pipelines/$pipelineId/stages', body: <String, Object?>{
+      'name': name.trim(),
+    });
+  }
+
   Future<void> invite({required String email, required String roleKey}) async {
     await _client.post('/memberships/invite', body: <String, Object?>{
       'email': email.trim(),

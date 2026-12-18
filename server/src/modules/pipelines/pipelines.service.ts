@@ -7,6 +7,79 @@ import { TenantService } from '../../common/tenant/tenant.service';
 export class PipelinesService {
   constructor(private readonly tenant: TenantService) {}
 
+  /** Adds a stage at the end of the board. */
+  async createStage(
+    ctx: AuthContext,
+    pipelineId: string,
+    input: { name: string; category?: string; probability?: number },
+  ) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const pipeline = await tx.pipeline.findFirst({
+        where: { id: pipelineId, tenantId: ctx.tenantId, deletedAt: null },
+      });
+      if (!pipeline) {
+        throw new AppError(404, 'NOT_FOUND', 'المسار مش موجود.');
+      }
+      const last = await tx.pipelineStage.findFirst({
+        where: { tenantId: ctx.tenantId, pipelineId },
+        orderBy: { position: 'desc' },
+      });
+      const stage = await tx.pipelineStage.create({
+        data: {
+          tenantId: ctx.tenantId,
+          pipelineId,
+          key: `stage_${Date.now().toString(36)}`,
+          name: input.name.trim(),
+          position: (last?.position ?? -1) + 1,
+          category: input.category ?? 'open',
+          probability: input.probability ?? 0,
+        },
+      });
+      return { id: stage.id, key: stage.key, name: stage.name, position: stage.position };
+    });
+  }
+
+  /** Renames or re-categorises a stage. */
+  async updateStage(
+    ctx: AuthContext,
+    pipelineId: string,
+    stageId: string,
+    input: { name?: string; category?: string; probability?: number },
+  ) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const stage = await tx.pipelineStage.findFirst({
+        where: { id: stageId, pipelineId, tenantId: ctx.tenantId },
+      });
+      if (!stage) {
+        throw new AppError(404, 'NOT_FOUND', 'المرحلة مش موجودة.');
+      }
+      const updated = await tx.pipelineStage.update({
+        where: { id: stageId },
+        data: {
+          ...(input.name !== undefined ? { name: input.name.trim() } : {}),
+          ...(input.category !== undefined ? { category: input.category } : {}),
+          ...(input.probability !== undefined ? { probability: input.probability } : {}),
+        },
+      });
+      return { id: updated.id, name: updated.name, position: updated.position };
+    });
+  }
+
+  /** Takes a stage off the board. Leads on it keep their history, so the row is
+   * only switched off, never deleted. */
+  async removeStage(ctx: AuthContext, pipelineId: string, stageId: string) {
+    return this.tenant.run(ctx.tenantId, async (tx) => {
+      const stage = await tx.pipelineStage.findFirst({
+        where: { id: stageId, pipelineId, tenantId: ctx.tenantId },
+      });
+      if (!stage) {
+        throw new AppError(404, 'NOT_FOUND', 'المرحلة مش موجودة.');
+      }
+      await tx.pipelineStage.update({ where: { id: stageId }, data: { isActive: false } });
+      return { id: stageId, deleted: true };
+    });
+  }
+
   async list(ctx: AuthContext) {
     return this.tenant.run(ctx.tenantId, async (tx) => {
       const pipelines = await tx.pipeline.findMany({

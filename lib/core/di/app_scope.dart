@@ -43,6 +43,7 @@ class AppDependencies {
     this.getPlans,
     this.createRole,
     this.inviteStaff,
+    this.createStage,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
@@ -75,6 +76,7 @@ class AppDependencies {
   /// Team administration: absent in screens that never add a role or invite.
   final Future<void> Function(String name, String? description)? createRole;
   final Future<void> Function(String email, String roleKey)? inviteStaff;
+  final Future<void> Function(String name)? createStage;
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;

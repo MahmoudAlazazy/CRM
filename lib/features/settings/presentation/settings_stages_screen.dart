@@ -6,14 +6,21 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/di/app_scope.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_page_header.dart';
 
 /// Guide screen: المراحل — the sales stages in order, with their colours.
-class SettingsStagesScreen extends StatelessWidget {
+class SettingsStagesScreen extends StatefulWidget {
   const SettingsStagesScreen({super.key});
 
+  @override
+  State<SettingsStagesScreen> createState() => _SettingsStagesScreenState();
+}
+
+class _SettingsStagesScreenState extends State<SettingsStagesScreen> {
   static final List<(String, Color)> _stages = <(String, Color)>[
     ('ليد جديد', AppColors.blueText),
     ('تم التواصل', AppColors.textSecondary),
@@ -29,6 +36,33 @@ class SettingsStagesScreen extends StatelessWidget {
     'اشترى من مكان تاني',
     'مش جاهز دلوقتي',
   ];
+
+  Future<void> _addStage(BuildContext context) async {
+    final Future<void> Function(String)? createStage =
+        AppScope.of(context).createStage;
+    if (createStage == null) {
+      return;
+    }
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: AppStrings.settingsNewStage,
+      labels: <String>['اسم المرحلة'],
+      hints: <String>['مثال: متابعة أولى'],
+    );
+    if (values == null || (values['اسم المرحلة'] ?? '').isEmpty) {
+      return;
+    }
+    try {
+      await createStage(values['اسم المرحلة']!);
+      if (!context.mounted) return;
+      setState(() => _stages.add((values['اسم المرحلة']!, AppColors.gold)));
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نضيف المرحلة دلوقتي. جرّب تاني.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +153,7 @@ class SettingsStagesScreen extends StatelessWidget {
                     AppOutlinedButton(
                       label: AppStrings.settingsNewStage,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: () => _addStage(context),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
