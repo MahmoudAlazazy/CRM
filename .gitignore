@@ -51,8 +51,3 @@ app.*.map.json
 .env
 .env.*
 !.env.example
-
-# Server
-node_modules/
-server/dist/
-server/.localdb/

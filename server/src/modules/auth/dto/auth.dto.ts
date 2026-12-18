@@ -21,6 +21,53 @@ export class LoginDto {
   tenantId?: string;
 }
 
+export class RegisterDto {
+  @ApiProperty({ example: 'محمود العزازي' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MinLength(2, { message: 'ownerName' })
+  @MaxLength(120)
+  ownerName: string;
+
+  @ApiProperty({ example: 'owner@company.com' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value))
+  @IsEmail({}, { message: 'email' })
+  @MaxLength(254)
+  email: string;
+
+  @ApiPropertyOptional({ example: '+201012345678' })
+  @IsOptional()
+  @Matches(/^\+?[0-9]{8,15}$/, { message: 'phone' })
+  phone?: string;
+
+  @ApiProperty({ example: 'Sakna1234!', minLength: 8 })
+  @IsString()
+  @MinLength(8, { message: 'password' })
+  @MaxLength(128)
+  @Matches(/[A-Za-z]/, { message: 'password' })
+  @Matches(/[0-9]/, { message: 'password' })
+  password: string;
+
+  @ApiProperty({ example: 'شركة النخبة للتطوير العقاري' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MinLength(2, { message: 'companyName' })
+  @MaxLength(120)
+  companyName: string;
+
+  @ApiPropertyOptional({ example: 'القاهرة' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  city?: string;
+
+  @ApiPropertyOptional({ example: 'Africa/Cairo' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  timezone?: string;
+}
+
 export class RefreshDto {
   @ApiProperty()
   @IsString()

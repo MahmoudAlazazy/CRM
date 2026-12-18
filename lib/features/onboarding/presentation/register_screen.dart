@@ -31,6 +31,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _password = TextEditingController();
 
   Future<SetupOptions>? _options;
+  String? _error;
 
   @override
   void didChangeDependencies() {
@@ -47,7 +48,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  /// Each step checks its own fields: this one holds the free-text account data,
+  /// so it is the only place that can be wrong before the server is involved.
+  String? _validate() {
+    if (_name.text.trim().length < 2) {
+      return 'اكتب اسمك بالكامل.';
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$').hasMatch(_email.text.trim())) {
+      return 'اكتب بريد شغل صحيح.';
+    }
+    if (_phone.text.replaceAll(RegExp(r'[^0-9]'), '').length < 8) {
+      return 'اكتب رقم موبايل صحيح.';
+    }
+    if (_password.text.length < 8) {
+      return 'كلمة المرور ٨ أحرف على الأقل.';
+    }
+    return null;
+  }
+
   Future<void> _openCompany(SetupOptions options) async {
+    final String? problem = _validate();
+    if (problem != null) {
+      setState(() => _error = problem);
+      return;
+    }
+    setState(() => _error = null);
     final OnboardingDraft draft = OnboardingDraft(
       ownerName: _name.text.trim(),
       workEmail: _email.text.trim(),
@@ -99,6 +124,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               phone: _phone,
               password: _password,
             ),
+            if (_error != null)
+              AppInfoPanel(icon: Icons.error_outline_rounded, title: _error!),
             const AppInfoPanel(
               icon: Icons.verified_user_outlined,
               title: AppStrings.registerTrialPanel,

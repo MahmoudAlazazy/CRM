@@ -41,6 +41,27 @@ export class TenantService {
     );
   }
 
+  /**
+   * Provisioning a brand-new company (self-serve signup): the tenant row is created
+   * in the platform window, then the same transaction switches to that tenant so
+   * every following insert passes its RLS check. One transaction means a failure
+   * halfway leaves no half-made company behind.
+   */
+  async runForNewTenant<T>(
+    work: (tx: TenantTx, setTenant: (tenantId: string) => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(
+      async (tx) => {
+        await tx.$executeRaw`SELECT set_config('app.is_platform', 'true', true)`;
+        const setTenant = async (tenantId: string) => {
+          await tx.$executeRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+        };
+        return work(tx, setTenant);
+      },
+      { timeout: 30000, maxWait: 10000 },
+    );
+  }
+
   /** Auth paths that run before a tenant is known: a person may read their own memberships. */
   async runAsUser<T>(userId: string, work: (tx: TenantTx) => Promise<T>): Promise<T> {
     return this.prisma.$transaction(

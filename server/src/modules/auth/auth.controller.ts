@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Headers, HttpCode, Ip, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
-import { AcceptInvitationDto, LoginDto, RefreshDto } from './dto/auth.dto';
+import { AcceptInvitationDto, LoginDto, RefreshDto, RegisterDto } from './dto/auth.dto';
 import { Public } from '../../common/decorators/public.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -19,6 +19,15 @@ export class AuthController {
   @ApiOperation({ summary: 'دخول ببريد وكلمة مرور' })
   login(@Body() dto: LoginDto, @Ip() ip: string, @Headers('user-agent') userAgent?: string) {
     return this.auth.login(dto, ip, userAgent);
+  }
+
+  @Public()
+  @RateLimit({ limit: 5, windowSeconds: 60 })
+  @Post('register')
+  @HttpCode(201)
+  @ApiOperation({ summary: 'تسجيل شركة جديدة وحساب صاحبها (تجربة ٣٠ يوم)' })
+  register(@Body() dto: RegisterDto) {
+    return this.auth.register(dto);
   }
 
   @Public()

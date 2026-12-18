@@ -1,0 +1,15 @@
+
+> sakna-crm-server@0.1.0 test
+> jest --runInBand
+
+PASS test/auth.spec.ts (5.158 s)
+PASS test/leads.spec.ts
+PASS test/tenant-isolation.spec.ts
+PASS test/rbac.spec.ts
+PASS test/validation.spec.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       59 passed, 59 total
+Snapshots:   0 total
+Time:        9.904 s, estimated 10 s
+Ran all test suites.

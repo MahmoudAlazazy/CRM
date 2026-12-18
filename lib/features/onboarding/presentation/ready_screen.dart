@@ -1,23 +1,41 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/api/api_client.dart';
 import '../../../../core/di/app_scope.dart';
 import '../../../../core/strings/app_strings.dart';
 import '../../../../core/utils/arabic_digits.dart';
 import '../../../../core/widgets/app_info_panel.dart';
 import '../../../../core/widgets/setup_header.dart';
 import '../../../../core/widgets/setup_scaffold.dart';
-import '../../home/presentation/home_screen.dart';
+import '../../auth/presentation/login_screen.dart';
 import '../domain/onboarding_draft.dart';
 import '../domain/setup_options.dart';
 import 'onboarding_labels.dart';
 import 'widgets/setup_summary_card.dart';
 
-/// Setup step 7 of 7: review and open the workspace.
-class ReadyScreen extends StatelessWidget {
+/// Setup step 7 of 7: review and create the company.
+///
+/// This is the only place setup reaches the server. The button creates the
+/// company (owner, roles, pipeline, trial) and then sends the person to sign in;
+/// while it runs the footer is disabled, and a failure keeps the person on this
+/// step with the server's message — no account is left half-made, and the app
+/// never opens the workspace from here.
+class ReadyScreen extends StatefulWidget {
   const ReadyScreen({required this.draft, required this.options, super.key});
 
   final OnboardingDraft draft;
   final SetupOptions options;
+
+  @override
+  State<ReadyScreen> createState() => _ReadyScreenState();
+}
+
+class _ReadyScreenState extends State<ReadyScreen> {
+  bool _submitting = false;
+  String? _error;
+
+  OnboardingDraft get draft => widget.draft;
+  SetupOptions get options => widget.options;
 
   String get _companyValue =>
       draft.companyName.isEmpty ? AppStrings.notSet : draft.companyName;
@@ -69,13 +87,37 @@ class ReadyScreen extends StatelessWidget {
     ];
   }
 
-  Future<void> _openWorkspace(BuildContext context) async {
-    await AppScope.of(context).completeOnboarding(draft);
-    if (!context.mounted) {
+  Future<void> _createAccount() async {
+    if (_submitting) {
       return;
     }
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+
+    try {
+      await AppScope.of(context).completeOnboarding(draft);
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _error = error.message;
+      });
+      return;
+    } on ApiUnreachable catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _error = error.message;
+      });
+      return;
+    }
+
+    if (!mounted) return;
+    setState(() => _submitting = false);
     await Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
       (Route<dynamic> route) => false,
     );
   }
@@ -94,9 +136,15 @@ class ReadyScreen extends StatelessWidget {
         centered: true,
       ),
       footerLabel: AppStrings.readyAction,
-      onFooter: () => _openWorkspace(context),
+      footerLoading: _submitting,
+      onFooter: _createAccount,
       children: <Widget>[
         SetupSummaryCard(entries: _entries),
+        if (_error != null)
+          AppInfoPanel(
+            icon: Icons.error_outline_rounded,
+            title: _error!,
+          ),
         const AppInfoPanel(
           icon: Icons.info_outline_rounded,
           title: AppStrings.readyNote,

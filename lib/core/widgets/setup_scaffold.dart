@@ -14,6 +14,7 @@ class SetupScaffold extends StatelessWidget {
     required this.children,
     required this.footerLabel,
     required this.onFooter,
+    this.footerLoading = false,
     super.key,
   });
 
@@ -21,6 +22,9 @@ class SetupScaffold extends StatelessWidget {
   final List<Widget> children;
   final String footerLabel;
   final VoidCallback onFooter;
+
+  /// While the step's work is in flight the action is disabled and shows a spinner.
+  final bool footerLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,11 @@ class SetupScaffold extends StatelessWidget {
               ),
             ),
           ),
-          _SetupFooter(label: footerLabel, onPressed: onFooter),
+          _SetupFooter(
+            label: footerLabel,
+            onPressed: onFooter,
+            isLoading: footerLoading,
+          ),
         ],
       ),
     );
@@ -57,10 +65,15 @@ class SetupScaffold extends StatelessWidget {
 }
 
 class _SetupFooter extends StatelessWidget {
-  const _SetupFooter({required this.label, required this.onPressed});
+  const _SetupFooter({
+    required this.label,
+    required this.onPressed,
+    this.isLoading = false,
+  });
 
   final String label;
   final VoidCallback onPressed;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +93,11 @@ class _SetupFooter extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          AppPrimaryButton(label: label, onPressed: onPressed),
+          AppPrimaryButton(
+            label: label,
+            onPressed: onPressed,
+            isLoading: isLoading,
+          ),
           const SizedBox(height: 6),
           Text(
             AppStrings.setupPreviewNote,

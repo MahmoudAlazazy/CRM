@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '@prisma/client';
-import { randomBytes } from 'crypto';
+import { randomBytes, randomUUID } from 'crypto';
 import { env } from '../../config/env';
 import { AppError, ErrorCode } from '../../common/errors/app-error';
 import { AuthContext } from '../../common/types/auth-context';
@@ -9,7 +9,9 @@ import { TenantService } from '../../common/tenant/tenant.service';
 import { AuditService } from '../audit/audit.service';
 import { PasswordService } from './password.service';
 import { IssuedTokens, TokenService } from './token.service';
-import { AcceptInvitationDto, LoginDto } from './dto/auth.dto';
+import { AcceptInvitationDto, LoginDto, RegisterDto } from './dto/auth.dto';
+import { SYSTEM_ROLES } from './permissions';
+import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
 
 const MAX_FAILED_LOGINS = 5;
 const LOCK_MINUTES = 15;
@@ -23,6 +25,140 @@ export class AuthService {
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
   ) {}
+
+  /**
+   * Self-serve signup: one transaction creates the company, its owner, the five
+   * system roles, the default sales pipeline and a trial subscription. Nothing is
+   * written until the last step, so an abandoned form leaves no partial account,
+   * and no tokens are issued — the owner signs in afterwards like everyone else.
+   */
+  async register(dto: RegisterDto) {
+    const email = dto.email.trim().toLowerCase();
+    const taken = await this.prisma.user.findUnique({ where: { email }, select: { id: true } });
+    if (taken) {
+      throw AppError.conflict('هذا البريد مسجل بالفعل. سجّل الدخول أو استخدم بريداً آخر.', [
+        { field: 'email', code: 'taken' },
+      ]);
+    }
+
+    const passwordHash = await this.passwords.hash(dto.password);
+    const permissions = await this.prisma.permission.findMany({ select: { id: true, key: true } });
+    const permissionByKey = new Map(permissions.map((row) => [row.key, row.id]));
+    const timezone = dto.timezone?.trim() || 'Africa/Cairo';
+
+    return this.tenant.runForNewTenant(async (tx, setTenant) => {
+      // The tenant row is written under its own RLS policy, so the id is made here
+      // and the transaction switches to it before the insert.
+      const tenantId = randomUUID();
+      await setTenant(tenantId);
+      const tenant = await tx.tenant.create({
+        data: {
+          id: tenantId,
+          slug: this.slugFor(dto.companyName),
+          name: dto.companyName.trim(),
+          industryCode: 'real_estate',
+          countryCode: 'EG',
+          defaultCurrency: 'EGP',
+          timezone,
+          status: 'active',
+          planCode: TRIAL_PLAN_CODE,
+        },
+      });
+
+      const user = await tx.user.create({
+        data: {
+          email,
+          fullName: dto.ownerName.trim(),
+          phoneE164: dto.phone?.trim() || null,
+          passwordHash,
+          emailVerifiedAt: new Date(),
+          status: 'active',
+          timezone,
+        },
+      });
+
+      let ownerRoleId: string | null = null;
+      for (const roleSeed of SYSTEM_ROLES) {
+        const role = await tx.role.create({
+          data: {
+            tenantId: tenant.id,
+            key: roleSeed.key,
+            name: roleSeed.name,
+            description: roleSeed.description,
+            isSystem: true,
+            isAssignable: roleSeed.key !== 'system_owner',
+          },
+        });
+        if (roleSeed.key === 'company_owner') ownerRoleId = role.id;
+        for (const key of roleSeed.permissions) {
+          const permissionId = permissionByKey.get(key);
+          if (!permissionId) continue;
+          await tx.rolePermission.create({
+            data: { tenantId: tenant.id, roleId: role.id, permissionId },
+          });
+        }
+      }
+
+      const membership = await tx.membership.create({
+        data: {
+          tenantId: tenant.id,
+          userId: user.id,
+          roleId: ownerRoleId!,
+          status: 'active',
+          acceptedAt: new Date(),
+        },
+      });
+
+      await tx.pipeline.create({
+        data: {
+          tenantId: tenant.id,
+          name: DEFAULT_PIPELINE_NAME,
+          entityType: 'lead',
+          isDefault: true,
+          position: 0,
+          stages: { create: DEFAULT_STAGES.map((stage) => ({ ...stage })) },
+        },
+      });
+
+      await tx.tenantCounter.create({ data: { tenantId: tenant.id, key: 'lead', value: 0 } });
+
+      const plan = await tx.plan.findUnique({ where: { code: TRIAL_PLAN_CODE } });
+      const trialDays = plan?.trialDays ?? 30;
+      const trialEndsAt = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000);
+      if (plan) {
+        await tx.subscription.create({
+          data: {
+            tenantId: tenant.id,
+            planId: plan.id,
+            status: 'trial',
+            trialEndsAt,
+            createdBy: user.id,
+          },
+        });
+      }
+
+      return {
+        tenantId: tenant.id,
+        tenantName: tenant.name,
+        userId: user.id,
+        email: user.email,
+        membershipId: membership.id,
+        trialEndsAt,
+      };
+    });
+  }
+
+  /** A readable, unique slug; Arabic company names fall back to a neutral stem. */
+  private slugFor(companyName: string): string {
+    const stem =
+      companyName
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .slice(0, 24) || 'company';
+    return `${stem}-${randomBytes(4).toString('hex')}`;
+  }
 
   async login(dto: LoginDto, ipAddress?: string, userAgent?: string) {
     const email = dto.email.trim().toLowerCase();

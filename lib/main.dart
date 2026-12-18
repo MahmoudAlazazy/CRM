@@ -25,7 +25,7 @@ import 'features/leads/data/api_leads_repository.dart';
 import 'features/leads/domain/usecases/get_lead_profile.dart';
 import 'features/leads/domain/usecases/get_leads.dart';
 import 'features/leads/domain/usecases/get_pipeline.dart';
-import 'features/onboarding/data/mock_onboarding_repository.dart';
+import 'features/onboarding/data/api_onboarding_repository.dart';
 import 'features/onboarding/domain/usecases/complete_onboarding.dart';
 import 'features/onboarding/domain/usecases/get_setup_options.dart';
 import 'features/projects/data/mock_projects_repository.dart';
@@ -66,8 +66,9 @@ Future<void> main() async {
   const MockHomeRepository homeRepository = MockHomeRepository();
   const MockConversationRepository conversationRepository =
       MockConversationRepository();
-  const MockOnboardingRepository onboardingRepository =
-      MockOnboardingRepository();
+  final ApiOnboardingRepository onboardingRepository = ApiOnboardingRepository(
+    client: apiClient,
+  );
   const MockStaffRepository staffRepository = MockStaffRepository();
   const MockTodayRepository todayRepository = MockTodayRepository();
   const MockAgendaRepository agendaRepository = MockAgendaRepository();
@@ -98,8 +99,8 @@ Future<void> main() async {
           getConversations: const GetConversations(conversationRepository),
           getConversationThread: const GetConversationThread(conversationRepository),
           getPipeline: GetPipeline(leadsRepository),
-          getSetupOptions: const GetSetupOptions(onboardingRepository),
-          completeOnboarding: const CompleteOnboarding(onboardingRepository),
+          getSetupOptions: GetSetupOptions(onboardingRepository),
+          completeOnboarding: CompleteOnboarding(onboardingRepository),
           getEmployeeProfile: const GetEmployeeProfile(staffRepository),
           getTodayWork: const GetTodayWork(todayRepository),
           getAgenda: const GetAgenda(agendaRepository),
