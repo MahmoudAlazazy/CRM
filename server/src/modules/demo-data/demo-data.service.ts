@@ -231,6 +231,8 @@ export class DemoDataService {
       },
     });
 
+    await this.seedUnits(tx, { tenantId, membershipId });
+
     // Recent activity: the home list reads this, newest first.
     for (let index = 0; index < ACTIVITY_TITLES.length; index++) {
       await tx.activity.create({
@@ -248,5 +250,61 @@ export class DemoDataService {
         },
       });
     }
+  }
+
+  /**
+   * Two projects with sellable units, so "الوحدات المطابقة" can answer with
+   * something real. Prices straddle the seeded budgets (1.5M–3.1M).
+   */
+  async seedUnits(tx: TenantTx, input: { tenantId: string; membershipId: string }): Promise<number> {
+    const { tenantId } = input;
+    const existing = await tx.unit.count({ where: { tenantId, deletedAt: null } });
+    if (existing > 0) return 0;
+
+    const projects = [
+      { name: 'النخبة', city: 'التجمع الخامس', developer: 'النخبة للتطوير' },
+      { name: 'بالم هيلز', city: 'الشيخ زايد', developer: 'بالم هيلز' },
+    ];
+    const created: string[] = [];
+    for (const project of projects) {
+      const row = await tx.project.create({
+        data: { tenantId, name: project.name, city: project.city, developer: project.developer },
+      });
+      created.push(row.id);
+    }
+
+    const units: Array<{ type: string; bedrooms: number; area: number; price: number }> = [
+      { type: 'apartment', bedrooms: 2, area: 110, price: 1_150_000 },
+      { type: 'apartment', bedrooms: 3, area: 145, price: 1_450_000 },
+      { type: 'apartment', bedrooms: 3, area: 160, price: 1_620_000 },
+      { type: 'apartment', bedrooms: 4, area: 185, price: 2_100_000 },
+      { type: 'villa', bedrooms: 4, area: 240, price: 2_450_000 },
+      { type: 'villa', bedrooms: 5, area: 300, price: 3_050_000 },
+      { type: 'apartment', bedrooms: 2, area: 105, price: 980_000 },
+      { type: 'villa', bedrooms: 4, area: 260, price: 2_750_000 },
+    ];
+
+    let counter = await tx.unit.count({ where: { tenantId } });
+    for (let index = 0; index < units.length; index++) {
+      const unit = units[index];
+      counter += 1;
+      await tx.unit.create({
+        data: {
+          tenantId,
+          projectId: created[index % created.length],
+          code: `U-${1000 + counter}`,
+          unitType: unit.type,
+          bedrooms: unit.bedrooms,
+          bathrooms: Math.max(1, unit.bedrooms - 1),
+          areaSqm: unit.area,
+          price: unit.price,
+          downPayment: Math.round(unit.price * 0.1),
+          installmentYears: 8,
+          status: 'available',
+          floor: `${(index % 6) + 1}`,
+        },
+      });
+    }
+    return units.length;
   }
 }

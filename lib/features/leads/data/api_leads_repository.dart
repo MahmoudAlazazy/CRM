@@ -73,7 +73,7 @@ class ApiLeadsRepository implements LeadsRepository {
     final List<LeadFact> facts = <LeadFact>[
       if ((json['projectName'] as String?)?.isNotEmpty ?? false)
         LeadFact(label: 'المشروع', value: json['projectName'] as String),
-      if (lead.budgetValue > 0) LeadFact(label: 'الميزانية', value: 'لحد ${lead.budget}'),
+      if (lead.budgetValue > 0) LeadFact(label: 'الميزانية', value: lead.budget),
       if ((json['requirement'] as String?)?.isNotEmpty ?? false)
         LeadFact(label: 'الطلب', value: json['requirement'] as String),
       if ((json['unitType'] as String?) != null)
@@ -203,17 +203,31 @@ String sourceLabel(String? source) {
 
 /// "4,8 مليون ج.م" — the same shape the list always used.
 String formatBudget(double amount, String currency) {
-  final String symbol = currency == 'EGP' ? 'ج.م' : currency;
+  final String unit = currency == 'EGP' ? 'جنيه' : currency;
+  if (amount <= 0) return 'بدون ميزانية';
   if (amount >= 1000000) {
-    final String millions = (amount / 1000000).toStringAsFixed(1).replaceAll('.', ',');
-    return '$millions مليون $symbol';
+    final double millions = amount / 1000000;
+    // 1.5 reads «١٫٥», 2.0 reads «٢» — never «٢٫٠».
+    final String number = millions == millions.roundToDouble()
+        ? _arabicDigits(millions.toStringAsFixed(0))
+        : _arabicDigits(millions.toStringAsFixed(1)).replaceAll('.', '٫');
+    return '$number مليون $unit';
   }
   if (amount >= 1000) {
-    final String thousands = (amount / 1000).toStringAsFixed(0);
-    return '$thousands ألف $symbol';
+    return '${_arabicDigits((amount / 1000).toStringAsFixed(0))} ألف $unit';
   }
-  if (amount <= 0) return 'بدون ميزانية';
-  return '${amount.toStringAsFixed(0)} $symbol';
+  return '${_arabicDigits(amount.toStringAsFixed(0))} $unit';
+}
+
+/// The same figure in Arabic-Indic digits, so the card never mixes scripts.
+String _arabicDigits(String value) {
+  const List<String> western = <String>['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  const List<String> arabic = <String>['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  String out = value;
+  for (int i = 0; i < western.length; i++) {
+    out = out.replaceAll(western[i], arabic[i]);
+  }
+  return out;
 }
 
 ContactLogEntry _activityFromJson(Map<String, dynamic> json) {

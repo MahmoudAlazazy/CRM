@@ -41,7 +41,15 @@ async function main(): Promise<void> {
       where: { tenantId: membership.tenantId, isSeed: true },
     });
     if (existing > 0) {
-      console.log(`Already seeded: ${existing} starter leads in «${membership.tenant.name}». Nothing changed.`);
+      // Leads are already there; the projects and units may still be missing.
+      const units = await tenantService.run(membership.tenantId, (tx) =>
+        demoData.seedUnits(tx, { tenantId: membership.tenantId, membershipId: membership.id }),
+      );
+      console.log(
+        units > 0
+          ? `Leads were already seeded; added ${units} units to «${membership.tenant.name}».`
+          : `Already seeded: ${existing} starter leads in «${membership.tenant.name}». Nothing changed.`,
+      );
       return;
     }
 
