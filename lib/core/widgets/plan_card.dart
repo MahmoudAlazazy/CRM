@@ -22,6 +22,7 @@ class PlanCard extends StatelessWidget {
     required this.actionLabel,
     required this.selected,
     required this.onTap,
+    this.compact = false,
     super.key,
   });
 
@@ -41,6 +42,10 @@ class PlanCard extends StatelessWidget {
 
   final bool selected;
   final VoidCallback onTap;
+
+  /// A shorter card for a single plan on a settings screen: the limits sit side
+  /// by side and the footnote moves out of the card.
+  final bool compact;
 
   /// Proportions taken from the approved reference card.
   static const double _blobTop = 0.128;
@@ -94,40 +99,64 @@ class PlanCard extends StatelessWidget {
                       SizedBox(
                         height: h * (_blobBottom - _blobTop),
                         width: double.infinity,
-                        child: _Blob(priceLabel: priceLabel, periodLabel: periodLabel),
+                        child: _Blob(
+                          priceLabel: priceLabel,
+                          periodLabel: periodLabel,
+                          compact: compact,
+                        ),
                       ),
                       SizedBox(height: h * _featuresTop - h * _blobBottom),
                       SizedBox(
                         height: h * (_featuresBottom - _featuresTop),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: <Widget>[
-                              for (final String limit in limits)
-                                Text(
-                                  limit,
-                                  textAlign: TextAlign.center,
-                                  style: AppTypography.caption.copyWith(
-                                    fontSize: 10,
-                                    color: AppColors.textMuted,
+                          child: compact
+                              ? Center(
+                                  child: Wrap(
+                                    alignment: WrapAlignment.center,
+                                    spacing: 14,
+                                    runSpacing: 6,
+                                    children: <Widget>[
+                                      for (final String limit in limits)
+                                        Text(
+                                          limit,
+                                          style: AppTypography.caption.copyWith(
+                                            fontSize: 10,
+                                            color: AppColors.textMuted,
+                                          ),
+                                        ),
+                                    ],
                                   ),
+                                )
+                              : Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: <Widget>[
+                                    for (final String limit in limits)
+                                      Text(
+                                        limit,
+                                        textAlign: TextAlign.center,
+                                        style: AppTypography.caption.copyWith(
+                                          fontSize: 10,
+                                          color: AppColors.textMuted,
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                            ],
-                          ),
                         ),
                       ),
                       const Spacer(),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 26),
-                        child: Text(
-                          footnote,
-                          style: AppTypography.caption.copyWith(
-                            fontSize: 9.5,
-                            color: AppColors.textSecondary,
+                      if (!compact)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 26),
+                          child: Text(
+                            footnote,
+                            style: AppTypography.caption.copyWith(
+                              fontSize: 9.5,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -194,10 +223,15 @@ class _BarEnd extends StatelessWidget {
 /// The blob: full width, rounded at the top like the card, wavy at the bottom,
 /// with a soft shadow of its own hue just under the wave.
 class _Blob extends StatelessWidget {
-  const _Blob({required this.priceLabel, required this.periodLabel});
+  const _Blob({
+    required this.priceLabel,
+    required this.periodLabel,
+    this.compact = false,
+  });
 
   final String priceLabel;
   final String periodLabel;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -232,18 +266,18 @@ class _Blob extends StatelessWidget {
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: EdgeInsets.only(top: compact ? 5 : 12),
                   child: Column(
                     children: <Widget>[
                       Text(
                         priceLabel,
                         style: AppTypography.metric.copyWith(
-                          fontSize: 34,
+                          fontSize: compact ? 25 : 34,
                           height: 1,
                           color: AppColors.textOnPrimary,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      SizedBox(height: compact ? 1 : 3),
                       Text(
                         periodLabel,
                         style: AppTypography.caption.copyWith(

@@ -70,7 +70,7 @@ class AppPageHeader extends StatelessWidget {
                   AppSpacing.page,
                   AppSpacing.sm,
                   AppSpacing.page,
-                  26,
+                  34,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -84,7 +84,7 @@ class AppPageHeader extends StatelessWidget {
                     Text(
                       headline,
                       textAlign: TextAlign.start,
-                      style: AppTypography.heroTitle,
+                      style: AppTypography.heroTitle.copyWith(height: 1.32),
                     ),
                     if (description != null) ...<Widget>[
                       const SizedBox(height: 2),

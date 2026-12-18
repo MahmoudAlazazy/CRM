@@ -179,7 +179,7 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           SizedBox(
-            height: 396,
+            height: 300,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               child: PlanCard(
@@ -192,9 +192,18 @@ class _SettingsBillingScreenState extends State<SettingsBillingScreen> {
                     : AppStrings.billingActive,
                 actionLabel: AppStrings.settingsBillingUpgrade,
                 selected: true,
+                compact: true,
                 onTap: _openPlans,
               ),
             ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            overview.isTrial
+                ? AppStrings.billingTrialNote(overview.daysLeft ?? 0)
+                : AppStrings.billingActive,
+            textAlign: TextAlign.center,
+            style: AppTypography.caption.copyWith(fontSize: 11),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
