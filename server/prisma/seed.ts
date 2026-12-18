@@ -285,6 +285,9 @@ async function main() {
     { email: 'assistant@sakna.dev', fullName: 'ندى سمير', phone: '+201000000004', tenant: demo, role: 'assistant', platformOwner: false },
     { email: 'platform@sakna.dev', fullName: 'مسؤول المنصة', phone: '+201000000005', tenant: platform, role: 'system_owner', platformOwner: true },
     { email: 'owner@nile-estates.dev', fullName: 'نور حسن', phone: '+201000000006', tenant: nile, role: 'company_owner', platformOwner: false },
+    { email: 'sales2@sakna.dev', fullName: 'كريم منصور', phone: '+201000000007', tenant: demo, role: 'sales', platformOwner: false },
+    { email: 'manager@nile-estates.dev', fullName: 'سلمى فؤاد', phone: '+201000000008', tenant: nile, role: 'team_manager', platformOwner: false },
+    { email: 'sales@nile-estates.dev', fullName: 'حسن عادل', phone: '+201000000009', tenant: nile, role: 'sales', platformOwner: false },
   ];
 
   const membershipIds: Record<string, string> = {};
@@ -332,6 +335,10 @@ async function main() {
   const managerMembership = membershipIds['manager@sakna.dev'];
   const salesMembership = membershipIds['sales@sakna.dev'];
   const assistantMembership = membershipIds['assistant@sakna.dev'];
+  const sales2Membership = membershipIds['sales2@sakna.dev'];
+  const nileOwnerMembership = membershipIds['owner@nile-estates.dev'];
+  const nileManagerMembership = membershipIds['manager@nile-estates.dev'];
+  const nileSalesMembership = membershipIds['sales@nile-estates.dev'];
 
   const company = await prisma.company.create({
     data: {
@@ -361,6 +368,14 @@ async function main() {
     { fullName: 'شريف جمال', phone: '01266778899', source: 'facebook', stage: 'new', owner: ownerMembership, budget: 1500000, unitType: 'office', requirement: 'مكتب إداري صغير', project: 'وسط البلد' },
     { fullName: 'رانيا عادل', phone: '01033445566', source: 'referral', stage: 'negotiation', owner: salesMembership, budget: 8400000, unitType: 'villa', requirement: 'فيلا تاون هاوس', project: 'الشيخ زايد' },
     { fullName: 'طارق منصور', phone: '01144556677', source: 'website', stage: 'contacted', owner: salesMembership, budget: 2100000, unitType: 'apartment', requirement: 'انتقال من الإسكندرية', project: 'العاصمة الإدارية' },
+    { fullName: 'مروة الشريف', phone: '01066554433', source: 'whatsapp', stage: 'viewing', owner: sales2Membership, budget: 4300000, unitType: 'apartment', requirement: 'شقة ١٥٠ متر بتشطيب كامل', project: 'التجمع الخامس' },
+    { fullName: 'عمر الجندي', phone: '01199887744', source: 'call', stage: 'new', owner: sales2Membership, budget: 1800000, unitType: 'studio', requirement: 'استوديو قريب من المترو', project: 'المعادي' },
+    { fullName: 'سلمى رأفت', phone: '01288112233', source: 'instagram', stage: 'negotiation', owner: sales2Membership, budget: 6800000, unitType: 'villa', requirement: 'فيلا مستقلة بحديقة', project: 'الشيخ زايد' },
+    { fullName: 'خالد الشامي', phone: '01077332211', source: 'referral', stage: 'contacted', owner: sales2Membership, budget: 3400000, unitType: 'apartment', requirement: 'شقة للاستثمار مع إدارة إيجار', project: 'العاصمة الإدارية' },
+    { fullName: 'إيمان صلاح', phone: '01155443322', source: 'website', stage: 'new', owner: sales2Membership, budget: 5200000, unitType: 'duplex', requirement: 'دوبلكس لأول سكن', project: 'التجمع الأول' },
+    { fullName: 'أيمن رشدي', phone: '01222334455', source: 'walk_in', stage: 'viewing', owner: managerMembership, budget: 7600000, unitType: 'villa', requirement: 'تاون هاوس بمقدم مريح', project: 'الشيخ زايد' },
+    { fullName: 'نهى فتحي', phone: '01033442211', source: 'facebook', stage: 'won', owner: sales2Membership, budget: 2850000, unitType: 'apartment', requirement: 'شقة استلام فوري', project: 'مدينة نصر' },
+    { fullName: 'زياد الشرقاوي', phone: '01166778822', source: 'whatsapp', stage: 'lost', owner: assistantMembership, budget: 1200000, unitType: 'studio', requirement: 'الميزانية أقل من المعروض', project: 'المعادي' },
   ];
 
   const leads = [];
@@ -490,6 +505,214 @@ async function main() {
     });
   }
 
+  const stageProbability = (key: string) => stages.find((stage) => stage.key === key)!.probability;
+
+  const dealSeeds = [
+    { title: 'شقة سارة إبراهيم — التجمع الخامس', lead: 0, stage: 'viewing', amount: 4800000, owner: salesMembership, closeInDays: 24 },
+    { title: 'فيلا هبة السيد — الشيخ زايد', lead: 2, stage: 'negotiation', amount: 7200000, owner: managerMembership, closeInDays: 12 },
+    { title: 'دور أرضي أحمد فتحي — المعادي', lead: 3, stage: 'negotiation', amount: 3200000, owner: ownerMembership, closeInDays: 9 },
+    { title: 'شقة كريم نبيل — العاصمة الإدارية', lead: 5, stage: 'won', amount: 1950000, owner: salesMembership, closeInDays: -6 },
+    { title: 'دوبلكس نورهان عادل — التجمع الأول', lead: 4, stage: 'viewing', amount: 5500000, owner: salesMembership, closeInDays: 30 },
+    { title: 'شقة مروة الشريف — التجمع الخامس', lead: 12, stage: 'contacted', amount: 4300000, owner: sales2Membership, closeInDays: 40 },
+    { title: 'فيلا سلمى رأفت — الشيخ زايد', lead: 14, stage: 'negotiation', amount: 6800000, owner: sales2Membership, closeInDays: 16 },
+    { title: 'شقة نهى فتحي — مدينة نصر', lead: 19, stage: 'won', amount: 2850000, owner: sales2Membership, closeInDays: -2 },
+  ];
+
+  let dealCounter = 0;
+  for (const seed of dealSeeds) {
+    dealCounter += 1;
+    await prisma.deal.create({
+      data: {
+        tenantId: demo,
+        reference: `D-${2000 + dealCounter}`,
+        title: seed.title,
+        pipelineId: pipeline.id,
+        stageId: stageId(seed.stage),
+        stageEnteredAt: new Date(now - dealCounter * 86400_000),
+        amount: seed.amount,
+        currency: 'EGP',
+        probability: stageProbability(seed.stage),
+        expectedCloseDate: new Date(now + seed.closeInDays * 86400_000),
+        status: seed.stage === 'won' ? 'won' : 'open',
+        wonAt: seed.stage === 'won' ? new Date(now + seed.closeInDays * 86400_000) : null,
+        closedAt: seed.stage === 'won' ? new Date(now + seed.closeInDays * 86400_000) : null,
+        ownerMembershipId: seed.owner,
+        leadId: leads[seed.lead].id,
+        createdBy: ownerMembership,
+      },
+    });
+  }
+
+  // A second company with its own pipeline, leads and deals, so the isolation
+  // checks have real rows on both sides and its owner sees a working app.
+  const nilePipeline = await prisma.pipeline.findFirstOrThrow({
+    where: { tenantId: nile, isDefault: true },
+  });
+  const nileStages = await prisma.pipelineStage.findMany({
+    where: { tenantId: nile, pipelineId: nilePipeline.id },
+  });
+  const nileStageId = (key: string) => nileStages.find((stage) => stage.key === key)!.id;
+
+  await prisma.note.deleteMany({ where: { tenantId: nile } });
+  await prisma.activity.deleteMany({ where: { tenantId: nile } });
+  await prisma.task.deleteMany({ where: { tenantId: nile } });
+  await prisma.deal.deleteMany({ where: { tenantId: nile } });
+  await prisma.lead.deleteMany({ where: { tenantId: nile } });
+  await prisma.contact.deleteMany({ where: { tenantId: nile } });
+  await prisma.company.deleteMany({ where: { tenantId: nile } });
+
+  const nileCompany = await prisma.company.create({
+    data: {
+      tenantId: nile,
+      name: 'شركة النيل للتطوير',
+      domain: 'nile-dev.example',
+      industry: 'real_estate',
+      sizeBand: '11-50',
+      city: 'الجيزة',
+      countryCode: 'EG',
+      ownerMembershipId: nileManagerMembership,
+      createdBy: nileOwnerMembership,
+      notesSummary: 'شريك تطوير في مشروع النيل بلازا.',
+    },
+  });
+
+  const nileLeadSeeds = [
+    { fullName: 'منى عبد الله', phone: '01111222333', source: 'whatsapp', stage: 'viewing', owner: nileSalesMembership, budget: 3900000, requirement: 'شقة ١٢٠ متر في النيل بلازا', project: 'النيل بلازا' },
+    { fullName: 'حازم لطفي', phone: '01022334455', source: 'website', stage: 'contacted', owner: nileSalesMembership, budget: 5400000, requirement: 'دوبلكس بمقدم ٣٠٪', project: 'النيل بلازا' },
+    { fullName: 'ريهام عاطف', phone: '01233445566', source: 'referral', stage: 'new', owner: nileManagerMembership, budget: 2600000, requirement: 'شقة استلام فوري', project: 'الجيزة' },
+    { fullName: 'بلال صابر', phone: '01099883344', source: 'call', stage: 'negotiation', owner: nileOwnerMembership, budget: 6100000, requirement: 'فيلا بمسبح', project: '٦ أكتوبر' },
+    { fullName: 'أسماء نبيل', phone: '01188776655', source: 'instagram', stage: 'won', owner: nileSalesMembership, budget: 2100000, requirement: 'شقة استثمار', project: 'النيل بلازا' },
+  ];
+
+  const nileLeads = [];
+  let nileCounter = 0;
+  for (const seed of nileLeadSeeds) {
+    nileCounter += 1;
+    const normalized = seed.phone.startsWith('0') ? `+20${seed.phone.slice(1)}` : seed.phone;
+    const lead = await prisma.lead.create({
+      data: {
+        tenantId: nile,
+        reference: `N-${1000 + nileCounter}`,
+        fullName: seed.fullName,
+        phoneE164: normalized,
+        phoneRaw: seed.phone,
+        source: seed.source,
+        ownerMembershipId: seed.owner,
+        pipelineId: nilePipeline.id,
+        stageId: nileStageId(seed.stage),
+        status: seed.stage === 'won' ? 'converted' : 'open',
+        budgetAmount: seed.budget,
+        budgetCurrency: 'EGP',
+        requirement: seed.requirement,
+        unitType: 'apartment',
+        projectName: seed.project,
+        score: 50 + nileCounter * 5,
+        createdBy: nileOwnerMembership,
+        lastActivityAt: new Date(now - nileCounter * 7200_000),
+      },
+    });
+    nileLeads.push(lead);
+  }
+
+  await prisma.tenantCounter.upsert({
+    where: { tenantId_key: { tenantId: nile, key: 'lead' } },
+    update: { value: nileCounter },
+    create: { tenantId: nile, key: 'lead', value: nileCounter },
+  });
+
+  await prisma.contact.create({
+    data: {
+      tenantId: nile,
+      fullName: nileLeads[0].fullName,
+      firstName: nileLeads[0].fullName.split(' ')[0],
+      lastName: nileLeads[0].fullName.split(' ')[1] ?? null,
+      phoneE164: nileLeads[0].phoneE164,
+      email: 'mona@example.com',
+      companyId: nileCompany.id,
+      ownerMembershipId: nileSalesMembership,
+      sourceLeadId: nileLeads[0].id,
+      createdBy: nileOwnerMembership,
+    },
+  });
+
+  await prisma.activity.create({
+    data: {
+      tenantId: nile,
+      type: 'call',
+      subject: 'مكالمة أولى',
+      body: 'طلبت معاينة الوحدة يوم الخميس',
+      direction: 'outbound',
+      outcome: 'interested',
+      occurredAt: new Date(now - 4 * 3600_000),
+      leadId: nileLeads[0].id,
+      ownerMembershipId: nileSalesMembership,
+      createdBy: nileSalesMembership,
+      source: 'manual',
+    },
+  });
+
+  await prisma.task.create({
+    data: {
+      tenantId: nile,
+      title: 'متابعة عرض سعر حازم لطفي',
+      type: 'follow_up',
+      status: 'open',
+      priority: 'high',
+      dueAt: new Date(now + 6 * 3600_000),
+      assignedMembershipId: nileSalesMembership,
+      createdBy: nileOwnerMembership,
+      leadId: nileLeads[1].id,
+    },
+  });
+
+  await prisma.note.create({
+    data: {
+      tenantId: nile,
+      body: 'الميزانية قابلة للزيادة لو التسليم قبل يونيو.',
+      visibility: 'team',
+      authorMembershipId: nileManagerMembership,
+      leadId: nileLeads[1].id,
+    },
+  });
+
+  await prisma.deal.create({
+    data: {
+      tenantId: nile,
+      reference: 'N-D-2001',
+      title: 'شقة منى عبد الله — النيل بلازا',
+      pipelineId: nilePipeline.id,
+      stageId: nileStageId('viewing'),
+      amount: 3900000,
+      currency: 'EGP',
+      probability: nileStages.find((stage) => stage.key === 'viewing')!.probability,
+      expectedCloseDate: new Date(now + 18 * 86400_000),
+      status: 'open',
+      ownerMembershipId: nileSalesMembership,
+      leadId: nileLeads[0].id,
+      createdBy: nileOwnerMembership,
+    },
+  });
+
+  await prisma.deal.create({
+    data: {
+      tenantId: nile,
+      reference: 'N-D-2002',
+      title: 'شقة أسماء نبيل — النيل بلازا',
+      pipelineId: nilePipeline.id,
+      stageId: nileStageId('won'),
+      amount: 2100000,
+      currency: 'EGP',
+      probability: 100,
+      expectedCloseDate: new Date(now - 3 * 86400_000),
+      status: 'won',
+      wonAt: new Date(now - 3 * 86400_000),
+      closedAt: new Date(now - 3 * 86400_000),
+      ownerMembershipId: nileSalesMembership,
+      leadId: nileLeads[4].id,
+      createdBy: nileOwnerMembership,
+    },
+  });
+
   const billing = await seedBilling(tenantIds);
 
   const [leadCount, contactCount, activityCount, taskCount, noteCount] = await Promise.all([
@@ -510,7 +733,10 @@ async function main() {
   console.log('    sales@sakna.dev          سيلز');
   console.log('    assistant@sakna.dev      مساعد');
   console.log('    platform@sakna.dev       صاحب السيستم');
+  console.log('    sales2@sakna.dev         سيلز تاني (فريق تحت المدير)');
   console.log('    owner@nile-estates.dev   صاحب شركة النيل (عزل المستأجرين)');
+  console.log('    manager@nile-estates.dev مدير فريق في شركة النيل');
+  console.log('    sales@nile-estates.dev   سيلز في شركة النيل');
 }
 
 main()
