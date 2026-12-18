@@ -64,4 +64,17 @@ class HomeOverview {
   final List<HomeStat> stats;
   final MonthlyGoal goal;
   final List<ActivityItem> activities;
+
+  /// The same overview with a different header — the greeting and the date come
+  /// from the signed-in user and the clock, not from the data source.
+  HomeOverview copyWith({String? dateLabel, String? greeting, String? agendaNote}) {
+    return HomeOverview(
+      dateLabel: dateLabel ?? this.dateLabel,
+      greeting: greeting ?? this.greeting,
+      agendaNote: agendaNote ?? this.agendaNote,
+      stats: stats,
+      goal: goal,
+      activities: activities,
+    );
+  }
 }

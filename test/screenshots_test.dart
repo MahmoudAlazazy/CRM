@@ -152,7 +152,7 @@ void main() {
   });
 
   testWidgets('02 home', (WidgetTester tester) async {
-    await pumpScreen(tester, const HomeScreen());
+    await pumpScreen(tester, HomeScreen(now: DateTime(2026, 12, 19, 9, 30)));
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/02-home.png'),

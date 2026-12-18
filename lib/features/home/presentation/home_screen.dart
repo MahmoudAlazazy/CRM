@@ -11,8 +11,10 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
 import '../../../core/navigation/nav_tab_router.dart';
 import '../../account/presentation/account_screen.dart';
+import '../../auth/domain/session.dart';
 import '../../conversations/presentation/conversations_screen.dart';
 import '../../leads/presentation/leads_screen.dart';
+import '../domain/home_greeting.dart';
 import '../domain/home_overview.dart';
 import 'widgets/activity_list_card.dart';
 import 'widgets/home_hero.dart';
@@ -21,7 +23,11 @@ import 'widgets/monthly_goal_card.dart';
 
 /// Screen 2: today's overview.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({this.now, super.key});
+
+  /// Fixed clock for tests and screenshots; the app passes nothing and the
+  /// header reads the real device time.
+  final DateTime? now;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -62,6 +68,15 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           }
 
+          // The name and the clock are the device's, not the demo data's: the
+          // header must greet the person who actually signed in, at their hour.
+          final Session? session = AppScope.sessionOf(context).session;
+          final DateTime now = widget.now ?? DateTime.now();
+          final HomeOverview live = overview.copyWith(
+            greeting: greetingFor(now, session?.account?.name),
+            dateLabel: dateLabelFor(now),
+          );
+
           return Column(
             children: <Widget>[
               Expanded(
@@ -69,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      HomeHero(overview: overview, onOpenAgenda: _openLeads),
+                      HomeHero(overview: live, onOpenAgenda: _openLeads),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           AppSpacing.page,
@@ -80,14 +95,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            HomeStatsRow(stats: overview.stats),
+                            HomeStatsRow(stats: live.stats),
                             const SizedBox(height: 30),
-                            MonthlyGoalCard(goal: overview.goal),
+                            MonthlyGoalCard(goal: live.goal),
                             const SizedBox(height: 25),
                             const _ActivitySectionHeader(),
                             const SizedBox(height: 10),
                             ActivityListCard(
-                              activities: overview.activities,
+                              activities: live.activities,
                               onTap: (_) => _openLeads(),
                             ),
                           ],
