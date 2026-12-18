@@ -241,7 +241,7 @@ abstract final class AppStrings {
   static const String registerEmailLabel = 'بريد العمل';
   static const String registerEmailHint = 'اكتب البريد الإلكتروني';
   static const String registerPhoneLabel = 'رقم الموبايل';
-  static const String registerPhoneHint = 'اكتب رقم الموبايل';
+  static const String registerPhoneHint = '01xxxxxxxxx';
   static const String registerPasswordLabel = 'كلمة المرور';
   static const String registerPasswordHint = 'اكتب كلمة مرور';
   static const String registerTrialPanel = 'تجربة مجانية ٣٠ يوم من غير فيزا';

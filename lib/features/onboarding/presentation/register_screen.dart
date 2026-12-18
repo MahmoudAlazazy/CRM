@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_info_panel.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/phone_field.dart';
 import '../../../core/widgets/setup_header.dart';
 import '../../../core/widgets/setup_scaffold.dart';
 import '../domain/onboarding_draft.dart';
@@ -28,6 +29,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _email = TextEditingController();
   final TextEditingController _phone = TextEditingController();
+  String _phoneE164 = '';
   final TextEditingController _password = TextEditingController();
 
   Future<SetupOptions>? _options;
@@ -76,7 +78,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final OnboardingDraft draft = OnboardingDraft(
       ownerName: _name.text.trim(),
       workEmail: _email.text.trim(),
-      phone: _phone.text.trim(),
+      phone: _phoneE164.isEmpty
+          ? _phone.text.trim()
+          : _phoneE164,
       password: _password.text,
     );
     await Navigator.of(context).push(
@@ -124,6 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               email: _email,
               phone: _phone,
               password: _password,
+              onPhoneChanged: (String value) => _phoneE164 = value,
             ),
             if (_error != null)
               AppInfoPanel(icon: Icons.error_outline_rounded, title: _error!),
@@ -156,12 +161,14 @@ class _RegisterCard extends StatelessWidget {
     required this.email,
     required this.phone,
     required this.password,
+    required this.onPhoneChanged,
   });
 
   final TextEditingController name;
   final TextEditingController email;
   final TextEditingController phone;
   final TextEditingController password;
+  final ValueChanged<String> onPhoneChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -202,18 +209,13 @@ class _RegisterCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          AppTextField(
+          PhoneField(
             label: AppStrings.registerPhoneLabel,
             hint: AppStrings.registerPhoneHint,
             controller: phone,
+            onChanged: onPhoneChanged,
             height: 44,
             labelGap: 8,
-            keyboardType: TextInputType.phone,
-            trailing: Icon(
-              Icons.phone_outlined,
-              size: 18,
-              color: AppColors.textSecondary,
-            ),
           ),
           const SizedBox(height: 10),
           AppTextField(
