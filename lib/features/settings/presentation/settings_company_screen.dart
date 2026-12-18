@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
+import '../../../core/navigation/open_screen.dart';
 import '../../../core/navigation/permission_gate.dart';
 import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -12,6 +13,17 @@ import '../../../core/widgets/app_settings_row.dart';
 import '../../../core/widgets/app_page_header.dart';
 import '../../auth/domain/app_permission.dart';
 import '../../auth/presentation/session_controller.dart';
+import 'settings_audit_screen.dart';
+import 'settings_billing_screen.dart';
+import 'settings_channels_screen.dart';
+import 'settings_fields_screen.dart';
+import 'settings_notifications_screen.dart';
+import 'settings_replies_screen.dart';
+import 'settings_roles_screen.dart';
+import 'settings_routing_screen.dart';
+import 'settings_staff_screen.dart';
+import 'settings_stages_screen.dart';
+
 
 /// Guide screen: الإعدادات — company details and the eleven settings sections.
 class SettingsCompanyScreen extends StatelessWidget {
@@ -86,6 +98,38 @@ class SettingsCompanyScreen extends StatelessWidget {
       'الباقة والفواتير',
     ),
   ];
+
+
+  /// The screen behind a section row. Kept next to the list so a new section
+  /// cannot be added without a destination.
+  static WidgetBuilder _builderFor(AppScreen screen) {
+    switch (screen) {
+      case AppScreen.settingsStaff:
+        return (_) => const SettingsStaffScreen();
+      case AppScreen.settingsRoles:
+        return (_) => const SettingsRolesScreen();
+      case AppScreen.settingsChannels:
+        return (_) => const SettingsChannelsScreen();
+      case AppScreen.settingsRouting:
+        return (_) => const SettingsRoutingScreen();
+      case AppScreen.settingsStages:
+        return (_) => const SettingsStagesScreen();
+      case AppScreen.settingsFields:
+        return (_) => const SettingsFieldsScreen();
+      case AppScreen.settingsReplies:
+        return (_) => const SettingsRepliesScreen();
+      case AppScreen.settingsNotifications:
+        return (_) => const SettingsNotificationsScreen();
+      case AppScreen.settingsAudit:
+        return (_) => const SettingsAuditScreen();
+      case AppScreen.settingsBilling:
+        return (_) => const SettingsBillingScreen();
+      case AppScreen.settingsCompany:
+        return (_) => const SettingsCompanyScreen();
+      default:
+        return (_) => const SettingsCompanyScreen();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +220,9 @@ class SettingsCompanyScreen extends StatelessWidget {
                             int i = 0;
                             i < sections.length;
                             i++
-                          ) ...<Widget>[
+                          )
+                            if (sections[i].$2 != AppScreen.settingsCompany)
+                              ...<Widget>[
                             AppSettingsRow(
                               icon: sections[i].$1,
                               title: sections[i].$3,
@@ -186,7 +232,11 @@ class SettingsCompanyScreen extends StatelessWidget {
                                 size: 18,
                                 color: AppColors.textMuted,
                               ),
-                              onTap: () {},
+                              onTap: () => openScreen(
+                                context,
+                                sections[i].$2,
+                                _builderFor(sections[i].$2),
+                              ),
                             ),
                             if (i != sections.length - 1)
                               Divider(

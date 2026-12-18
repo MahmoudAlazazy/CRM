@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../notifications/presentation/notifications_screen.dart';
 
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
@@ -160,7 +161,11 @@ class _AgendaScreenState extends State<AgendaScreen> {
                   ),
                   AppRoundIconButton(
                     icon: Icons.notifications_none_rounded,
-                    onPressed: () {},
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const NotificationsScreen(),
+                        ),
+                      ),
                   ),
                 ],
               ),

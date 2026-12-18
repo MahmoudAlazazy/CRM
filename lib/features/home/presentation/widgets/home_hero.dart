@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../notifications/presentation/notifications_screen.dart';
 
 import '../../../../core/strings/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -85,7 +86,11 @@ class _NotificationBell extends StatelessWidget {
         AppRoundIconButton(
           icon: Icons.notifications_none_rounded,
           size: 40,
-          onPressed: () {},
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const NotificationsScreen(),
+            ),
+          ),
         ),
         Positioned(
           top: 6,

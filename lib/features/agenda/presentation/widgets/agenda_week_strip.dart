@@ -32,7 +32,7 @@ const List<AgendaDay> agendaWeekDays = <AgendaDay>[
 ];
 
 /// Week switcher with the seven days under it.
-class AgendaWeekStrip extends StatelessWidget {
+class AgendaWeekStrip extends StatefulWidget {
   const AgendaWeekStrip({
     required this.selected,
     required this.onSelect,
@@ -43,6 +43,27 @@ class AgendaWeekStrip extends StatelessWidget {
   final ValueChanged<String> onSelect;
 
   @override
+  State<AgendaWeekStrip> createState() => _AgendaWeekStripState();
+}
+
+class _AgendaWeekStripState extends State<AgendaWeekStrip> {
+  /// Whole weeks moved from the current one: the arrows change it, the days
+  /// shift with it.
+  int _weekOffset = 0;
+
+  List<AgendaDay> get _days => agendaWeekDays
+      .map(
+        (AgendaDay day) => AgendaDay(
+          label: '${day.name} ${day.number + _weekOffset * 7}',
+          name: day.name,
+          number: day.number + _weekOffset * 7,
+        ),
+      )
+      .toList();
+
+  void _shift(int weeks) => setState(() => _weekOffset += weeks);
+
+  @override
   Widget build(BuildContext context) {
     return AppCard(
       padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
@@ -51,7 +72,10 @@ class AgendaWeekStrip extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              _WeekArrow(icon: Icons.chevron_left_rounded, onTap: () {}),
+              _WeekArrow(
+                icon: Icons.chevron_left_rounded,
+                onTap: () => _shift(-1),
+              ),
               Expanded(
                 child: Text(
                   AppStrings.agendaWeekRange,
@@ -59,18 +83,21 @@ class AgendaWeekStrip extends StatelessWidget {
                   style: AppTypography.cardTitle.copyWith(fontSize: 13.5),
                 ),
               ),
-              _WeekArrow(icon: Icons.chevron_right_rounded, onTap: () {}),
+              _WeekArrow(
+                icon: Icons.chevron_right_rounded,
+                onTap: () => _shift(1),
+              ),
             ],
           ),
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
-              for (final AgendaDay day in agendaWeekDays)
+              for (final AgendaDay day in _days)
                 Expanded(
                   child: _DayCell(
                     day: day,
-                    isActive: day.label == selected,
-                    onTap: () => onSelect(day.label),
+                    isActive: day.label == widget.selected,
+                    onTap: () => widget.onSelect(day.label),
                   ),
                 ),
             ],
