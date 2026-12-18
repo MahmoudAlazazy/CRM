@@ -32,7 +32,7 @@ $ npm run seed
 Seed complete.
   Organizations: Sakna Real Estate, Nile Estates, Sakna Platform
   Demo company: 12 leads, 6 customers, 8 activities, 6 notes
-  Accounts (development password for all of them): Sakna1234!
+  Accounts (the seed prints the development password it generated):
 
 $ npm run build && npm run lint     # nest build + tsc --noEmit: clean
 

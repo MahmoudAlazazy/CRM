@@ -23,7 +23,7 @@ npm run start:dev
 - Swagger UI: `http://localhost:3000/api/docs`
 - Health: `GET /api/v1/health`
 
-Seed accounts (development password `Sakna1234!`):
+Seed accounts (the seed prints the development password it generated; set `SEED_PASSWORD` to choose one):
 
 | Email | Role |
 |---|---|

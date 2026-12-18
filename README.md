@@ -12,7 +12,7 @@ Three kinds of user share one product.
 - **The team** gets a workspace shaped by its permissions: the owner sees the whole company, a manager runs the same settings except the roles grid and the subscription, a rep sees today’s work and the customers, an assistant reads and replies.
 - **The platform owner** has a separate console for the subscribed companies, the plans and the signup funnel. That role carries no permission inside a company.
 
-All data in this repository is demo data held in memory inside the app. There is no backend yet, so every screen opens on fixtures and nothing is persisted.
+The app talks to a real NestJS + PostgreSQL backend in `server/`: accounts, sessions, company isolation, roles, leads, pipeline stages, settings, files and billing. The API is deployed at `https://sakna-api.onrender.com` (Swagger at `/api/docs`), and `lib/core/config/app_config.dart` points at it by default. Screens that still open on fixtures are listed under **Known gaps**.
 
 ## Features by module
 
@@ -291,17 +291,12 @@ The console the product owner uses to run the companies, the plans and the signu
 | 7 | Web console: plans | [`07-system-web-console-plans.png`](docs/screenshots/system/07-system-web-console-plans.png) | Mockup of the plan editor at 1440x900. Pending review. |
 | 8 | Account | [`08-system-account.png`](docs/screenshots/system/08-system-account.png) | Profile, role, company, phone, the four themes and the role switcher. |
 
-## Demo accounts
+## Accounts
 
-Five accounts ship in the app. One password for all of them: `sakna123`.
+This repository carries no credentials. Accounts are real rows in the database:
 
-| Email | Role | Company | Lands on |
-|---|---|---|---|
-| `owner@company.com` | Company owner | سكنا للتطوير العقاري | Dashboard |
-| `manager@company.com` | Team manager | سكنا للتطوير العقاري | Dashboard |
-| `sales@company.com` | Sales rep | سكنا للتطوير العقاري | Today’s work |
-| `assistant@company.com` | Assistant | سكنا للتطوير العقاري | Today’s work |
-| `system@instinct.com` | Platform owner | سكنا | Console: companies |
+- **Local development:** seed the database with `cd server && npm run seed`. The seed prints the password it generated for the demo people once, on the run that creates them. Set `SEED_PASSWORD` to choose your own. It refuses to run against production without `SEED_PASSWORD`.
+- **Production:** accounts are created through signup with an emailed verification code, or invited by a company owner.
 
 To move between accounts, open **حسابي** (account) and use the role switcher at the bottom, or restart the app: the session is held in memory, so the app opens on the sign-in screen again.
 
@@ -343,7 +338,8 @@ web/design-tokens/      CSS variables and JSON for the web console
 
 ## Known gaps
 
-- **No backend.** Every screen runs on in-memory demo data. The data model and the server rules are written down in `docs/erd.md` and `docs/PERMISSIONS_MATRIX.md`, not implemented.
+- **Screens still on fixtures:** projects and units, conversations, automation and the AI assistant. The rest reads the API.
+- **No self-service password change.** A forgotten password goes through the emailed reset code; there is no in-app change form yet.
 - **Demo data is not filtered by role.** Permissions decide which screens open, not which rows a person sees: a rep opens the lead table and finds the whole company’s leads. Team and owner scoping is a recorded gap in the permission matrix.
 - **No sign-out.** The session lives in memory, so restarting the app is the way back to the sign-in screen.
 - **The console has no navigation between its three screens,** and the side menu is designed but not wired to a screen.

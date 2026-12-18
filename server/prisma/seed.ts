@@ -18,7 +18,15 @@ const prisma = new PrismaClient({
   datasourceUrl: process.env.DIRECT_URL ?? process.env.DATABASE_URL,
 });
 
-const PASSWORD = process.env.SEED_PASSWORD ?? 'Sakna1234!';
+// Never a fixed password: a seed that runs anywhere real must be told the
+// password, and a local seed generates one and prints it once.
+const PASSWORD =
+  process.env.SEED_PASSWORD ??
+  (process.env.NODE_ENV === 'production'
+    ? (() => {
+        throw new Error('SEED_PASSWORD is required when seeding production.');
+      })()
+    : `dev-${Math.random().toString(36).slice(2, 12)}-${Math.random().toString(36).slice(2, 12)}`);
 const argonOptions = {
   algorithm: Algorithm.Argon2id,
   memoryCost: Number(process.env.ARGON2_MEMORY_COST ?? 19456),
