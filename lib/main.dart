@@ -34,6 +34,7 @@ import 'features/leads/domain/usecases/get_pipeline.dart';
 import 'features/onboarding/data/api_billing_repository.dart';
 import 'features/onboarding/data/api_onboarding_repository.dart';
 import 'features/onboarding/domain/usecases/get_plans.dart';
+import 'features/automation/data/api_workflows_repository.dart';
 import 'features/console/data/api_console_repository.dart';
 import 'features/settings/data/api_team_repository.dart';
 import 'features/settings/domain/usecases/get_billing_overview.dart';
@@ -83,6 +84,7 @@ Future<void> main() async {
       ApiBillingRepository(apiClient);
   final ApiTeamRepository teamRepository = ApiTeamRepository(apiClient);
   final ApiConsoleRepository consoleRepository = ApiConsoleRepository(apiClient);
+  final ApiWorkflowsRepository workflowsRepository = ApiWorkflowsRepository(apiClient);
   const MockHomeRepository homeRepository = MockHomeRepository();
   final ApiConversationRepository conversationRepository =
       ApiConversationRepository(apiClient);
@@ -149,6 +151,7 @@ Future<void> main() async {
           deleteBranch: (String id) => teamRepository.deleteBranch(id),
           console: consoleRepository,
           conversations: conversationRepository,
+          workflows: workflowsRepository,
           createProject: projectsRepository.createProject,
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),

@@ -7,10 +7,13 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_switch_row.dart';
 import '../../../core/widgets/app_page_header.dart';
+import '../../../core/di/app_scope.dart';
+import '../data/api_workflows_repository.dart';
 import '../data/mock_workflow_data.dart';
 import '../domain/workflow.dart';
 
@@ -28,10 +31,122 @@ class _AutomationScreenState extends State<AutomationScreen> {
   late final List<bool> _enabled = <bool>[
     for (final WorkflowRule rule in MockWorkflowData.rules) rule.enabled,
   ];
+  List<WorkflowRule> _rules = MockWorkflowData.rules;
+  List<(String, String, String, String)> _runs =
+      <(String, String, String, String)>[];
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_started) {
+      _started = true;
+      _load();
+    }
+  }
+
+  /// Reads the company's rules and their run log from the server.
+  Future<void> _load() async {
+    final ApiWorkflowsRepository? repo = AppScope.of(context).workflows;
+    if (repo == null) return;
+    try {
+      final List<WorkflowRule> rules = await repo.rules();
+      final List<(String, String, String, String)> runs = await repo.runs();
+      if (!mounted) return;
+      setState(() {
+        if (rules.isNotEmpty) {
+          _rules = rules;
+          _selected = _selected.clamp(0, rules.length - 1);
+          _enabled
+            ..clear()
+            ..addAll(rules.map((WorkflowRule rule) => rule.enabled));
+        }
+        _runs = runs;
+      });
+    } catch (_) {
+      // The demo rules stay on screen when the server cannot answer.
+    }
+  }
+
+  Future<void> _toggle(int index, bool value) async {
+    setState(() => _enabled[index] = value);
+    final ApiWorkflowsRepository? repo = AppScope.of(context).workflows;
+    final WorkflowRule rule = _rules[index];
+    if (repo == null || rule.id.isEmpty) return;
+    try {
+      await repo.setEnabled(rule.id, value);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _enabled[index] = !value);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نغيّر حالة القاعدة دلوقتي.')),
+      );
+    }
+  }
+
+  /// Adds a rule from the two templates the screen already offers.
+  Future<void> _addRule() async {
+    final ApiWorkflowsRepository? repo = AppScope.of(context).workflows;
+    if (repo == null) return;
+    final String? choice = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) => SimpleDialog(
+        title: const Text(AppStrings.automationAddStep),
+        children: <Widget>[
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(dialogContext).pop('lead.created'),
+            child: const Text('ليد جديد → تعيين لسيلز + مهمة متابعة'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(dialogContext).pop('lead.stage_changed'),
+            child: const Text('مرحلة اتغيرت → مهمة متابعة'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(dialogContext).pop('lead.no_reply_days'),
+            child: const Text('ليد من غير رد ٧ أيام → مهمة'),
+          ),
+        ],
+      ),
+    );
+    if (choice == null) return;
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: 'اسم القاعدة',
+      labels: <String>['الاسم'],
+      hints: <String>['مثال: متابعة الليدز الجديدة'],
+    );
+    final String name = (values?['الاسم'] ?? '').trim();
+    if (name.isEmpty) return;
+    final List<Map<String, Object?>> actions = switch (choice) {
+      'lead.created' => <Map<String, Object?>>[
+          <String, Object?>{'type': 'assign_owner', 'roleKey': 'sales'},
+          <String, Object?>{'type': 'create_task', 'title': 'متابعة الليد الجديد', 'dueInDays': 1},
+        ],
+      'lead.stage_changed' => <Map<String, Object?>>[
+          <String, Object?>{'type': 'create_task', 'title': 'متابعة بعد تغيير المرحلة', 'dueInDays': 1},
+        ],
+      _ => <Map<String, Object?>>[
+          <String, Object?>{'type': 'create_task', 'title': 'متابعة ليد من غير رد', 'dueInDays': 1},
+        ],
+    };
+    try {
+      await repo.create(name: name, trigger: choice, actions: actions);
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اتضافت القاعدة على السيرفر.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقدرناش نضيف القاعدة دلوقتي.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final WorkflowRule rule = MockWorkflowData.rules[_selected];
+    final WorkflowRule rule = _rules[_selected.clamp(0, _rules.length - 1)];
 
     return PermissionGate(
       screen: AppScreen.automation,
@@ -73,18 +188,17 @@ class _AutomationScreenState extends State<AutomationScreen> {
                         children: <Widget>[
                           for (
                             int i = 0;
-                            i < MockWorkflowData.rules.length;
+                            i < _rules.length;
                             i++
                           ) ...<Widget>[
                             _RuleRow(
-                              rule: MockWorkflowData.rules[i],
+                              rule: _rules[i],
                               enabled: _enabled[i],
                               selected: i == _selected,
-                              onChanged: (bool value) =>
-                                  setState(() => _enabled[i] = value),
+                              onChanged: (bool value) => _toggle(i, value),
                               onTap: () => setState(() => _selected = i),
                             ),
-                            if (i != MockWorkflowData.rules.length - 1)
+                            if (i != _rules.length - 1)
                               Divider(
                                 height: 1,
                                 thickness: 1,
@@ -140,8 +254,49 @@ class _AutomationScreenState extends State<AutomationScreen> {
                     AppOutlinedButton(
                       label: AppStrings.automationAddStep,
                       icon: Icons.add_rounded,
-                      onPressed: () {},
+                      onPressed: _addRule,
                     ),
+                    if (_runs.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        'سجل التشغيل',
+                        style: AppTypography.sectionTitle.copyWith(fontSize: 14),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      AppCard(
+                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            for (final (String name, String trigger, String status, String at)
+                                in _runs) ...<Widget>[
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Row(
+                                  children: <Widget>[
+                                    Expanded(
+                                      child: Text(
+                                        name,
+                                        style: AppTypography.caption.copyWith(
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    ),
+                                    Text(
+                                      '${status == 'succeeded' ? 'نجحت' : 'فشلت'} · $at',
+                                      style: AppTypography.caption.copyWith(
+                                        fontSize: 10,
+                                        color: AppColors.textMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       AppStrings.automationTemplates,

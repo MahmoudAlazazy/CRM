@@ -15,12 +15,15 @@ class WorkflowStep {
 /// One automation rule.
 class WorkflowRule {
   const WorkflowRule({
+    this.id = '',
     required this.name,
     required this.enabled,
     required this.runs,
     required this.steps,
   });
 
+  /// The server row; empty on demo data.
+  final String id;
   final String name;
   final bool enabled;
   final int runs;
