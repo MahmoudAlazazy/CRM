@@ -920,3 +920,45 @@ model Unit {
   @@index([projectId])
   @@map("units")
 }
+
+/// One WhatsApp thread with a customer.
+model Conversation {
+  id           String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId     String    @map("tenant_id") @db.Uuid
+  leadId       String?   @map("lead_id") @db.Uuid
+  channel      String    @default("whatsapp")
+  phoneE164    String    @map("phone_e164")
+  contactName  String?   @map("contact_name")
+  status       String    @default("open")
+  unreadCount  Int       @default(0) @map("unread_count")
+  lastMessageAt DateTime? @map("last_message_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  messages Message[]
+
+  @@unique([tenantId, phoneE164])
+  @@index([tenantId])
+  @@index([leadId])
+  @@map("conversations")
+}
+
+/// One message inside a conversation.
+model Message {
+  id             String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  conversationId String    @map("conversation_id") @db.Uuid
+  direction      String
+  body           String
+  status         String    @default("sent")
+  sentAt         DateTime  @default(now()) @map("sent_at") @db.Timestamptz(6)
+  authorMembershipId String? @map("author_membership_id") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@map("messages")
+}

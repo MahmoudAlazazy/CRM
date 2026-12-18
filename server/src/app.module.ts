@@ -11,6 +11,7 @@ import { LeadsModule } from './modules/leads/leads.module';
 import { PipelinesModule } from './modules/pipelines/pipelines.module';
 import { TasksModule } from './modules/tasks/tasks.module';
 import { BranchesModule } from './modules/branches/branches.module';
+import { ConversationsModule } from './modules/conversations/conversations.module';
 import { ProjectsModule } from './modules/projects/projects.module';
 import { SettingsExtrasModule } from './modules/settings_extras/settings-extras.module';
 import { FilesModule } from './modules/files/files.module';
@@ -37,6 +38,7 @@ import { ResponseInterceptor } from './common/http/response.interceptor';
     TasksModule,
     NotesModule,
     BranchesModule,
+    ConversationsModule,
     ProjectsModule,
     SettingsExtrasModule,
     FilesModule,
