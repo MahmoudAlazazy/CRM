@@ -19,6 +19,16 @@ export default function globalSetup(): void {
     ARGON2_TIME_COST: process.env.ARGON2_TIME_COST ?? '1',
   };
 
+  // A clean database for every run: rows from an interrupted or older run must
+  // never be visible to a suite that assumes the seeded state.
+  const reset = spawnSync('npx', ['prisma', 'migrate', 'reset', '--force', '--skip-generate'], {
+    env,
+    encoding: 'utf8',
+  });
+  if (reset.status !== 0) {
+    throw new Error(`prisma migrate reset failed:\n${reset.stdout}\n${reset.stderr}`);
+  }
+
   const migrate = spawnSync('npx', ['prisma', 'migrate', 'deploy'], { env, encoding: 'utf8' });
   if (migrate.status !== 0) {
     throw new Error(`prisma migrate deploy failed:\n${migrate.stdout}\n${migrate.stderr}`);

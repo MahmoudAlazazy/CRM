@@ -15,6 +15,7 @@
     "db:up": "node scripts/local-db.mjs start",
     "db:down": "node scripts/local-db.mjs stop",
     "test": "jest --runInBand",
+    "test:api": "RATE_LIMIT_DISABLED=true node dist/main.js &",
     "test:watch": "jest --runInBand --watch",
     "lint": "tsc --noEmit",
     "db:status": "node scripts/local-db.mjs status"
