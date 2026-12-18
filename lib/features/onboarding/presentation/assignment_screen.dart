@@ -108,7 +108,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 7,
+        step: 6,
         stepTitle: AppStrings.assignmentStepTitle,
         eyebrow: AppStrings.assignmentEyebrow,
         title: AppStrings.assignmentTitle,

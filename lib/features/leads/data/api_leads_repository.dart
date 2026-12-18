@@ -165,7 +165,7 @@ String sourceLabel(String? source) {
     case 'website':
       return 'من الموقع';
     case 'whatsapp':
-      return 'واتساب';
+      return 'نص';
     case 'facebook':
       return 'فيسبوك';
     case 'instagram':
@@ -216,7 +216,7 @@ String _activityLabel(String? type) {
     case 'call':
       return 'مكالمة';
     case 'whatsapp':
-      return 'واتساب';
+      return 'نص';
     case 'viewing':
       return 'معاينة';
     case 'meeting':

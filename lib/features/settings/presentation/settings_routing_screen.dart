@@ -21,7 +21,7 @@ class SettingsRoutingScreen extends StatefulWidget {
 class _SettingsRoutingScreenState extends State<SettingsRoutingScreen> {
   static const List<(String, String, String, String, String)> _sources =
       <(String, String, String, String, String)>[
-        ('واتساب', 'بالتناوب', 'فريق أ', 'بعد ساعة', 'مدير الفريق'),
+        ('نص داخلي', 'بالتناوب', 'فريق أ', 'بعد ساعة', 'مدير الفريق'),
         ('فورم الموقع', 'بالأوزان', 'فريق ب', 'بعد 30 دقيقة', 'مدير الفريق'),
         (
           'ليد جديد من الإعلانات',

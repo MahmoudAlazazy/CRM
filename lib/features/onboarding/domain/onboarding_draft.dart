@@ -19,7 +19,6 @@ class OnboardingDraft {
     this.workEnd = '',
     this.industry = OnboardingIndustry.realEstate,
     this.stages = const <String>[],
-    this.whatsappLinked = false,
     this.team = const <TeamMember>[],
     this.goalAmount = '',
     this.goalDeals = '',
@@ -51,7 +50,6 @@ class OnboardingDraft {
   final OnboardingIndustry industry;
   final List<String> stages;
 
-  final bool whatsappLinked;
   final List<TeamMember> team;
 
   final String goalAmount;
@@ -86,7 +84,6 @@ class OnboardingDraft {
     String? workEnd,
     OnboardingIndustry? industry,
     List<String>? stages,
-    bool? whatsappLinked,
     List<TeamMember>? team,
     String? goalAmount,
     String? goalDeals,
@@ -115,7 +112,6 @@ class OnboardingDraft {
       workEnd: workEnd ?? this.workEnd,
       industry: industry ?? this.industry,
       stages: stages ?? this.stages,
-      whatsappLinked: whatsappLinked ?? this.whatsappLinked,
       team: team ?? this.team,
       goalAmount: goalAmount ?? this.goalAmount,
       goalDeals: goalDeals ?? this.goalDeals,

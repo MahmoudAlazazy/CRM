@@ -59,7 +59,6 @@ import 'package:sakna_crm/features/onboarding/presentation/industry_screen.dart'
 import 'package:sakna_crm/features/onboarding/presentation/ready_screen.dart';
 import 'package:sakna_crm/features/onboarding/presentation/register_screen.dart';
 import 'package:sakna_crm/features/onboarding/presentation/team_screen.dart';
-import 'package:sakna_crm/features/onboarding/presentation/whatsapp_screen.dart';
 import 'package:sakna_crm/features/staff/data/mock_staff_repository.dart';
 import 'package:sakna_crm/features/staff/domain/usecases/get_employee_profile.dart';
 import 'package:sakna_crm/features/staff/presentation/employee_profile_screen.dart';
@@ -317,17 +316,7 @@ void main() {
     );
   });
 
-  testWidgets('16 whatsapp', (WidgetTester tester) async {
-    await pumpSetup(
-      tester,
-      const WhatsappScreen(draft: OnboardingDraft(), options: setupOptions),
-    );
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/16-whatsapp.png'),
-    );
-  });
-
+  
   testWidgets('17 team', (WidgetTester tester) async {
     await pumpSetup(
       tester,

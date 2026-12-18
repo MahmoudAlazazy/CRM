@@ -9,7 +9,6 @@ enum AppScreen {
   register,
   company,
   industry,
-  whatsapp,
   team,
   goals,
   assignment,
@@ -38,10 +37,7 @@ enum AppScreen {
   bookAppointment,
   broadcast,
   broadcastCompose,
-  aiAgent,
   aiKnowledge,
-  aiAssistant,
-  aiUsage,
   automation,
   consoleCompanies,
   consolePlans,
@@ -49,7 +45,6 @@ enum AppScreen {
   settingsCompany,
   settingsStaff,
   settingsRoles,
-  settingsChannels,
   settingsRouting,
   settingsStages,
   settingsFields,
@@ -82,7 +77,6 @@ extension AppScreenPermission on AppScreen {
     AppScreen.register ||
     AppScreen.company ||
     AppScreen.industry ||
-    AppScreen.whatsapp ||
     AppScreen.team ||
     AppScreen.goals ||
     AppScreen.assignment ||
@@ -110,17 +104,13 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => AppPermission.agendaManage,
     AppScreen.broadcast ||
     AppScreen.broadcastCompose => AppPermission.broadcastSend,
-    AppScreen.aiAgent ||
-    AppScreen.aiKnowledge ||
-    AppScreen.aiAssistant ||
-    AppScreen.aiUsage => AppPermission.aiManage,
+    AppScreen.aiKnowledge => AppPermission.aiManage,
     AppScreen.automation => AppPermission.automationManage,
     AppScreen.consoleCompanies ||
     AppScreen.consolePlans ||
     AppScreen.consoleSignups => AppPermission.systemConsoleView,
     AppScreen.settingsCompany ||
     AppScreen.settingsStaff ||
-    AppScreen.settingsChannels ||
     AppScreen.settingsRouting ||
     AppScreen.settingsStages ||
     AppScreen.settingsFields ||
@@ -151,7 +141,6 @@ extension AppScreenPermission on AppScreen {
     AppScreen.register => 'إنشاء الحساب',
     AppScreen.company => 'بيانات الشركة',
     AppScreen.industry => 'اختيار المجال',
-    AppScreen.whatsapp => 'ربط واتساب',
     AppScreen.team => 'إضافة الفريق',
     AppScreen.goals => 'تحديد الأهداف',
     AppScreen.assignment => 'توزيع الليدز',
@@ -180,10 +169,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => 'حجز معاينة',
     AppScreen.broadcast => 'الرسائل الجماعية',
     AppScreen.broadcastCompose => 'رسالة جديدة',
-    AppScreen.aiAgent => 'الرد الآلي',
     AppScreen.aiKnowledge => 'قاعدة المعرفة',
-    AppScreen.aiAssistant => 'مساعد السيلز',
-    AppScreen.aiUsage => 'استخدام الذكاء الاصطناعي',
     AppScreen.automation => 'الأوتوميشن',
     AppScreen.consoleCompanies => 'الشركات المشتركة',
     AppScreen.consolePlans => 'الباقات',
@@ -191,7 +177,6 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsCompany => 'إعدادات الشركة',
     AppScreen.settingsStaff => 'الموظفين',
     AppScreen.settingsRoles => 'الأدوار والصلاحيات',
-    AppScreen.settingsChannels => 'القنوات',
     AppScreen.settingsRouting => 'قواعد التوزيع',
     AppScreen.settingsStages => 'المراحل',
     AppScreen.settingsFields => 'الحقول المخصصة',

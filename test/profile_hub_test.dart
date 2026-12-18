@@ -173,7 +173,7 @@ void main() {
     await tester.tap(find.text('المساعد'));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
     expect(find.byType(ComingSoonScreen), findsOneWidget);
-    expect(find.text('الشاشة دي لسه مش متوصّلة بالخادم'), findsOneWidget);
+    expect(find.text('مش متاح دلوقتي'), findsOneWidget);
   });
 
   testWidgets('screenshot: profile hub top', (WidgetTester tester) async {
@@ -212,9 +212,9 @@ void main() {
 
   testWidgets('screenshot: a coming soon section', (WidgetTester tester) async {
     await pump(tester, await signedIn('owner@company.com'));
-    await tester.ensureVisible(find.text('القنوات'));
+    await tester.ensureVisible(find.text('المساعد'));
     await tester.pump();
-    await tester.tap(find.text('القنوات'));
+    await tester.tap(find.text('المساعد'));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
     await expectLater(
       find.byType(MaterialApp),

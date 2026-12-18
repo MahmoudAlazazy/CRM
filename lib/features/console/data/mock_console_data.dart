@@ -56,7 +56,7 @@ abstract final class MockConsoleData {
       companies: 14,
       features: <String>[
         'مستخدمين لـ 10',
-        'رقم واتساب واحد',
+        'قناة واحدة',
         'العملاء والمحادثات',
         'الأجندة والمعاينات',
       ],
@@ -66,9 +66,9 @@ abstract final class MockConsoleData {
       companies: 19,
       features: <String>[
         'مستخدمين لـ 30',
-        '3 أرقام واتساب',
+        '٣ قنوات',
         'الرسائل الجماعية والأوتوميشن',
-        'الرد الآلي ومساعد السيلز',
+        'مساعد السيلز',
       ],
     ),
     Plan(
@@ -76,7 +76,7 @@ abstract final class MockConsoleData {
       companies: 5,
       features: <String>[
         'مستخدمين بلا حد',
-        'أرقام واتساب بلا حد',
+        'قنوات بلا حد',
         'التقارير المتقدمة',
         'دعم مخصص',
       ],

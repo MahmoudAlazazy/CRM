@@ -921,12 +921,12 @@ model Unit {
   @@map("units")
 }
 
-/// One WhatsApp thread with a customer.
+/// One text thread with a customer.
 model Conversation {
   id           String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
   tenantId     String    @map("tenant_id") @db.Uuid
   leadId       String?   @map("lead_id") @db.Uuid
-  channel      String    @default("whatsapp")
+  channel      String    @default("text")
   phoneE164    String    @map("phone_e164")
   contactName  String?   @map("contact_name")
   status       String    @default("open")

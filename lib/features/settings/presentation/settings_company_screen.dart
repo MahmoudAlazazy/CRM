@@ -19,7 +19,6 @@ import '../../auth/domain/app_permission.dart';
 import '../../auth/presentation/session_controller.dart';
 import 'settings_audit_screen.dart';
 import 'settings_billing_screen.dart';
-import 'settings_channels_screen.dart';
 import 'settings_fields_screen.dart';
 import 'settings_notifications_screen.dart';
 import 'settings_replies_screen.dart';
@@ -141,12 +140,6 @@ class _SettingsCompanyScreenState extends State<SettingsCompanyScreen> {
       'مين يقدر يعمل إيه',
     ),
     (
-      Icons.link_rounded,
-      AppScreen.settingsChannels,
-      AppStrings.settingsChannels,
-      'أرقام واتساب والقنوات',
-    ),
-    (
       Icons.alt_route_rounded,
       AppScreen.settingsRouting,
       AppStrings.settingsRouting,
@@ -199,8 +192,6 @@ class _SettingsCompanyScreenState extends State<SettingsCompanyScreen> {
         return (_) => const SettingsStaffScreen();
       case AppScreen.settingsRoles:
         return (_) => const SettingsRolesScreen();
-      case AppScreen.settingsChannels:
-        return (_) => const SettingsChannelsScreen();
       case AppScreen.settingsRouting:
         return (_) => const SettingsRoutingScreen();
       case AppScreen.settingsStages:

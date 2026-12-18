@@ -80,7 +80,7 @@ class _GoalsScreenState extends State<GoalsScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 6,
+        step: 5,
         stepTitle: AppStrings.goalsStepTitle,
         eyebrow: AppStrings.goalsEyebrow,
         title: AppStrings.goalsTitle,

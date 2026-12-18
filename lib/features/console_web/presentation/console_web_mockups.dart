@@ -473,7 +473,7 @@ class ConsoleOverviewMockup extends StatelessWidget {
                 child: _Kpi(
                   value: '412',
                   label: 'مستخدم على المنصة',
-                  hint: '57 رقم واتساب',
+                  hint: '57 محادثة نشطة',
                 ),
               ),
             ],
@@ -888,7 +888,7 @@ class ConsoleCompaniesMockup extends StatelessWidget {
                     fill: 0.6,
                   ),
                   const _UsageBar(
-                    label: 'أرقام واتساب',
+                    label: 'محادثات نشطة',
                     value: '6 من 8',
                     fill: 0.75,
                   ),
@@ -1161,10 +1161,10 @@ class ConsolePlansMockup extends StatelessWidget {
                     messages: '2,000',
                     features: <String>[
                       'متابعة العملاء والمراحل',
-                      'صندوق رسايل واتساب',
+                      'صندوق الرسايل',
                       'تقارير أساسية',
                     ],
-                    mutedFeatures: <String>['الرد التلقائي', 'توزيع تلقائي'],
+                    mutedFeatures: <String>['توزيع تلقائي'],
                   ),
                 ),
                 SizedBox(width: 12),
@@ -1179,7 +1179,7 @@ class ConsolePlansMockup extends StatelessWidget {
                     highlight: true,
                     features: <String>[
                       'كل حاجة في الأساسية',
-                      'الرد التلقائي ومساعد السيلز',
+                      'مساعد السيلز',
                       'توزيع تلقائي وأهداف',
                       'تقارير كاملة',
                     ],
@@ -1349,7 +1349,7 @@ class _PlanCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _LimitRow(label: 'مستخدمين', value: users),
-          _LimitRow(label: 'أرقام واتساب', value: numbers),
+          _LimitRow(label: 'محادثات نشطة', value: numbers),
           _LimitRow(label: 'رسايل شهريًا', value: messages),
           const SizedBox(height: 10),
           Divider(color: AppColors.divider),

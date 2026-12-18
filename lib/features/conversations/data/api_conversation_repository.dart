@@ -68,7 +68,7 @@ class ApiConversationRepository implements ConversationRepository {
       initial: name.isEmpty ? '؟' : name.substring(0, 1),
       lastMessage: (row['lastMessage'] as String?) ?? '',
       timeLabel: _time(row['lastMessageAt'] as String?),
-      channel: ConversationChannel.whatsapp,
+      channel: ConversationChannel.text,
       stage: '',
       ownerName: '',
       unreadCount: (row['unreadCount'] as num?)?.toInt() ?? 0,

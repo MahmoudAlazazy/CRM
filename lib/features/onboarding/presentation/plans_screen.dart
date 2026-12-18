@@ -50,6 +50,9 @@ class _PlansScreenState extends State<PlansScreen> {
     if (error is ApiUnreachable) {
       return error.message;
     }
+    if (error is ApiException && error.isWaking) {
+      return 'السيرفر بيصحى دلوقتي، بياخد لحد دقيقة. جرّب تاني بعد شوية.';
+    }
     return 'مش قادرين نجيب الباقات دلوقتي. جرّب تاني بعد شوية.';
   }
 
@@ -100,7 +103,7 @@ class _PlansScreenState extends State<PlansScreen> {
         if (snapshot.hasError) {
           return SetupScaffold(
             header: const SetupHeader(
-              step: 8,
+              step: 7,
               stepTitle: AppStrings.plansStepTitle,
               eyebrow: AppStrings.plansEyebrow,
               title: AppStrings.plansTitle,
@@ -124,7 +127,7 @@ class _PlansScreenState extends State<PlansScreen> {
         if (snapshot.connectionState != ConnectionState.done) {
           return SetupScaffold(
             header: const SetupHeader(
-              step: 8,
+              step: 7,
               stepTitle: AppStrings.plansStepTitle,
               eyebrow: AppStrings.plansEyebrow,
               title: AppStrings.plansTitle,
@@ -139,7 +142,7 @@ class _PlansScreenState extends State<PlansScreen> {
 
         return SetupScaffold(
           header: SetupHeader(
-            step: 8,
+            step: 7,
             stepTitle: AppStrings.plansStepTitle,
             eyebrow: AppStrings.plansEyebrow,
             title: AppStrings.plansTitle,

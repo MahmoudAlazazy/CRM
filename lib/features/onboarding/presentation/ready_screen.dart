@@ -80,13 +80,6 @@ class _ReadyScreenState extends State<ReadyScreen> {
         value: _stagesValue,
       ),
       SummaryEntry(
-        icon: Icons.chat_bubble_outline_rounded,
-        label: AppStrings.readyWhatsapp,
-        value: draft.whatsappLinked
-            ? AppStrings.readyWhatsappLinked
-            : AppStrings.readyWhatsappNotLinked,
-      ),
-      SummaryEntry(
         icon: Icons.people_alt_outlined,
         label: AppStrings.readyTeam,
         value: _teamValue,
@@ -167,7 +160,7 @@ class _ReadyScreenState extends State<ReadyScreen> {
   Widget build(BuildContext context) {
     return SetupScaffold(
       header: SetupHeader(
-        step: 9,
+        step: 8,
         stepTitle: AppStrings.readyStepTitle,
         eyebrow: AppStrings.readyEyebrow,
         title: AppStrings.readyTitle,

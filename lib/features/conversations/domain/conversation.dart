@@ -1,5 +1,5 @@
-/// Channel a conversation arrives from. Phase 1 ships WhatsApp only.
-enum ConversationChannel { whatsapp, facebook, instagram, website }
+/// Channel a conversation arrives from. Phase 1 ships text only.
+enum ConversationChannel { text, facebook, instagram, website }
 
 /// Inbox tabs shown above the conversation list.
 enum ConversationFilter { all, mine, helping, unassigned, snoozed, closed }

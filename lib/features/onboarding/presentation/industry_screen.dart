@@ -11,7 +11,7 @@ import '../domain/onboarding_draft.dart';
 import '../domain/onboarding_enums.dart';
 import '../domain/setup_options.dart';
 import 'onboarding_labels.dart';
-import 'whatsapp_screen.dart';
+import 'team_screen.dart';
 import 'widgets/specialty_picker.dart';
 import 'widgets/stages_preview_card.dart';
 
@@ -116,7 +116,7 @@ class _IndustryScreenState extends State<IndustryScreen> {
     );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => WhatsappScreen(draft: draft, options: widget.options),
+        builder: (_) => TeamScreen(draft: draft, options: widget.options),
       ),
     );
   }

@@ -351,36 +351,6 @@ class _ConsoleCompaniesScreenState extends State<ConsoleCompaniesScreen> {
                       icon: Icons.schedule_rounded,
                       onPressed: () => _extendTrial(company),
                     ),
-                    const SizedBox(height: AppSpacing.xs),
-                    AppOutlinedButton(
-                      label: AppStrings.consoleSupportLogin,
-                      icon: Icons.login_rounded,
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (BuildContext dialogContext) => AlertDialog(
-                          title: const Text(AppStrings.consoleSupportLogin),
-                          content: const Text(
-                            'الدخول كدعم فني لحساب شركة مش مفعّل، وهو قرار صاحب المنتج '
-                            'لأنه بيدي وصول لبيانات العملاء. لو اتفعّل، هيبقى بتوكن مؤقت '
-                            'محدود المدة ومسجّل في الأوديت.',
-                          ),
-                          actions: <Widget>[
-                            TextButton(
-                              onPressed: () => Navigator.of(dialogContext).pop(),
-                              child: const Text('تمام'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      AppStrings.consoleSupportHint,
-                      style: AppTypography.caption.copyWith(
-                        fontSize: 10,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
                     const SizedBox(height: AppSpacing.sm),
                     AppPrimaryButton(
                       label: company.trial

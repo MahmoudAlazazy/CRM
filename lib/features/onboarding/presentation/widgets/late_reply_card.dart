@@ -46,8 +46,6 @@ class LateReplyCard extends StatelessWidget {
                   label: AppStrings.assignmentLateMinutesLabel,
                   hint: AppStrings.assignmentLateMinutesHint,
                   controller: minutesController,
-                  height: 44,
-                  labelGap: 8,
                   keyboardType: TextInputType.number,
                 ),
               ),

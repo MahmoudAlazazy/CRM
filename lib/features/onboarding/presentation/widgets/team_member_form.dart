@@ -76,6 +76,8 @@ class TeamMemberForm extends StatelessWidget {
                   label: AppStrings.teamRoleLabel,
                   value: roleLabel,
                   hint: AppStrings.pickerChoose,
+                  height: 44,
+                  labelGap: 8,
                   onTap: onPickRole,
                 ),
               ),

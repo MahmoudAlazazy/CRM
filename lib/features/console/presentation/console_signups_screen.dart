@@ -70,7 +70,6 @@ class _ConsoleSignupsScreenState extends State<ConsoleSignupsScreen> {
   static const List<(String, int, String)> _steps = <(String, int, String)>[
     ('زار صفحة التسجيل', 240, '70%'),
     ('عمل حساب', 168, '55%'),
-    ('ربط واتساب', 92, '66%'),
     ('دعى الفريق', 61, '62%'),
     ('دفع', 38, ''),
   ];

@@ -17,7 +17,7 @@ class ReportSourcesScreen extends StatelessWidget {
   static const List<(String, int, int, int, int)> _sources =
       <(String, int, int, int, int)>[
         ('فيسبوك', 486, 214, 96, 31),
-        ('واتساب', 402, 236, 128, 34),
+        ('نص داخلي', 402, 236, 128, 34),
         ('إنستجرام', 168, 62, 24, 6),
         ('الموقع', 124, 68, 39, 5),
         ('ترشيحات', 60, 44, 31, 2),

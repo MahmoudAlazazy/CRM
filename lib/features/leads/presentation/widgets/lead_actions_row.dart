@@ -3,9 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/strings/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_buttons.dart';
-import '../../../../core/widgets/whatsapp_icon.dart';
 
-/// Call / WhatsApp / task actions on the lead profile.
+/// Call / message / task actions on the lead profile.
 class LeadActionsRow extends StatelessWidget {
   const LeadActionsRow({
     required this.onCall,
@@ -36,7 +35,7 @@ class LeadActionsRow extends StatelessWidget {
             label: AppStrings.actionWhatsapp,
             icon: Icons.chat_bubble_outline_rounded,
             onPressed: onWhatsapp,
-            iconWidget: const WhatsAppIcon(size: 17),
+            iconWidget: const Icon(Icons.chat_bubble_outline_rounded, size: 17),
           ),
         ),
         const SizedBox(width: AppSpacing.xs),

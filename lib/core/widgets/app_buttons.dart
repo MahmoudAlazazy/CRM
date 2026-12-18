@@ -85,7 +85,7 @@ class AppOutlinedButton extends StatelessWidget {
   }
 }
 
-/// Compact action used on the lead profile (call / whatsapp / task).
+/// Compact action used on the lead profile (call / message / task).
 class AppActionButton extends StatelessWidget {
   const AppActionButton({
     required this.label,

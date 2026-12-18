@@ -51,7 +51,6 @@ import 'package:sakna_crm/features/onboarding/presentation/plans_screen.dart';
 import 'package:sakna_crm/features/onboarding/presentation/ready_screen.dart';
 import 'package:sakna_crm/features/onboarding/presentation/register_screen.dart';
 import 'package:sakna_crm/features/onboarding/presentation/team_screen.dart';
-import 'package:sakna_crm/features/onboarding/presentation/whatsapp_screen.dart';
 import 'package:sakna_crm/features/projects/data/mock_projects_repository.dart';
 import 'package:sakna_crm/features/projects/domain/usecases/get_projects.dart';
 import 'package:sakna_crm/features/projects/domain/usecases/get_unit_matches.dart';
@@ -400,10 +399,7 @@ void main() {
     await shot(tester, const TeamScreen(draft: _draft, options: _options), '05-team');
   });
 
-  testWidgets('screenshot: whatsapp step', (WidgetTester tester) async {
-    await shot(tester, const WhatsappScreen(draft: _draft, options: _options), '06-whatsapp');
-  });
-
+  
   testWidgets('screenshot: assignment step', (WidgetTester tester) async {
     await shot(tester, const AssignmentScreen(draft: _draft, options: _options), '07-assignment');
   });

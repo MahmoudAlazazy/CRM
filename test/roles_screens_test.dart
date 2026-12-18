@@ -30,17 +30,13 @@ import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/presentation/not_allowed_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_composer_screen.dart';
-import 'package:sakna_crm/features/ai/presentation/ai_agent_screen.dart';
-import 'package:sakna_crm/features/ai/presentation/ai_assistant_screen.dart';
 import 'package:sakna_crm/features/ai/presentation/ai_knowledge_screen.dart';
-import 'package:sakna_crm/features/ai/presentation/ai_usage_screen.dart';
 import 'package:sakna_crm/features/automation/presentation/automation_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
 import 'package:sakna_crm/features/home/presentation/home_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_plans_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_signups_screen.dart';
-import 'package:sakna_crm/features/settings/presentation/settings_channels_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_conversations_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_funnel_screen.dart';
 import 'package:sakna_crm/features/reports/presentation/report_response_screen.dart';
@@ -404,14 +400,7 @@ void main() {
     );
   });
 
-  testWidgets('44 ai agent', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.teamManager, const AiAgentScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/44-ai-agent.png'),
-    );
-  });
-
+  
   testWidgets('45 ai knowledge', (WidgetTester tester) async {
     await pumpRole(tester, AppRole.teamManager, const AiKnowledgeScreen());
     await expectLater(
@@ -420,22 +409,8 @@ void main() {
     );
   });
 
-  testWidgets('46 ai assistant', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.teamManager, const AiAssistantScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/46-ai-assistant.png'),
-    );
-  });
-
-  testWidgets('47 ai usage', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.teamManager, const AiUsageScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/47-ai-usage.png'),
-    );
-  });
-
+  
+  
   testWidgets('48 automation', (WidgetTester tester) async {
     await pumpRole(tester, AppRole.teamManager, const AutomationScreen());
     await expectLater(
@@ -517,18 +492,7 @@ void main() {
     );
   });
 
-  testWidgets('55 settings channels', (WidgetTester tester) async {
-    await pumpRole(
-      tester,
-      AppRole.companyOwner,
-      const SettingsChannelsScreen(),
-    );
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/55-settings-channels.png'),
-    );
-  });
-
+  
   testWidgets('56 settings routing', (WidgetTester tester) async {
     await pumpRole(tester, AppRole.companyOwner, const SettingsRoutingScreen());
     await expectLater(

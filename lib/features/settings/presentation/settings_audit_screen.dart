@@ -33,7 +33,7 @@ class _SettingsAuditScreenState extends State<SettingsAuditScreen> {
       <(String, String, String, String)>[
         (
           'سارة علي',
-          'غيّرت قاعدة توزيع الواتساب',
+          'غيّرت قاعدة توزيع المحادثات',
           'من التناوب لفريق أ إلى التوزيع بالأوزان',
           'النهارده 2:40 م',
         ),

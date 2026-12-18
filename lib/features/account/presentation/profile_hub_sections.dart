@@ -22,7 +22,6 @@ import '../../reports/presentation/report_response_screen.dart';
 import '../../reports/presentation/report_sla_screen.dart';
 import '../../reports/presentation/report_viewings_screen.dart';
 import '../../settings/presentation/settings_billing_screen.dart';
-import '../../settings/presentation/settings_channels_screen.dart';
 import '../../settings/presentation/settings_fields_screen.dart';
 import '../../settings/presentation/settings_notifications_screen.dart';
 import '../../settings/presentation/settings_replies_screen.dart';
@@ -157,7 +156,6 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
         permission: AppPermission.companySettingsManage,
         builder: SettingsCompanyScreen.new,
       ),
-      HubSection(label: 'القنوات', icon: Icons.hub_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsChannelsScreen()),
       HubSection(label: 'توزيع المحادثات', icon: Icons.alt_route_rounded, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsRoutingScreen()),
       HubSection(label: 'الردود الجاهزة', icon: Icons.quickreply_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsRepliesScreen()),
       HubSection(label: 'إشعارات الشركة', icon: Icons.notifications_active_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsNotificationsScreen()),
@@ -178,7 +176,6 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
         permission: AppPermission.automationManage,
         builder: () => const AutomationScreen(),
       ),
-      HubSection.soon('الرد الآلي', Icons.smart_toy_outlined, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
       HubSection.soon('المساعد', Icons.support_agent_rounded, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
       HubSection(
         label: 'قاعدة المعرفة',

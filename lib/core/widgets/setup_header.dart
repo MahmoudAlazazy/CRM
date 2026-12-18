@@ -25,7 +25,7 @@ class SetupHeader extends StatelessWidget {
   });
 
   /// Number of steps in the setup flow.
-  static const int totalSteps = 9;
+  static const int totalSteps = 8;
 
   final String eyebrow;
   final String title;

@@ -1,6 +1,6 @@
 import '../projects_repository.dart';
 
-/// Marks a matched unit as sent to the customer on WhatsApp.
+/// Marks a matched unit as sent to the customer.
 class SendUnitMatch {
   const SendUnitMatch(this._repository);
 

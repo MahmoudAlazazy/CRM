@@ -114,7 +114,7 @@ abstract final class AppStrings {
   // Lead profile.
   static const String leadProfileTitle = 'ملف العميل';
   static const String actionCall = 'سجل مكالمة';
-  static const String actionWhatsapp = 'واتساب';
+  static const String actionWhatsapp = 'رسالة';
   static const String actionTask = 'مهمة';
   static const String interestTitle = 'العميلة بتدور على إيه؟';
   static const String matchingUnitsTitle = 'الوحدات المطابقة';
@@ -156,7 +156,7 @@ abstract final class AppStrings {
   static const String interestYes = 'مهتم';
   static const String interestNo = 'مش مهتم';
   static const String saveResultShort = 'حفظ النتيجة';
-  static const String confirmationSentLabel = 'تأكيد الواتساب اتبعت';
+  static const String confirmationSentLabel = 'تأكيد للعميل اتبعت';
   static const String confirmationPendingLabel = 'التأكيد لسه ما اتبعتش';
   static const String addAppointmentTitle = 'ميعاد جديد';
   static const String appointmentTypeLabel = 'النوع';
@@ -164,7 +164,7 @@ abstract final class AppStrings {
   static const String appointmentDurationLabel = 'المدة';
   static const String appointmentPlaceLabel = 'المكان';
   static const String appointmentLeadLabel = 'العميل';
-  static const String sendConfirmationLabel = 'ابعت تأكيد على الواتساب';
+  static const String sendConfirmationLabel = 'ابعت تأكيد للعميل';
   static const String remindCustomerLabel = 'تذكير للعميل قبلها بيوم';
   static const String remindEmployeeLabel = 'تذكير للموظف قبلها بساعة';
   static const String saveAndConfirm = 'حفظ وإرسال تأكيد';
@@ -193,7 +193,7 @@ abstract final class AppStrings {
   static const String filterUnassigned = 'مش متعينة';
   static const String filterSnoozed = 'متأجلة';
   static const String filterClosed = 'مقفولة';
-  static const String channelWhatsapp = 'واتساب';
+  static const String channelWhatsapp = 'نص';
   static const String stageAction = 'المرحلة';
   static const String assignAction = 'تعيين';
   static const String assistantAction = 'مساعد';
@@ -291,23 +291,6 @@ abstract final class AppStrings {
   static const String stagesCardNote = 'تقدر تعدّل المراحل بعدين من الإعدادات.';
 
   // Setup: whatsapp.
-  static const String whatsappStepTitle = 'ربط واتساب الشركة';
-  static const String whatsappEyebrow = 'إعداد مساحة العمل';
-  static const String whatsappTitle = 'ربط واتساب الشركة';
-  static const String whatsappSubtitle =
-      'جهّز رقم الشركة علشان الرسائل توصل لفريقك.';
-  static const String whatsappCardTitle = 'ربط جهاز';
-  static const String whatsappCardBadge = 'عرض تجريبي';
-  static const String whatsappQrNote = 'رمز توضيحي، ما بتعملش له مسح';
-  static const String whatsappStepOne = 'افتح واتساب على موبايل الشركة';
-  static const String whatsappStepTwo = 'اختر الأجهزة المرتبطة ثم ربط جهاز';
-  static const String whatsappStepThree =
-      'وجّه الكاميرا للرمز عند الربط الحقيقي';
-  static const String whatsappSimulate = 'محاكاة المسح';
-  static const String whatsappLinked = 'اتربط بنجاح';
-  static const String whatsappSafetyTitle = 'سلامة رقم الشركة';
-  static const String whatsappSafetyBody =
-      'اتبع سياسات واتساب والربط الرسمي. مفيش ضمان ضد الحظر، وتقدر تضيف الربط الرسمي بعدين.';
 
   // Setup: team.
   static const String teamStepTitle = 'إضافة الفريق';
@@ -379,14 +362,11 @@ abstract final class AppStrings {
   static const String readyPlan = 'الباقة';
   static const String readyCompany = 'الشركة';
   static const String readyStages = 'مراحل العملاء';
-  static const String readyWhatsapp = 'واتساب الشركة';
   static const String readyTeam = 'الموظفين';
   static const String readyAssignment = 'طريقة التوزيع';
-  static const String readyWhatsappNotLinked = 'غير مربوط في المعاينة';
-  static const String readyWhatsappLinked = 'مربوط في المعاينة';
   static const String readyNoTeam = 'لم تُضف موظفين';
   static const String readyNote =
-      'بعد الربط الحقيقي، الرسائل بتظهر في المحادثات وبتتوزع حسب القاعدة اللي اخترتها.';
+      'المحادثات والرسائل بتظهر في صندوق المحادثات وبتتوزع حسب القاعدة اللي اخترتها.';
   static const String readyAction = 'إنشاء الحساب';
 
   static String readyStagesCount(String count) => '$count مراحل';
@@ -410,10 +390,10 @@ abstract final class AppStrings {
   static const String accountSectionsHint =
       'كل شاشة في مكانها، مقسّمة أربع مجموعات.';
   static const String accountBarTitle = 'حسابي';
-  static const String comingSoonTitle = 'الشاشة دي لسه مش متوصّلة بالخادم';
+  static const String comingSoonTitle = 'مش متاح دلوقتي';
   static const String comingSoonBody =
-      'شكلها جاهز، لكن مفيش endpoint ليها في العقد لسه. مش هنعرض بيانات وهمية '
-      'عشان تبان شغالة.';
+      'القسم ده مش متاح في النسخة الحالية. لما يتقرر نشغّله هتلاقيه هنا، '
+      'ومش هنعرض بيانات وهمية عشان يبان شغال.';
   static const String accountRoleDemo = 'تجريبي: تغيير الدور';
   static const String accountRoleDemoBody =
       'الشاشات والصلاحيات بتتغير على حسب الدور. ده للعرض بس، من غير باك إند.';
@@ -564,7 +544,7 @@ abstract final class AppStrings {
   static const String appointmentEmployeeBusy = 'الموظف مشغول في الميعاد ده';
   static const String appointmentEmployeeFree = 'الموظف فاضي في الميعاد ده';
   static const String appointmentConfirmWhatsapp =
-      'هيتبعت للعميل تأكيد على واتساب';
+      'هيتبعت للعميل تأكيد بالرسالة';
   static const String appointmentSaved = 'الميعاد اتضاف والتأكيد اتبعت';
   static const String appointmentHintTime = 'اختار الميعاد';
   static const String appointmentHintDuration = 'اختار المدة';
@@ -631,7 +611,7 @@ abstract final class AppStrings {
   static const String matchSend = 'ابعتها للعميل';
   static const String matchSent = 'اتبعتت';
   static const String matchCompare = 'قارن الوحدات اللي اتبعتت';
-  static const String matchSentToast = 'الوحدة اتبعتت للعميل على واتساب';
+  static const String matchSentToast = 'الوحدة اتبعتت للعميل';
   static const String matchEmptyTitle = 'اختار عميل نطابق له الوحدات';
   static const String matchEmptyBody =
       'هنرتب الوحدات المتاحة على حسب ميزانيته والمنطقة ونوع الوحدة.';
@@ -694,7 +674,7 @@ abstract final class AppStrings {
   static const String bookingTitle = 'حجز معاينة';
   static const String bookingAttendees = 'اللي هيحضروا';
   static const String bookingAttendeesHint = 'اختار اللي هيحضروا';
-  static const String bookingSendConfirmation = 'ابعت للعميل تأكيد على واتساب';
+  static const String bookingSendConfirmation = 'ابعت للعميل تأكيد بالرسالة';
   static const String bookingRemindDay = 'فكّر العميل قبلها بيوم';
   static const String bookingRemindEmployee = 'فكّر الموظف قبلها بساعة';
   static const String bookingSave = 'احجز المعاينة';
@@ -735,7 +715,7 @@ abstract final class AppStrings {
   static const String broadcastVarProject = r'$المشروع';
   static const String broadcastAttach = 'ارفق صورة أو ملف';
   static const String broadcastAttachmentDone = 'ملف مرفق';
-  static const String broadcastPreview = 'شكلها على واتساب';
+  static const String broadcastPreview = 'شكل الرسالة';
   static const String broadcastPreviewEmpty =
       'الرسالة هتظهر هنا زي ما العميل هيشوفها.';
   static const String broadcastWhen = 'تبعت إمتى';
@@ -783,26 +763,7 @@ abstract final class AppStrings {
   }
 
   // AI screens.
-  static const String aiAgentTitle = 'الرد الآلي';
-  static const String aiAgentBody =
-      'بيرد على العملاء بالمراسلة لما مفيش سيلز متاح، بيسألهم أسئلة التأهيل، وبعدين بيسلّم العميل لسيلز مع ملخص.';
-  static const String aiAgentSwitch = 'الرد الآلي شغال';
-  static const String aiAgentSwitchHint = 'تقدر توقفه في أي وقت وترجع تشغله.';
-  static const String aiAgentOn = 'شغال';
-  static const String aiAgentOff = 'متوقف';
-  static const String aiAgentWhen = 'بيشتغل إمتى';
-  static const String aiAgentWhenHint = 'اختار الحالات اللي يرد فيها لوحده.';
-  static const String aiAgentQuestions = 'أسئلة التأهيل';
-  static const String aiAgentQuestionsHint =
-      'من الإجابات بيملا بيانات العميل لوحده: النوع والمنطقة والميزانية والدفع.';
-  static const String aiAgentHandoff = 'التسليم لسيلز';
-  static const String aiAgentHandoffHint =
-      'بيسلّم العميل لسيلز مع ملخص المحادثة أول ما يخلص الأسئلة أو لو العميل طلب حد من الفريق.';
-  static const String aiAgentTrial = 'تجربة محادثة';
   static String aiAgentTrialStep(int step) => 'الخطوة $step';
-  static const String aiAgentNext = 'الرسالة اللي بعدها';
-  static const String aiAgentLogged =
-      'كل رد من الرد الآلي بيتسجل عند العميل، والسيلز يقدر يعدّل أي رد قبل ما يتبعت.';
 
   static const String aiKnowledgeTitle = 'قاعدة المعرفة';
   static const String aiKnowledgeBody = 'الملفات اللي الرد الآلي بيرد منها.';
@@ -811,19 +772,6 @@ abstract final class AppStrings {
   static const String aiKnowledgeQuestions = 'أسئلة شائعة';
   static const String aiKnowledgeFallback =
       'لو الرد الآلي ملقاش إجابة في الملفات دي، بيحوّل لسيلز بدل ما يخمّن.';
-
-  static const String aiAssistantTitle = 'مساعد السيلز';
-  static const String aiAssistantBody =
-      'مميزات بتساعد السيلز وهو شغال، وكل واحدة ليها تشغيل وإيقاف.';
-
-  static const String aiUsageTitle = 'استخدام الذكاء الاصطناعي';
-  static const String aiUsageBody = 'أرقام الشهر ده.';
-  static const String aiUsageFunnel = 'من أول رد لحد التسليم';
-  static const String aiUsageStarted = 'محادثات رد عليها';
-  static const String aiUsageQualified = 'عملاء اتأهلوا';
-  static const String aiUsageHanded = 'اتسلّموا لسيلز';
-  static const String aiUsageLogged =
-      'كل رد بيتسجل عند العميل، والسيلز يقدر يعدّل أي رد قبل ما يتبعت.';
 
   static const String automationTitle = 'الأوتوميشن';
   static const String automationBody =
@@ -843,7 +791,7 @@ abstract final class AppStrings {
   static const String consoleCompaniesCount = 'شركة مشتركة';
   static const String consoleTrialCount = 'في فترة التجربة';
   static const String consoleUsersCount = 'مستخدم';
-  static const String consoleNumbersCount = 'رقم واتساب';
+  static const String consoleNumbersCount = 'محادثة نشطة';
   static const String consoleTable = 'الشركات';
   static const String consolePlan = 'الباقة';
   static const String consoleField = 'المجال';
@@ -876,7 +824,7 @@ abstract final class AppStrings {
       'رحلة الشركات الجديدة من أول ما بتزور صفحة التسجيل لحد ما بتدفع، وفي أنهي خطوة بيقفوا.';
   static String consoleDropOff(String percent) => 'بيكمّل $percent لحد اللي بعده';
   static const String consoleSignupsHint =
-      'أكبر وقفة عند ربط واتساب: 45% بيسيبوا عندها. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
+      'أكبر وقفة عند إنشاء الحساب: 45% بيسيبوا عندها. تحسين الخطوة دي بيرفع عدد اللي بيدفعوا.';
 
   static const String settingsTitle = 'الإعدادات';
   static const String settingsBody = 'بيانات الشركة الأساسية وأقسام الإعدادات.';
@@ -890,7 +838,6 @@ abstract final class AppStrings {
   static const String settingsCompany = 'الشركة';
   static const String settingsStaff = 'الموظفين';
   static const String settingsRoles = 'الأدوار والصلاحيات';
-  static const String settingsChannels = 'القنوات';
   static const String settingsRouting = 'قواعد التوزيع';
   static const String settingsStages = 'المراحل';
   static const String settingsFields = 'الحقول المخصصة';
@@ -906,18 +853,6 @@ abstract final class AppStrings {
   static const String settingsRolesBody =
       'كل دور يقدر يعمل إيه. اضغط على أي مربع عشان تدّي الصلاحية أو تشيلها.';
   static const String settingsNewRole = 'دور جديد';
-
-  static const String settingsChannelsBody =
-      'كل أرقام الواتساب المربوطة وحالة كل رقم.';
-  static const String settingsChannelConnected = 'متصل';
-  static const String settingsChannelBroken = 'فاصل';
-  static const String settingsChannelRescan = 'اعمل مسح الكود تاني';
-  static const String settingsChannelMore = 'قنوات تانية';
-  static const String settingsChannelFacebook = 'فيسبوك';
-  static const String settingsChannelInstagram = 'إنستجرام';
-  static const String settingsChannelWebForm = 'فورم الموقع';
-  static const String settingsChannelOfficial = 'الواتساب الرسمي';
-  static const String settingsChannelSoon = 'قريبًا';
 
   static const String settingsRoutingBody =
       'لكل مصدر: الليدز بتتوزع بأنهي طريقة، وعلى مين، وتتسحب بعد قد إيه، وتروح لمين.';
@@ -1159,7 +1094,7 @@ abstract final class AppStrings {
   static const String conversationsBarTitle = 'الرسائل';
   static const String conversationsEyebrow = 'التواصل مع العملاء';
   static const String broadcastBarTitle = 'الحملات';
-  static const String broadcastEyebrow = 'رسايل الواتساب';
+  static const String broadcastEyebrow = 'الرسايل الجماعية';
   static const String leadsBarTitle = 'العملاء';
   static const String projectsBarTitle = 'المشاريع';
   static const String agendaBarTitle = 'الأجندة';

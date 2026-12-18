@@ -71,7 +71,7 @@ class _SetupScaffoldState extends State<SetupScaffold> {
                 AppSpacing.page,
                 12,
                 AppSpacing.page,
-                AppSpacing.xl,
+                AppSpacing.sm,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,7 +118,7 @@ class _SetupFooter extends StatelessWidget {
       ),
       padding: EdgeInsets.fromLTRB(
         AppSpacing.page,
-        AppSpacing.xs,
+        AppSpacing.xxs,
         AppSpacing.page,
         bottomInset > 12 ? bottomInset - 12 : AppSpacing.sm,
       ),

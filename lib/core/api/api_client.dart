@@ -24,6 +24,9 @@ class ApiException implements Exception {
 
   bool get isUnauthorized => statusCode == 401;
 
+  /// True when the server itself is not up yet (a free instance waking up).
+  bool get isWaking => code == 'SERVER_WAKING';
+
   @override
   String toString() => 'ApiException($statusCode $code): $message';
 }
@@ -74,7 +77,14 @@ class ApiClient {
   /// app can say why on whatever screen the person is on.
   static void Function(ApiException error)? onTrialEnded;
 
-  static const Duration _timeout = Duration(seconds: 20);
+  /// A free instance can take ~50s to wake up before it answers at all.
+  static const Duration _timeout = Duration(seconds: 60);
+
+  /// How long to wait before each wake-up retry.
+  static const List<Duration> _wakeWaits = <Duration>[
+    Duration(seconds: 4),
+    Duration(seconds: 12),
+  ];
 
   Future<ApiResponse> get(String path, {Map<String, Object?>? query, bool auth = true}) =>
       _send('GET', path, query: query, auth: auth);
@@ -125,6 +135,7 @@ class ApiClient {
     Object? body,
     bool auth = true,
     bool retried = false,
+    int wakeTry = 0,
   }) async {
     final Uri uri = Uri.parse('$baseUrl$path').replace(
       queryParameters: query?.map(
@@ -148,11 +159,31 @@ class ApiClient {
     try {
       response = await _dispatch(method, uri, headers, body).timeout(_timeout);
     } on TimeoutException {
+      // A read can safely be repeated while the server wakes up; a write cannot.
+      if (method == 'GET' && wakeTry < _wakeWaits.length) {
+        await Future<void>.delayed(_wakeWaits[wakeTry]);
+        return _send(method, path, query: query, body: body, auth: auth,
+            retried: retried, wakeTry: wakeTry + 1);
+      }
       throw const ApiUnreachable('السيرفر مش بيرد دلوقتي. جرّب تاني بعد شوية.');
     } catch (error) {
       // The technical detail belongs in the logs, not on a screen.
       debugPrint('API unreachable: $method $uri -> $error');
+      if (method == 'GET' && wakeTry < _wakeWaits.length) {
+        await Future<void>.delayed(_wakeWaits[wakeTry]);
+        return _send(method, path, query: query, body: body, auth: auth,
+            retried: retried, wakeTry: wakeTry + 1);
+      }
       throw const ApiUnreachable('تعذّر الاتصال بالسيرفر. راجع الإنترنت وجرّب تاني.');
+    }
+
+    // 502/503/504 from the gateway means the request never reached the app, so
+    // every method can be repeated while a sleeping instance wakes up.
+    if (const <int>{502, 503, 504}.contains(response.statusCode) &&
+        wakeTry < _wakeWaits.length) {
+      await Future<void>.delayed(_wakeWaits[wakeTry]);
+      return _send(method, path, query: query, body: body, auth: auth,
+          retried: retried, wakeTry: wakeTry + 1);
     }
 
     if (response.statusCode == 401 && auth && !retried && onUnauthorized != null) {
@@ -175,7 +206,13 @@ class ApiClient {
       return ApiResponse(data: decoded);
     }
 
-    final ApiException error = _error(response);
+    final ApiException error = const <int>{502, 503, 504}.contains(response.statusCode)
+        ? ApiException(
+            statusCode: response.statusCode,
+            code: 'SERVER_WAKING',
+            message: 'السيرفر بيصحى، استنى شوية وجرّب تاني.',
+          )
+        : _error(response);
     if (error.statusCode == 402 && error.code == 'TRIAL_ENDED') {
       onTrialEnded?.call(error);
     }
