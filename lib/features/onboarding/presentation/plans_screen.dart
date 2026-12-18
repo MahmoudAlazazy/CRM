@@ -14,6 +14,7 @@ import '../domain/plan_option.dart';
 import '../domain/setup_options.dart';
 import '../domain/usecases/get_plans.dart';
 import 'ready_screen.dart';
+import 'widgets/plan_wave_card.dart';
 
 /// Setup step: choose the plan. The catalogue comes from the server (prices and
 /// limits are rows), the trial is selected by default, and picking a paid plan
@@ -139,7 +140,7 @@ class _PlansScreenState extends State<PlansScreen> {
               onChanged: (bool value) => setState(() => _yearly = value),
             ),
             SizedBox(
-              height: 330,
+              height: 396,
               child: PageView.builder(
                 controller: _pages,
                 itemCount: plans.length,
@@ -148,8 +149,8 @@ class _PlansScreenState extends State<PlansScreen> {
                   _selected = plans[index].code;
                 }),
                 itemBuilder: (BuildContext context, int index) => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                  child: _PlanCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                  child: PlanWaveCard(
                     plan: plans[index],
                     yearly: _yearly,
                     selected: _selected == plans[index].code,

@@ -115,7 +115,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             eyebrow: AppStrings.registerEyebrow,
             title: AppStrings.registerTitle,
             subtitle: AppStrings.registerSubtitle,
-            topAction: _LanguagePill(),
           ),
           footerLabel: AppStrings.registerAction,
           onFooter: () => _openCompany(options),
@@ -147,28 +146,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ],
         );
       },
-    );
-  }
-}
-
-class _LanguagePill extends StatelessWidget {
-  const _LanguagePill();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.headerDivider),
-      ),
-      child: Text(
-        AppStrings.languagePill,
-        style: AppTypography.chip.copyWith(
-          color: AppColors.textOnPrimary,
-          fontSize: 11.5,
-        ),
-      ),
     );
   }
 }
