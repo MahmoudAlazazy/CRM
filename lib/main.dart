@@ -134,6 +134,7 @@ Future<void> main() async {
           inviteStaff: (String email, String roleKey) =>
               teamRepository.invite(email: email, roleKey: roleKey),
           createStage: (String name) => teamRepository.createStage(name),
+          addTask: (String title) => teamRepository.createTask(title),
           getBillingOverview: GetBillingOverview(billingRepository),
           requestPlan: RequestPlan(billingRepository),
           requestPasswordReset: RequestPasswordReset(passwordResetRepository),

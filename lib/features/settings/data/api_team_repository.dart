@@ -32,6 +32,11 @@ class ApiTeamRepository {
     });
   }
 
+  /// Creates a task on today's list.
+  Future<void> createTask(String title) async {
+    await _client.post('/tasks', body: <String, Object?>{'title': title.trim()});
+  }
+
   Future<void> invite({required String email, required String roleKey}) async {
     await _client.post('/memberships/invite', body: <String, Object?>{
       'email': email.trim(),
