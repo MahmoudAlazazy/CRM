@@ -23,6 +23,7 @@ import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/record_appointment_result.dart';
+import 'package:sakna_crm/features/settings/domain/staff_row.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
@@ -197,6 +198,14 @@ void main() {
           sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
           getBillingOverview: GetBillingOverview(_FakeBillingOverview()),
           requestPlan: RequestPlan(_FakeBillingOverview()),
+          loadStaff: () async => const <StaffRow>[
+            (name: 'محمود محمد', role: 'صاحب الشركة', team: 'الإدارة', status: 'نشط', lastSeen: 'دلوقتي'),
+            (name: 'سارة علي', role: 'مدير', team: 'الإدارة', status: 'نشط', lastSeen: 'من 5 دقايق'),
+            (name: 'أحمد حسن', role: 'مدير فريق', team: 'فريق أ', status: 'نشط', lastSeen: 'من ساعة'),
+            (name: 'منى إبراهيم', role: 'سيلز', team: 'فريق أ', status: 'نشط', lastSeen: 'من 20 دقيقة'),
+            (name: 'كريم فؤاد', role: 'سيلز', team: 'فريق ب', status: 'دعوة مبعوتة', lastSeen: 'لسه مادخلش'),
+            (name: 'هدى سمير', role: 'مساعد', team: 'فريق ب', status: 'موقوف', lastSeen: 'من 3 أيام'),
+          ],
         ),
         child: AppThemeScope(
           controller: AppThemeController(initial: AppThemeId.burgundy),

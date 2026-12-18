@@ -13,20 +13,25 @@ import '../../../core/widgets/app_status_chip.dart';
 import '../../../core/widgets/app_page_header.dart';
 import '../../../core/widgets/app_text_prompt.dart';
 import '../../staff/presentation/employee_profile_screen.dart';
+import '../domain/staff_row.dart';
 
 /// Guide screen: الموظفين — every user, their role, team and state.
-class SettingsStaffScreen extends StatelessWidget {
+class SettingsStaffScreen extends StatefulWidget {
   const SettingsStaffScreen({super.key});
 
-  static const List<(String, String, String, String, String)> _staff =
-      <(String, String, String, String, String)>[
-        ('محمود محمد', 'صاحب الشركة', 'الإدارة', 'نشط', 'دلوقتي'),
-        ('سارة علي', 'مدير', 'الإدارة', 'نشط', 'من 5 دقايق'),
-        ('أحمد حسن', 'مدير فريق', 'فريق أ', 'نشط', 'من ساعة'),
-        ('منى إبراهيم', 'سيلز', 'فريق أ', 'نشط', 'من 20 دقيقة'),
-        ('كريم فؤاد', 'سيلز', 'فريق ب', 'دعوة مبعوتة', 'لسه مادخلش'),
-        ('هدى سمير', 'مساعد', 'فريق ب', 'موقوف', 'من 3 أيام'),
-      ];
+  @override
+  State<SettingsStaffScreen> createState() => _SettingsStaffScreenState();
+}
+
+class _SettingsStaffScreenState extends State<SettingsStaffScreen> {
+  Future<List<StaffRow>>? _staff;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _staff ??= AppScope.of(context).loadStaff?.call() ??
+        Future<List<StaffRow>>.value(const <StaffRow>[]);
+  }
 
   Future<void> _invite(BuildContext context) async {
     final Future<void> Function(String, String)? inviteStaff =
@@ -125,16 +130,42 @@ class SettingsStaffScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    AppCard(
+                    FutureBuilder<List<StaffRow>>(
+                      future: _staff,
+                      builder: (BuildContext context, AsyncSnapshot<List<StaffRow>> snapshot) {
+                        final List<StaffRow> rows = snapshot.data ?? const <StaffRow>[];
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 24),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                        if (rows.isEmpty) {
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 18),
+                            child: Center(
+                              child: Text('مفيش حد على الفريق لسه. ابدأ بـ«ادعُ موظف».'),
+                            ),
+                          );
+                        }
+                        return AppCard(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 2,
                       ),
                       child: Column(
                         children: <Widget>[
-                          for (int i = 0; i < _staff.length; i++) ...<Widget>[
-                            _StaffRow(member: _staff[i]),
-                            if (i != _staff.length - 1)
+                          for (int i = 0; i < rows.length; i++) ...<Widget>[
+                            _StaffRow(
+                              member: (
+                                rows[i].name,
+                                rows[i].role,
+                                rows[i].team,
+                                rows[i].status,
+                                rows[i].lastSeen,
+                              ),
+                            ),
+                            if (i != rows.length - 1)
                               Divider(
                                 height: 1,
                                 thickness: 1,
@@ -143,6 +174,8 @@ class SettingsStaffScreen extends StatelessWidget {
                           ],
                         ],
                       ),
+                        );
+                      },
                     ),
                   ],
                 ),

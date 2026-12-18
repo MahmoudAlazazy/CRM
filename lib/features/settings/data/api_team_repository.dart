@@ -2,12 +2,50 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../../../core/api/api_client.dart';
+import '../domain/staff_row.dart';
 
 /// Team administration against the server: roles and invitations.
 class ApiTeamRepository {
   ApiTeamRepository(this._client);
 
   final ApiClient _client;
+
+  /// The team as the server knows it: who is on it, their role and their state.
+  Future<List<StaffRow>> fetchStaff() async {
+    final ApiResponse response = await _client.get('/memberships');
+    final List<dynamic> rows =
+        (response.asObject['data'] as List<dynamic>?) ?? <dynamic>[];
+    return rows.map((dynamic raw) {
+      final Map<String, dynamic> row = raw as Map<String, dynamic>;
+      final Map<String, dynamic> user =
+          (row['user'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+      final Map<String, dynamic> role =
+          (row['role'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+      final String status = '${row['status'] ?? ''}';
+      final DateTime? lastSeen =
+          DateTime.tryParse('${row['lastSeenAt'] ?? ''}')?.toLocal();
+      return (
+        name: '${user['fullName'] ?? user['email'] ?? ''}',
+        role: '${role['name'] ?? role['key'] ?? ''}',
+        team: '${row['jobTitle'] ?? '—'}',
+        status: switch (status) {
+          'active' => 'نشط',
+          'invited' => 'دعوة مبعوتة',
+          'suspended' => 'موقوف',
+          _ => status,
+        },
+        lastSeen: lastSeen == null ? 'لسه مادخلش' : _since(lastSeen),
+      );
+    }).toList();
+  }
+
+  static String _since(DateTime at) {
+    final Duration diff = DateTime.now().difference(at);
+    if (diff.inMinutes < 2) return 'دلوقتي';
+    if (diff.inMinutes < 60) return 'من ${diff.inMinutes} دقيقة';
+    if (diff.inHours < 24) return 'من ${diff.inHours} ساعة';
+    return 'من ${diff.inDays} يوم';
+  }
 
   Future<void> createRole({required String name, String? description}) async {
     await _client.post('/roles', body: <String, Object?>{
