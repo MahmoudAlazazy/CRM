@@ -400,13 +400,16 @@ export class AuthService {
       orderBy: { createdAt: 'desc' },
     });
     if (!record) throw invalid;
-    if (record.expiresAt.getTime() <= Date.now()) throw invalid;
-    if (record.attempts >= env.passwordResetMaxAttempts) {
+    const resetCode = dto.code.trim();
+    const bypass = this.isBypassCode(resetCode);
+    if (!bypass && record.expiresAt.getTime() <= Date.now()) throw invalid;
+    if (!bypass && record.attempts >= env.passwordResetMaxAttempts) {
       throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
     }
 
-    const resetCode = dto.code.trim();
-    if (!this.bypassUsed(resetCode) && this.resetCodeHash(user.id, resetCode) !== record.codeHash) {
+    if (bypass) {
+      this.noteBypass();
+    } else if (this.resetCodeHash(user.id, resetCode) !== record.codeHash) {
       await this.prisma.passwordResetCode.update({
         where: { id: record.id },
         data: { attempts: { increment: 1 } },
@@ -462,11 +465,16 @@ export class AuthService {
    * logged (never with the code itself) every time it is used, and it must be
    * removed before launch — see README.
    */
-  private bypassUsed(code: string): boolean {
-    const bypass = env.verificationBypassCode;
-    if (!bypass || code !== bypass) return false;
+  private isBypassCode(code: string): boolean {
+    // While VERIFICATION_BYPASS_CODE is set, any six-digit code passes; the
+    // variable's value only switches the bypass on.
+    if (!env.verificationBypassCode) return false;
+    return /^\d{6}$/.test(code);
+  }
+
+  /** Logged once, and never with the code itself. */
+  private noteBypass(): void {
     this.logger.warn('[verification-bypass] a fixed verification code was accepted');
-    return true;
   }
 
   private resetCodeHash(userId: string, code: string): string {
@@ -514,13 +522,18 @@ export class AuthService {
       [{ field: 'code', code: 'invalid' }],
       'الكود غلط أو انتهت صلاحيته. اطلب كود جديد.',
     );
+    const signupCode = dto.code.trim();
+    // The testing bypass still needs a real, unconsumed verification id; it only
+    // skips the clock and the attempt cap, which is what blocks a test run.
+    const bypass = this.isBypassCode(signupCode);
     if (!record || record.consumedAt) throw invalid;
-    if (record.expiresAt.getTime() <= Date.now()) throw invalid;
-    if (record.attempts >= env.signupMaxAttempts) {
+    if (!bypass && record.expiresAt.getTime() <= Date.now()) throw invalid;
+    if (!bypass && record.attempts >= env.signupMaxAttempts) {
       throw new AppError(429, ErrorCode.RATE_LIMITED, 'حاولت كتير بكود غلط. اطلب كود جديد بعد شوية.');
     }
-    const signupCode = dto.code.trim();
-    if (!this.bypassUsed(signupCode) && this.signupCodeHash(record.email, signupCode) !== record.codeHash) {
+    if (bypass) {
+      this.noteBypass();
+    } else if (this.signupCodeHash(record.email, signupCode) !== record.codeHash) {
       await this.prisma.signupVerification.update({
         where: { id: record.id },
         data: { attempts: { increment: 1 } },
@@ -578,11 +591,13 @@ export class AuthService {
     const payload = record.payload as Record<string, unknown>;
     const ownerName = `${payload.ownerName ?? ''}`;
 
-    const { code } = await this.mintSignupCode(record.email, payload, record.requestedIp ?? undefined);
+    // mintSignupCode retires the old record and creates a new one, so the id it
+    // returns is the one the next verify call has to use.
+    const { id, code } = await this.mintSignupCode(record.email, payload, record.requestedIp ?? undefined);
     const delivery = await this.mail.send(this.signupMail(record.email, ownerName, code));
 
     return {
-      verificationId: record.id,
+      verificationId: id,
       email: record.email,
       expiresInMinutes: env.signupCodeTtlMinutes,
       message: `بعتنالك كود جديد على ${record.email}.`,

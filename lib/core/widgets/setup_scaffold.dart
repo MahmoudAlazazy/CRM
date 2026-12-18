@@ -120,7 +120,7 @@ class _SetupFooter extends StatelessWidget {
         AppSpacing.page,
         0,
         AppSpacing.page,
-        bottomInset > 12 ? bottomInset - 12 : AppSpacing.sm,
+        (bottomInset > 12 ? bottomInset - 12 : AppSpacing.sm) + 20,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
