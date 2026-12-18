@@ -1,6 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
-import { IsEmail, IsOptional, IsString, IsUUID, Matches, MaxLength, MinLength } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import {
+  IsArray,
+  IsEmail,
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches,
+  MaxLength,
+  Min,
+  MinLength,
+  ValidateNested,
+} from 'class-validator';
 
 export class LoginDto {
   @ApiProperty({ example: 'owner@sakna.dev' })
@@ -21,6 +34,32 @@ export class LoginDto {
   @IsOptional()
   @IsUUID()
   tenantId?: string;
+}
+
+export class SignupTeamMemberDto {
+  @ApiPropertyOptional({ example: 'سارة أحمد' })
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MaxLength(120)
+  name?: string;
+
+  @ApiProperty({ example: 'sara@company.com' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value))
+  @IsEmail({}, { message: 'team.email' })
+  @MaxLength(254)
+  email: string;
+
+  @ApiPropertyOptional({ example: 'manager', enum: ['manager', 'advisor', 'assistant'] })
+  @IsOptional()
+  @IsIn(['manager', 'advisor', 'assistant'])
+  role?: string;
+
+  @ApiPropertyOptional({ example: 'فريق المبيعات' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  teamName?: string;
 }
 
 export class RegisterDto {
@@ -79,6 +118,20 @@ export class RegisterDto {
   @IsOptional()
   @Matches(/^(monthly|yearly)$/, { message: 'billingCycle' })
   billingCycle?: string;
+
+  @ApiPropertyOptional({ example: 5000000, description: 'هدف المبيعات للشهر' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  goalAmount?: number;
+
+  @ApiPropertyOptional({ type: [SignupTeamMemberDto], description: 'فريق الشركة من خطوة الفريق' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => SignupTeamMemberDto)
+  team?: SignupTeamMemberDto[];
 }
 
 export class ForgotPasswordDto {

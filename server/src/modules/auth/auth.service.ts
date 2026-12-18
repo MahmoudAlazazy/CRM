@@ -23,6 +23,15 @@ import { MailService } from '../../common/mail/mail.service';
 import { passwordResetMail, signupCodeMail } from '../../common/mail/templates';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
+import { periodWindow } from '../goals/goals.service';
+import { normalizePhone } from '../../common/phone';
+
+/** The team step's three roles, mapped onto the seeded system roles. */
+const SIGNUP_TEAM_ROLES: Record<string, string> = {
+  manager: 'team_manager',
+  advisor: 'sales',
+  assistant: 'assistant',
+};
 
 const MAX_FAILED_LOGINS = 5;
 const LOCK_MINUTES = 15;
@@ -91,7 +100,7 @@ export class AuthService {
         data: {
           email,
           fullName: dto.ownerName.trim(),
-          phoneE164: dto.phone?.trim() || null,
+          phoneE164: this.signupPhone(dto.phone),
           passwordHash,
           emailVerifiedAt: new Date(),
           status: 'active',
@@ -143,6 +152,54 @@ export class AuthService {
       });
 
       await tx.tenantCounter.create({ data: { tenantId: tenant.id, key: 'lead', value: 0 } });
+      await tx.tenantCounter.create({ data: { tenantId: tenant.id, key: 'deal', value: 0 } });
+
+      // The goal from the signup wizard is the company's first goal, measured over
+      // the month the company joined. The app never computes the percentage.
+      if (dto.goalAmount !== undefined && dto.goalAmount !== null) {
+        const { start, end } = periodWindow('month');
+        await tx.goal.create({
+          data: {
+            tenantId: tenant.id,
+            amount: dto.goalAmount,
+            currency: tenant.defaultCurrency,
+            periodStart: start,
+            periodEnd: end,
+            createdBy: user.id,
+          },
+        });
+      }
+
+      // Employees typed on the team step become real invitations on the new
+      // company, so they show up on the team screen right after the owner signs in.
+      const roleByKey = new Map(
+        await tx.role.findMany({ where: { tenantId: tenant.id }, select: { id: true, key: true } }).then(
+          (rows) => rows.map((row) => [row.key, row.id] as const),
+        ),
+      );
+      const teamSeen = new Set<string>();
+      const invited: Array<{ email: string; roleKey: string }> = [];
+      for (const member of dto.team ?? []) {
+        const memberEmail = member.email.trim().toLowerCase();
+        if (memberEmail === email || teamSeen.has(memberEmail)) continue;
+        teamSeen.add(memberEmail);
+        const roleKey = SIGNUP_TEAM_ROLES[member.role ?? 'advisor'] ?? 'sales';
+        const roleId = roleByKey.get(roleKey);
+        if (!roleId) continue;
+        const token = AuthService.generateInvitationToken();
+        await tx.invitation.create({
+          data: {
+            tenantId: tenant.id,
+            email: memberEmail,
+            fullName: member.name?.trim() || null,
+            roleId,
+            tokenHash: this.tokens.hashToken(token),
+            invitedBy: membership.id,
+            expiresAt: new Date(Date.now() + env.invitationTtlDays * 24 * 60 * 60 * 1000),
+          },
+        });
+        invited.push({ email: memberEmail, roleKey });
+      }
 
       const trialPlan = await tx.plan.findUnique({ where: { code: TRIAL_PLAN_CODE } });
       const trialDays = trialPlan?.trialDays ?? 30;
@@ -187,8 +244,26 @@ export class AuthService {
         membershipId: membership.id,
         trialEndsAt,
         requestedPlanCode,
+        invitedTeam: invited,
       };
     });
+  }
+
+  /**
+   * The signup phone is typed the local way ("01023117751"), but the users table
+   * only accepts E.164. Normalising here means a local number never reaches the
+   * database and never turns a good code into a 500.
+   */
+  private signupPhone(raw?: string | null): string | null {
+    if (!raw) return null;
+    const normalized = normalizePhone(raw);
+    if (!normalized) {
+      throw AppError.validation(
+        [{ field: 'phone', code: 'invalid' }],
+        'رقم الموبايل مش صالح. اكتبه بالصيغة المحلية 01xxxxxxxxx أو الدولية +20xxxxxxxxxx.',
+      );
+    }
+    return normalized;
   }
 
   /** A readable, unique slug; Arabic company names fall back to a neutral stem. */
@@ -494,12 +569,19 @@ export class AuthService {
     const payload = {
       ownerName: dto.ownerName.trim(),
       email,
-      phone: dto.phone?.trim() ?? null,
+      phone: this.signupPhone(dto.phone),
       companyName: dto.companyName.trim(),
       city: dto.city?.trim() ?? null,
       timezone: dto.timezone?.trim() ?? null,
       planCode: dto.planCode?.trim() ?? null,
       billingCycle: dto.billingCycle ?? 'monthly',
+      goalAmount: dto.goalAmount ?? null,
+      team: (dto.team ?? []).map((member) => ({
+        name: member.name?.trim() || null,
+        email: member.email.trim().toLowerCase(),
+        role: member.role ?? 'advisor',
+        teamName: member.teamName?.trim() || null,
+      })),
       passwordHash,
     };
 
@@ -551,6 +633,8 @@ export class AuthService {
       planCode: string | null;
       billingCycle: string;
       passwordHash: string;
+      goalAmount?: number | null;
+      team?: Array<{ name?: string; email: string; role?: string; teamName?: string }>;
     };
 
     await this.assertEmailFree(record.email);
@@ -565,6 +649,8 @@ export class AuthService {
         timezone: payload.timezone ?? undefined,
         planCode: payload.planCode ?? undefined,
         billingCycle: payload.billingCycle,
+        goalAmount: payload.goalAmount ?? undefined,
+        team: payload.team ?? undefined,
       } as RegisterDto,
       payload.email,
       payload.passwordHash,

@@ -42,9 +42,45 @@ export class MembershipsService {
         take: query.limit,
       });
       const total = await tx.membership.count({ where });
+      // People added during signup are invitations until they accept; the team
+      // screen shows them as "دعوة مبعوتة" rather than hiding them.
+      const pending = await tx.invitation.findMany({
+        where: { status: 'pending' },
+        orderBy: { createdAt: 'asc' },
+        take: query.limit,
+      });
+      const roleIds = Array.from(new Set(pending.map((row) => row.roleId)));
+      const roles = roleIds.length
+        ? await tx.role.findMany({ where: { id: { in: roleIds } }, select: { id: true, key: true, name: true } })
+        : [];
+      const roleById = new Map(roles.map((role) => [role.id, role]));
+      const invitations = pending.map((row) => {
+        const role = roleById.get(row.roleId);
+        return {
+          id: row.id,
+          status: 'invited',
+          jobTitle: null,
+          role: { key: role?.key ?? '', name: role?.name ?? '' },
+          user: {
+            id: row.id,
+            fullName: row.fullName ?? row.email,
+            email: row.email,
+            phone: null,
+            status: 'invited',
+          },
+          createdAt: row.createdAt,
+          acceptedAt: null,
+          lastSeenAt: null,
+        };
+      });
       return {
-        data: rows.map((row) => this.serialize(row)),
-        page: { limit: query.limit, nextCursor: null, hasMore: rows.length === query.limit, total },
+        data: [...rows.map((row) => this.serialize(row)), ...invitations],
+        page: {
+          limit: query.limit,
+          nextCursor: null,
+          hasMore: rows.length + invitations.length === query.limit,
+          total: total + invitations.length,
+        },
       };
     });
   }

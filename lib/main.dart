@@ -26,6 +26,7 @@ import 'features/auth/presentation/session_controller.dart';
 import 'features/conversations/data/api_conversation_repository.dart';
 import 'features/conversations/domain/usecases/get_conversation_thread.dart';
 import 'features/conversations/domain/usecases/get_conversations.dart';
+import 'features/home/data/api_home_repository.dart';
 import 'features/home/data/mock_home_repository.dart';
 import 'features/home/domain/usecases/get_home_overview.dart';
 import 'features/leads/data/api_leads_repository.dart';
@@ -88,7 +89,7 @@ Future<void> main() async {
   final ApiConsoleRepository consoleRepository = ApiConsoleRepository(apiClient);
   final ApiWorkflowsRepository workflowsRepository = ApiWorkflowsRepository(apiClient);
   final ApiKnowledgeRepository knowledgeRepository = ApiKnowledgeRepository(apiClient);
-  const MockHomeRepository homeRepository = MockHomeRepository();
+  final ApiHomeRepository homeRepository = ApiHomeRepository(apiClient);
   final ApiConversationRepository conversationRepository =
       ApiConversationRepository(apiClient);
   final ApiOnboardingRepository onboardingRepository = ApiOnboardingRepository(
@@ -118,7 +119,7 @@ Future<void> main() async {
       child: AppScope(
         session: session,
         dependencies: AppDependencies(
-          getHomeOverview: const GetHomeOverview(homeRepository),
+          getHomeOverview: GetHomeOverview(homeRepository),
           getLeads: GetLeads(leadsRepository),
           getLeadProfile: GetLeadProfile(leadsRepository),
           getConversations: GetConversations(conversationRepository),

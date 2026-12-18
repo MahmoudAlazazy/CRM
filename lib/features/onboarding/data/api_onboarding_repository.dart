@@ -1,5 +1,6 @@
 import '../../../core/api/api_client.dart';
 import '../domain/onboarding_draft.dart';
+import '../domain/team_member.dart';
 import '../domain/onboarding_repository.dart';
 import '../domain/signup_start.dart';
 import '../domain/setup_options.dart';
@@ -71,7 +72,30 @@ class ApiOnboardingRepository implements OnboardingRepository {
         if (draft.timezone.isNotEmpty) 'timezone': draft.timezone,
         'planCode': draft.planCode,
         'billingCycle': draft.billingCycle,
+        if (_goalAmount(draft.goalAmount) != null) 'goalAmount': _goalAmount(draft.goalAmount),
+        if (draft.team.isNotEmpty)
+          'team': <Map<String, Object?>>[
+            for (final TeamMember member in draft.team)
+              <String, Object?>{
+                'email': member.email,
+                'role': member.role.name,
+                if (member.teamName.isNotEmpty) 'teamName': member.teamName,
+              },
+          ],
       };
+
+  /// "5,000,000" or "٥٠٠٠٠٠٠" typed on the goal step becomes a number the server
+  /// stores as the company's first goal. Empty or unreadable means no goal.
+  static num? _goalAmount(String raw) {
+    final String cleaned = raw
+        .replaceAll(RegExp(r'[,\s٬]'), '')
+        .replaceAllMapped(
+          RegExp('[٠-٩]'),
+          (Match m) => '${m[0]!.codeUnitAt(0) - 0x0660}',
+        );
+    if (cleaned.isEmpty) return null;
+    return num.tryParse(cleaned);
+  }
 
   @override
   Future<void> complete(OnboardingDraft draft) async {

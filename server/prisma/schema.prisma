@@ -51,6 +51,7 @@ model Tenant {
   auditEvents AuditEvent[]
   counters    TenantCounter[]
   invitations Invitation[]
+  goals       Goal[]
 
   @@map("tenants")
 }
@@ -207,6 +208,7 @@ model Invitation {
   id          String    @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
   tenantId    String    @map("tenant_id") @db.Uuid
   email       String
+  fullName    String?   @map("full_name")
   roleId      String    @map("role_id") @db.Uuid
   tokenHash   String    @unique @map("token_hash")
   status      String    @default("pending")
@@ -1037,4 +1039,23 @@ model Appointment {
   @@index([tenantId])
   @@index([tenantId, startsAt])
   @@map("appointments")
+}
+
+/// The company's sales goal for a period, and the window it is measured over.
+model Goal {
+  id          String   @id @default(dbgenerated("app.uuidv7()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  amount      Decimal  @db.Decimal(14, 2)
+  currency    String   @default("EGP") @db.Char(3)
+  periodStart DateTime @map("period_start") @db.Date
+  periodEnd   DateTime @map("period_end") @db.Date
+  createdBy   String?  @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, periodStart])
+  @@map("goals")
 }
