@@ -5,6 +5,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'app_top_bar.dart';
 import 'building_pattern.dart';
+import 'trial_banner.dart';
 
 /// The full page header: the bar plus the green hero block under it.
 ///
@@ -100,6 +101,9 @@ class AppPageHeader extends StatelessWidget {
             ],
           ),
         ),
+        // The trial banner sits under the hero on every screen that uses this
+        // header, so an ended trial is visible everywhere.
+        const TrialBanner(),
       ],
     );
   }

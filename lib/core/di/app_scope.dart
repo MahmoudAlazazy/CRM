@@ -163,6 +163,12 @@ class AppScope extends InheritedWidget {
   static AppDependencies of(BuildContext context) =>
       _scopeOf(context).dependencies;
 
+  /// The dependencies when a scope is above this widget, null otherwise; for
+  /// widgets that also render inside design mockups.
+  static AppDependencies? maybeOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<AppScope>()
+      ?.dependencies;
+
   static SessionController sessionOf(BuildContext context) =>
       _scopeOf(context).session;
 
