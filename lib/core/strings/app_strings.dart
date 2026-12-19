@@ -870,6 +870,8 @@ abstract final class AppStrings {
 
   static const String settingsAuditBody =
       'مين غيّر إيه في الإعدادات وإمتى: تغيير قاعدة توزيع، أو دعوة موظف، أو تصدير، أو تغيير صلاحية.';
+  static const String settingsAuditKind = 'فلترة بالنوع';
+  static const String settingsAuditPeriod = 'فلترة بالمدة';
   static const String settingsBillingPlan = 'الباقة الحالية';
   static const String settingsBillingRenewal = 'بتتجدد في 1 يناير';
   static const String settingsBillingUsage = 'استهلاك الحساب الشهر ده';

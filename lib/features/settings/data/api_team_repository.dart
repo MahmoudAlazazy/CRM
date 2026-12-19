@@ -49,8 +49,21 @@ class ApiTeamRepository {
   }
 
   /// The settings audit log, newest first, with the actor's name filled in.
-  Future<List<AuditRow>> fetchAudit() async {
-    final ApiResponse response = await _client.get('/audit-events', query: <String, Object?>{'limit': 50});
+  ///
+  /// [entityType] and [from] are answered by the server, so the rows on screen
+  /// are the rows the server chose, not a client-side slice of them.
+  Future<List<AuditRow>> fetchAudit({
+    String? entityType,
+    DateTime? from,
+  }) async {
+    final ApiResponse response = await _client.get(
+      '/audit-events',
+      query: <String, Object?>{
+        'limit': 50,
+        if (entityType != null && entityType.isNotEmpty) 'entityType': entityType,
+        if (from != null) 'from': from.toUtc().toIso8601String(),
+      },
+    );
     final List<dynamic> rows =
         response.asList;
     Map<String, String> names = <String, String>{};

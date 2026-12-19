@@ -195,7 +195,7 @@ void main() {
           sendUnitMatch: SendUnitMatch(MockProjectsRepository()),
           getBillingOverview: GetBillingOverview(_FakeBillingOverview()),
           requestPlan: RequestPlan(_FakeBillingOverview()),
-          loadAudit: () async => const <AuditRow>[
+          loadAudit: ({String? entityType, DateTime? from}) async => const <AuditRow>[
             (actor: 'سارة علي', what: 'غيّرت قاعدة توزيع الواتساب', detail: 'من التناوب لفريق أ إلى التوزيع بالأوزان', when: 'النهارده 2:40 م'),
             (actor: 'محمود محمد', what: 'دعا موظف جديد', detail: 'كريم فؤاد — سيلز في فريق ب', when: 'النهارده 11:15 ص'),
             (actor: 'أحمد حسن', what: 'صدّر قائمة العملاء', detail: '412 عميل', when: 'امبارح 5:20 م'),

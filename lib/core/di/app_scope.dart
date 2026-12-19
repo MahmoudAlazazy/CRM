@@ -101,7 +101,8 @@ class AppDependencies {
   final Future<void> Function(String name, String? description)? createRole;
   final Future<void> Function(String email, String roleKey)? inviteStaff;
   final Future<List<StaffRow>> Function()? loadStaff;
-  final Future<List<AuditRow>> Function()? loadAudit;
+  final Future<List<AuditRow>> Function({String? entityType, DateTime? from})?
+      loadAudit;
   final Future<void> Function(String name)? createStage;
   final Future<void> Function(String title)? addTask;
   final Future<void> Function(String title, String body)? createReply;

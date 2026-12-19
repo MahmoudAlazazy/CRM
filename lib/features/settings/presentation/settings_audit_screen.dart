@@ -8,8 +8,40 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_filter_chip.dart';
+import '../../../core/widgets/app_option_sheet.dart';
 import '../../../core/widgets/app_page_header.dart';
 import '../domain/audit_row.dart';
+
+/// What the person can narrow the log by. The server does the filtering.
+enum _Kind {
+  all('', 'النوع: الكل'),
+  leads('lead', 'النوع: عملاء'),
+  tasks('task', 'النوع: مهام'),
+  team('team', 'النوع: الفريق'),
+  settings('tenant', 'النوع: إعدادات');
+
+  const _Kind(this.value, this.label);
+
+  final String value;
+  final String label;
+}
+
+enum _Period {
+  all(null, 'المدة: الكل'),
+  today(1, 'المدة: النهارده'),
+  week(7, 'المدة: آخر ٧ أيام'),
+  month(30, 'المدة: آخر ٣٠ يوم');
+
+  const _Period(this.days, this.label);
+
+  final int? days;
+  final String label;
+
+  DateTime? get from => days == null
+      ? null
+      : DateTime.now().subtract(Duration(days: days!));
+}
 
 /// Guide screen: سجل المراجعة — who changed what in the settings, and when.
 class SettingsAuditScreen extends StatefulWidget {
@@ -21,12 +53,56 @@ class SettingsAuditScreen extends StatefulWidget {
 
 class _SettingsAuditScreenState extends State<SettingsAuditScreen> {
   Future<List<AuditRow>>? _entries;
+  _Kind _kind = _Kind.all;
+  _Period _period = _Period.all;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _entries ??= AppScope.of(context).loadAudit?.call() ??
-        Future<List<AuditRow>>.value(const <AuditRow>[]);
+    _entries ??= _load();
+  }
+
+  Future<List<AuditRow>> _load() =>
+      AppScope.of(context).loadAudit?.call(
+        entityType: _kind.value.isEmpty ? null : _kind.value,
+        from: _period.from,
+      ) ??
+      Future<List<AuditRow>>.value(const <AuditRow>[]);
+
+  Future<void> _pickKind() async {
+    final String? picked = await showAppOptionSheet(
+      context,
+      title: AppStrings.settingsAuditKind,
+      options: <AppOption>[
+        for (final _Kind kind in _Kind.values)
+          AppOption(value: kind.name, label: kind.label),
+      ],
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _kind = _Kind.values.firstWhere((_Kind item) => item.name == picked);
+      _entries = _load();
+    });
+  }
+
+  Future<void> _pickPeriod() async {
+    final String? picked = await showAppOptionSheet(
+      context,
+      title: AppStrings.settingsAuditPeriod,
+      options: <AppOption>[
+        for (final _Period period in _Period.values)
+          AppOption(value: period.name, label: period.label),
+      ],
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _period = _Period.values.firstWhere((_Period item) => item.name == picked);
+      _entries = _load();
+    });
   }
 
   static const List<(String, String, String, String)> _demoEntries =
@@ -86,6 +162,21 @@ class _SettingsAuditScreenState extends State<SettingsAuditScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: AppFilterChip(label: _kind.label, onTap: _pickKind),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Expanded(
+                          child: AppFilterChip(
+                            label: _period.label,
+                            onTap: _pickPeriod,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
                     FutureBuilder<List<AuditRow>>(
                       future: _entries,
                       builder: (BuildContext context, AsyncSnapshot<List<AuditRow>> snapshot) {
