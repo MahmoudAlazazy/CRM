@@ -18,6 +18,7 @@ import '../../auth/domain/demo_account.dart';
 import '../../auth/presentation/login_screen.dart';
 import '../../auth/presentation/session_controller.dart';
 import 'profile_hub_sections.dart';
+import 'my_data_screen.dart';
 import 'widgets/theme_switcher.dart';
 
 /// حسابي: the signed-in account, the hub of every screen, the appearance switch
@@ -93,6 +94,12 @@ class _AccountScreenState extends State<AccountScreen> {
                           _ProfileCard(
                             profile: profile,
                             roleLabel: session.role.label,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const MyDataScreen(),
+                              ),
+                            ),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           Text(
@@ -164,15 +171,23 @@ class _AccountScreenState extends State<AccountScreen> {
 }
 
 class _ProfileCard extends StatelessWidget {
-  const _ProfileCard({required this.profile, required this.roleLabel});
+  const _ProfileCard({
+    required this.profile,
+    required this.roleLabel,
+    this.onTap,
+  });
 
   final DemoAccount profile;
   final String roleLabel;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      child: Column(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.cardBorder,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
@@ -214,7 +229,26 @@ class _ProfileCard extends StatelessWidget {
             ltr: true,
           ),
           _InfoRow(label: AppStrings.accountLastSeen, value: profile.lastSeen),
+          const SizedBox(height: 6),
+          Row(
+            children: <Widget>[
+              Text(
+                AppStrings.myData,
+                style: AppTypography.caption.copyWith(
+                  fontSize: 11,
+                  color: AppColors.accent,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Icons.chevron_left_rounded,
+                size: 16,
+                color: AppColors.accent,
+              ),
+            ],
+          ),
         ],
+        ),
       ),
     );
   }

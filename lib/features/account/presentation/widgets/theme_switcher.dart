@@ -17,18 +17,27 @@ class ThemeSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppThemeController controller = AppThemeScope.of(context);
 
-    return Wrap(
-      spacing: 14,
-      runSpacing: 10,
-      alignment: WrapAlignment.center,
-      children: <Widget>[
-        for (final AppPalette palette in AppPalette.all)
-          _ThemeCircle(
-            palette: palette,
-            isActive: palette.id == controller.current,
-            onTap: () => controller.select(palette.id),
-          ),
-      ],
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        const double gap = 6;
+        final int count = AppPalette.all.length;
+        // All the looks on one row: the circle shrinks rather than wrapping.
+        final double slot = (constraints.maxWidth - gap * (count - 1)) / count;
+        final double circle = (slot - 14).clamp(28.0, 46.0);
+
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            for (final AppPalette palette in AppPalette.all)
+              _ThemeCircle(
+                palette: palette,
+                isActive: palette.id == controller.current,
+                size: circle,
+                onTap: () => controller.select(palette.id),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -37,19 +46,19 @@ class _ThemeCircle extends StatelessWidget {
   const _ThemeCircle({
     required this.palette,
     required this.isActive,
+    required this.size,
     required this.onTap,
   });
 
-  static const double _size = 46;
-
   final AppPalette palette;
   final bool isActive;
+  final double size;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 74,
+      width: size + 14,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -59,8 +68,8 @@ class _ThemeCircle extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Container(
-                height: _size + 8,
-                width: _size + 8,
+                height: size + 8,
+                width: size + 8,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -70,7 +79,7 @@ class _ThemeCircle extends StatelessWidget {
                   ),
                 ),
                 child: CustomPaint(
-                  size: const Size(_size, _size),
+                  size: Size(size, size),
                   painter: _SplitCirclePainter(
                     background: palette.background,
                     primary: palette.primary,
@@ -85,7 +94,7 @@ class _ThemeCircle extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.caption.copyWith(
-                  fontSize: 10.5,
+                  fontSize: 9.5,
                   color: isActive ? AppColors.accent : AppColors.textSecondary,
                 ),
               ),

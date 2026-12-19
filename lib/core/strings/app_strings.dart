@@ -379,6 +379,23 @@ abstract final class AppStrings {
 
   // Account (guide: الإعدادات ← حسابي).
   static const String accountEyebrow = 'الإعدادات';
+  static const String myData = 'بياناتي';
+  static const String myDataBody =
+      'اسمك ورقمك وإيميلك وصورتك وكلمة المرور. أي تغيير هنا بيتحفظ على السيرفر وبيبان في البروفايل والرئيسية.';
+  static const String myDataName = 'الاسم';
+  static const String myDataPhone = 'الموبايل';
+  static const String myDataEmail = 'الإيميل';
+  static const String myDataPassword = 'تغيير كلمة المرور';
+  static const String myDataCurrentPassword = 'كلمة المرور الحالية';
+  static const String myDataNewPassword = 'كلمة المرور الجديدة';
+  static const String myDataChangePhoto = 'تغيير الصورة';
+  static const String myDataSave = 'حفظ';
+  static const String myDataSaved = 'اتحفظ.';
+  static const String myDataSaveFailed = 'مقدرناش نحفظ التغيير. جرّب تاني.';
+  static const String myDataLoadFailed = 'تعذّر تحميل بياناتك. جرّب تاني.';
+  static const String myDataPasswordChanged = 'كلمة المرور اتغيرت.';
+  static const String myDataPasswordFailed =
+      'مقدرناش نغيّر كلمة المرور. اتأكد من كلمة المرور الحالية.';
   static const String accountTitle = 'حسابي';
   static const String accountSubtitle = 'بياناتك وحالتك والدور اللي داخل بيه.';
   static const String accountRole = 'الدور';

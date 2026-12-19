@@ -6,6 +6,7 @@ import '../../features/console/data/api_console_repository.dart';
 import '../../features/conversations/data/api_conversation_repository.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
+import '../../features/account/domain/my_profile.dart';
 import '../../features/settings/domain/audit_row.dart';
 import '../../features/settings/domain/team_summary.dart';
 import '../../features/settings/domain/staff_row.dart';
@@ -55,6 +56,11 @@ class AppDependencies {
     this.inviteStaff,
     this.loadStaff,
     this.loadAudit,
+    this.loadMyProfile,
+    this.updateMyProfile,
+    this.uploadMyAvatar,
+    this.changeMyPassword,
+    this.loadAvatarBytes,
     this.loadTeams,
     this.createTeam,
     this.deleteTeam,
@@ -110,6 +116,14 @@ class AppDependencies {
   final Future<List<StaffRow>> Function()? loadStaff;
   final Future<List<AuditRow>> Function({String? entityType, DateTime? from})?
       loadAudit;
+
+  /// The signed-in person's own profile.
+  final Future<MyProfile> Function()? loadMyProfile;
+  final Future<MyProfile> Function({String? fullName, String? phone, String? email})?
+      updateMyProfile;
+  final Future<String> Function(Uint8List bytes, String mimeType)? uploadMyAvatar;
+  final Future<void> Function(String current, String next)? changeMyPassword;
+  final Future<Uint8List> Function(String path)? loadAvatarBytes;
 
   /// Sales teams and the people who can join them.
   final Future<List<TeamSummary>> Function()? loadTeams;

@@ -16,9 +16,13 @@ Future<Map<String, String>?> askForValues(
   required List<String> labels,
   required List<String> hints,
   String confirmLabel = 'حفظ',
+  List<String>? initial,
 }) {
   final List<TextEditingController> controllers = <TextEditingController>[
-    for (int i = 0; i < labels.length; i++) TextEditingController(),
+    for (int i = 0; i < labels.length; i++)
+      TextEditingController(
+        text: initial != null && i < initial.length ? initial[i] : '',
+      ),
   ];
   return showModalBottomSheet<Map<String, String>>(
     context: context,

@@ -19,11 +19,13 @@ import 'package:sakna_crm/core/theme/app_theme.dart';
 import 'package:sakna_crm/core/theme/app_theme_controller.dart';
 import 'package:sakna_crm/core/theme/app_theme_scope.dart';
 import 'package:sakna_crm/features/account/presentation/account_screen.dart';
+import 'package:sakna_crm/features/account/presentation/my_data_screen.dart';
 import 'package:sakna_crm/features/agenda/data/mock_agenda_repository.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/record_appointment_result.dart';
 import 'package:sakna_crm/features/settings/domain/audit_row.dart';
+import 'package:sakna_crm/features/account/domain/my_profile.dart';
 import 'package:sakna_crm/features/settings/domain/team_summary.dart';
 import 'package:sakna_crm/features/settings/domain/staff_row.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
@@ -204,6 +206,13 @@ void main() {
             (actor: 'محمود محمد', what: 'غيّر صلاحية', detail: 'مدير الفريق بقى يقدر يبعت رسائل جماعية', when: 'امبارح 10:05 ص'),
             (actor: 'سارة علي', what: 'عدّلت مرحلة', detail: 'اسم "معاينة" اتغير لـ"زيارة وحدة"', when: '12 نوفمبر 4:30 م'),
           ],
+          loadMyProfile: () async => const MyProfile(
+            fullName: 'هالة سعيد',
+            email: 'manager@company.com',
+            phone: '+2011123456789',
+            roleName: 'مدير فريق',
+            companyName: 'سكنا للتطوير العقاري',
+          ),
           loadTeams: () async => const <TeamSummary>[
             TeamSummary(
               id: 'team-a',
@@ -547,6 +556,14 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/61-settings-audit.png'),
+    );
+  });
+
+  testWidgets('63 my data', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const MyDataScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/63-my-data.png'),
     );
   });
 

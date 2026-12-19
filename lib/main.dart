@@ -38,6 +38,7 @@ import 'features/onboarding/domain/usecases/get_plans.dart';
 import 'features/console/data/api_console_repository.dart';
 import 'features/settings/data/api_team_repository.dart';
 import 'features/settings/data/api_teams_repository.dart';
+import 'features/account/data/api_profile_repository.dart';
 import 'features/settings/domain/usecases/get_billing_overview.dart';
 import 'features/settings/domain/usecases/request_plan.dart';
 import 'features/onboarding/domain/usecases/complete_onboarding.dart';
@@ -86,6 +87,7 @@ Future<void> main() async {
       ApiBillingRepository(apiClient);
   final ApiTeamRepository teamRepository = ApiTeamRepository(apiClient);
   final ApiTeamsRepository teamsRepository = ApiTeamsRepository(apiClient);
+  final ApiProfileRepository profileRepository = ApiProfileRepository(apiClient);
   final ApiConsoleRepository consoleRepository = ApiConsoleRepository(apiClient);
   final ApiHomeRepository homeRepository = ApiHomeRepository(apiClient);
   final ApiConversationRepository conversationRepository =
@@ -145,6 +147,17 @@ Future<void> main() async {
               teamRepository.invite(email: email, roleKey: roleKey),
           loadStaff: teamRepository.fetchStaff,
           loadAudit: teamRepository.fetchAudit,
+          loadMyProfile: profileRepository.fetch,
+          updateMyProfile:
+              ({String? fullName, String? phone, String? email}) =>
+                  profileRepository.update(
+                    fullName: fullName,
+                    phone: phone,
+                    email: email,
+                  ),
+          uploadMyAvatar: profileRepository.uploadAvatar,
+          changeMyPassword: profileRepository.changePassword,
+          loadAvatarBytes: apiClient.getBytes,
           loadTeams: teamsRepository.fetchTeams,
           createTeam: (String name, String? managerMembershipId) =>
               teamsRepository.createTeam(
