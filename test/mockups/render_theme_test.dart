@@ -62,7 +62,6 @@ void main() {
   const Map<String, AppPalette> themes = <String, AppPalette>{
     'graphite': AppPalette.graphite,
     'sky': AppPalette.sky,
-    'sky-dark': AppPalette.skyDark,
     'burgundy': AppPalette.burgundy,
     'green': AppPalette.green,
   };

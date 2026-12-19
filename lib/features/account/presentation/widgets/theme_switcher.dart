@@ -1,13 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_palette.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_controller.dart';
 import '../../../../core/theme/app_theme_scope.dart';
 import '../../../../core/theme/app_typography.dart';
 
-/// Three preview cards that switch the app's look.
+/// The theme picker: one small circle per look, split between the theme's
+/// background and its main colour, with the name underneath.
 class ThemeSwitcher extends StatelessWidget {
   const ThemeSwitcher({super.key});
 
@@ -15,36 +17,30 @@ class ThemeSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppThemeController controller = AppThemeScope.of(context);
 
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final double cardWidth = (constraints.maxWidth - 8) / 2;
-
-        return Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: <Widget>[
-            for (final AppPalette palette in AppPalette.all)
-              SizedBox(
-                width: cardWidth,
-                child: _ThemeCard(
-                  palette: palette,
-                  isActive: palette.id == controller.current,
-                  onTap: () => controller.select(palette.id),
-                ),
-              ),
-          ],
-        );
-      },
+    return Wrap(
+      spacing: 14,
+      runSpacing: 10,
+      alignment: WrapAlignment.center,
+      children: <Widget>[
+        for (final AppPalette palette in AppPalette.all)
+          _ThemeCircle(
+            palette: palette,
+            isActive: palette.id == controller.current,
+            onTap: () => controller.select(palette.id),
+          ),
+      ],
     );
   }
 }
 
-class _ThemeCard extends StatelessWidget {
-  const _ThemeCard({
+class _ThemeCircle extends StatelessWidget {
+  const _ThemeCircle({
     required this.palette,
     required this.isActive,
     required this.onTap,
   });
+
+  static const double _size = 46;
 
   final AppPalette palette;
   final bool isActive;
@@ -52,71 +48,45 @@ class _ThemeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: palette.surface,
-      borderRadius: AppRadius.cardBorder,
+    return SizedBox(
+      width: 74,
       child: InkWell(
         onTap: onTap,
-        borderRadius: AppRadius.cardBorder,
-        child: Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            borderRadius: AppRadius.cardBorder,
-            border: Border.all(
-              color: isActive ? palette.primary : AppColors.border,
-              width: isActive ? 2 : 1,
-            ),
-          ),
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Container(
-                height: 34,
-                decoration: BoxDecoration(
-                  color: palette.primary,
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                height: _size + 8,
+                width: _size + 8,
                 alignment: Alignment.center,
-                child: Container(
-                  height: 8,
-                  width: 26,
-                  decoration: BoxDecoration(
-                    color: palette.gold,
-                    borderRadius: BorderRadius.circular(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isActive ? palette.primary : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
+                child: CustomPaint(
+                  size: const Size(_size, _size),
+                  painter: _SplitCirclePainter(
+                    background: palette.background,
+                    primary: palette.primary,
+                    border: palette.border,
                   ),
                 ),
               ),
-              const SizedBox(height: 5),
-              Row(
-                children: <Widget>[
-                  Container(
-                    height: 10,
-                    width: 10,
-                    decoration: BoxDecoration(
-                      color: palette.secondary,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Container(
-                    height: 10,
-                    width: 10,
-                    decoration: BoxDecoration(
-                      color: palette.background,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: palette.border),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 4),
               Text(
                 palette.label,
+                textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.caption.copyWith(
                   fontSize: 10.5,
-                  color: isActive ? AppColors.accent : palette.textSecondary,
+                  color: isActive ? AppColors.accent : AppColors.textSecondary,
                 ),
               ),
             ],
@@ -125,4 +95,55 @@ class _ThemeCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A circle in two halves: the theme's page colour on top, its main colour
+/// below, with a thin border so the light looks stay visible on a white card.
+class _SplitCirclePainter extends CustomPainter {
+  const _SplitCirclePainter({
+    required this.background,
+    required this.primary,
+    required this.border,
+  });
+
+  final Color background;
+  final Color primary;
+  final Color border;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect rect = Offset.zero & size;
+    final Paint paint = Paint()..isAntiAlias = true;
+    // Top half: the page colour.
+    canvas.drawArc(rect, math.pi, math.pi, true, paint..color = background);
+    // Bottom half: the main colour.
+    canvas.drawArc(rect, 0, math.pi, true, paint..color = primary);
+    // Hairline border around the whole circle.
+    canvas.drawArc(
+      rect.deflate(0.5),
+      math.pi,
+      math.pi,
+      true,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = border,
+    );
+    canvas.drawArc(
+      rect.deflate(0.5),
+      0,
+      math.pi,
+      true,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = border,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SplitCirclePainter oldDelegate) =>
+      oldDelegate.background != background ||
+      oldDelegate.primary != primary ||
+      oldDelegate.border != border;
 }

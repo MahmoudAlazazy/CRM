@@ -258,7 +258,7 @@ void main() {
           ),
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.build(AppPalette.skyDark),
+            theme: AppTheme.build(AppPalette.graphite),
             locale: const Locale('ar'),
             supportedLocales: const <Locale>[Locale('ar')],
             localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
