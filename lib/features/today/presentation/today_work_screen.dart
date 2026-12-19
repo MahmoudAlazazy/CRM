@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../notifications/presentation/notifications_screen.dart';
 
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
@@ -34,21 +33,46 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
   List<TodayTask>? _tasks;
   TodayTaskFilter _filter = TodayTaskFilter.all;
 
+  /// Tasks with a save in flight, so a second tap cannot race the first.
+  final Set<String> _saving = <String>{};
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _work ??= AppScope.of(context).getTodayWork();
   }
 
-  void _toggle(TodayTask task) {
-    setState(() {
-      _tasks = _tasks!
-          .map(
-            (TodayTask item) =>
-                item.id == task.id ? item.copyWith(isDone: !item.isDone) : item,
-          )
-          .toList();
-    });
+  /// The tick only moves after the server has saved the change. A failure
+  /// leaves the task as it was and says so.
+  Future<void> _toggle(TodayTask task) async {
+    if (_saving.contains(task.id)) {
+      return;
+    }
+    setState(() => _saving.add(task.id));
+    try {
+      final TodayTask saved = await AppScope.of(
+        context,
+      ).setTaskDone(task, !task.isDone);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _tasks = (_tasks ?? <TodayTask>[])
+            .map((TodayTask item) => item.id == saved.id ? saved : item)
+            .toList();
+      });
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(AppStrings.todayToggleFailed)),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _saving.remove(task.id));
+      }
+    }
   }
 
   void _openTask(TodayTask task) {
@@ -128,11 +152,13 @@ class _TodayWorkScreenState extends State<TodayWorkScreen> {
                           ..._taskList(tasks),
                           const SizedBox(height: AppSpacing.md),
                           TodayMonthCard(work: work),
-                          const SizedBox(height: AppSpacing.sm),
-                          TodayManagerCard(
-                            message: work.managerMessage,
-                            sender: work.managerName,
-                          ),
+                          if ((work.managerMessage ?? '').isNotEmpty) ...<Widget>[
+                            const SizedBox(height: AppSpacing.sm),
+                            TodayManagerCard(
+                              message: work.managerMessage!,
+                              sender: work.managerName ?? '',
+                            ),
+                          ],
                         ],
                       ),
                     ),

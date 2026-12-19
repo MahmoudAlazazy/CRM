@@ -48,8 +48,10 @@ class TodayWork {
   final int teamRank;
   final int teamSize;
 
-  final String managerMessage;
-  final String managerName;
+  /// The manager's note. Null until there is a real one to show: the card is
+  /// hidden rather than filled with an invented sentence.
+  final String? managerMessage;
+  final String? managerName;
 
   final List<TodayTask> tasks;
 

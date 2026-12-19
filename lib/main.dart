@@ -51,8 +51,9 @@ import 'features/projects/domain/usecases/get_units.dart';
 import 'features/projects/domain/usecases/send_unit_match.dart';
 import 'features/staff/data/mock_staff_repository.dart';
 import 'features/staff/domain/usecases/get_employee_profile.dart';
-import 'features/today/data/mock_today_repository.dart';
+import 'features/today/data/api_today_repository.dart';
 import 'features/today/domain/usecases/get_today_work.dart';
+import 'features/today/domain/usecases/set_task_done.dart';
 
 /// Composition root: the only place that knows which implementations exist.
 /// The API address comes from the build (`--dart-define=SAKNA_API_URL=...`), never
@@ -91,7 +92,7 @@ Future<void> main() async {
     client: apiClient,
   );
   const MockStaffRepository staffRepository = MockStaffRepository();
-  const MockTodayRepository todayRepository = MockTodayRepository();
+  final ApiTodayRepository todayRepository = ApiTodayRepository(apiClient);
   final ApiAgendaRepository agendaRepository = ApiAgendaRepository(apiClient);
   final ApiProjectsRepository projectsRepository = ApiProjectsRepository(apiClient);
 
@@ -126,7 +127,8 @@ Future<void> main() async {
           verifySignup: VerifySignup(onboardingRepository),
           resendSignup: ResendSignup(onboardingRepository),
           getEmployeeProfile: const GetEmployeeProfile(staffRepository),
-          getTodayWork: const GetTodayWork(todayRepository),
+          getTodayWork: GetTodayWork(todayRepository),
+          setTaskDone: SetTaskDone(todayRepository),
           getAgenda: GetAgenda(agendaRepository),
           createAppointment: CreateAppointment(agendaRepository),
           recordAppointmentResult: RecordAppointmentResult(agendaRepository),

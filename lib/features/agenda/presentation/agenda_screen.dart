@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../notifications/presentation/notifications_screen.dart';
 
 import '../../../core/di/app_scope.dart';
 import '../../../core/navigation/app_screen.dart';
@@ -39,8 +38,12 @@ class _AgendaScreenState extends State<AgendaScreen> {
   Future<List<Appointment>>? _agenda;
   Future<TodayWork>? _tasks;
   List<Appointment>? _appointments;
+  List<TodayTask>? _taskList;
   int _segment = 0;
   String _day = agendaWeekDays[4].label;
+
+  /// Tasks with a save in flight, so a second tap cannot race the first.
+  final Set<String> _saving = <String>{};
 
   @override
   void didChangeDependencies() {
@@ -63,6 +66,69 @@ class _AgendaScreenState extends State<AgendaScreen> {
     if (created ?? false) {
       setState(() => _agenda = AppScope.of(context).getAgenda());
     }
+  }
+
+  /// The tick only moves after the server has saved the change. A failure
+  /// leaves the task as it was and says so.
+  Future<void> _toggleTask(TodayTask task) async {
+    if (_saving.contains(task.id)) {
+      return;
+    }
+    setState(() => _saving.add(task.id));
+    try {
+      final TodayTask saved = await AppScope.of(
+        context,
+      ).setTaskDone(task, !task.isDone);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _taskList = (_taskList ?? <TodayTask>[])
+            .map((TodayTask item) => item.id == saved.id ? saved : item)
+            .toList();
+      });
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(AppStrings.todayToggleFailed)),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _saving.remove(task.id));
+      }
+    }
+  }
+
+  Future<void> _openTaskDetails(TodayTask task) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      barrierColor: AppColors.primary.withValues(alpha: 0.45),
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
+      builder: (BuildContext sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          AppSpacing.md,
+          AppSpacing.page,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Text(task.title, style: AppTypography.cardTitle),
+            const SizedBox(height: AppSpacing.xs),
+            if (task.time.isNotEmpty)
+              _DetailRow(label: AppStrings.appointmentTime, value: task.time),
+            if (task.meta.isNotEmpty)
+              _DetailRow(label: AppStrings.agendaDetailCustomer, value: task.meta),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _openDetails(Appointment appointment) async {
@@ -267,6 +333,15 @@ class _AgendaScreenState extends State<AgendaScreen> {
                               AsyncSnapshot<TodayWork> snap,
                             ) {
                               final TodayWork? work = snap.data;
+                              if (snap.hasError) {
+                                return _LoadFailed(
+                                  onRetry: () => setState(
+                                    () => _tasks = AppScope.of(
+                                      context,
+                                    ).getTodayWork(),
+                                  ),
+                                );
+                              }
                               if (work == null) {
                                 return Padding(
                                   padding: const EdgeInsets.all(AppSpacing.xxl),
@@ -277,21 +352,32 @@ class _AgendaScreenState extends State<AgendaScreen> {
                                   ),
                                 );
                               }
+                              final List<TodayTask> tasks =
+                                  _taskList ??= work.tasks;
 
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: <Widget>[
-                                  _DayHeader(
-                                    day: _day,
-                                    count: work.tasks.length,
-                                  ),
+                                  _DayHeader(day: _day, count: tasks.length),
                                   const SizedBox(height: AppSpacing.xs),
-                                  for (final TodayTask task in work.tasks)
-                                    TodayTaskCard(
-                                      task: task,
-                                      onToggle: () {},
-                                      onOpen: () {},
-                                    ),
+                                  if (tasks.isEmpty)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: AppSpacing.lg,
+                                      ),
+                                      child: Text(
+                                        AppStrings.todayEmpty,
+                                        textAlign: TextAlign.center,
+                                        style: AppTypography.caption,
+                                      ),
+                                    )
+                                  else
+                                    for (final TodayTask task in tasks)
+                                      TodayTaskCard(
+                                        task: task,
+                                        onToggle: () => _toggleTask(task),
+                                        onOpen: () => _openTaskDetails(task),
+                                      ),
                                 ],
                               );
                             },

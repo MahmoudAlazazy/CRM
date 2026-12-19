@@ -7,7 +7,6 @@ import '../../settings/presentation/settings_company_screen.dart';
 import '../../settings/presentation/settings_roles_screen.dart';
 import '../../settings/presentation/settings_staff_screen.dart';
 import '../../console/presentation/console_companies_screen.dart';
-import '../../notifications/presentation/notifications_screen.dart';
 import '../../reports/presentation/report_attendance_screen.dart';
 import '../../reports/presentation/report_broadcast_screen.dart';
 import '../../reports/presentation/report_conversations_screen.dart';

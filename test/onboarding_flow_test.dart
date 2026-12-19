@@ -55,6 +55,7 @@ import 'package:sakna_crm/features/staff/data/mock_staff_repository.dart';
 import 'package:sakna_crm/features/staff/domain/usecases/get_employee_profile.dart';
 import 'package:sakna_crm/features/today/data/mock_today_repository.dart';
 import 'package:sakna_crm/features/today/domain/usecases/get_today_work.dart';
+import 'package:sakna_crm/features/today/domain/usecases/set_task_done.dart';
 
 import 'support/load_fonts.dart';
 
@@ -176,6 +177,7 @@ void main() {
             resendSignup: ResendSignup(signup ?? _FakeStartSignup()),
             getEmployeeProfile: const GetEmployeeProfile(staff),
             getTodayWork: const GetTodayWork(today),
+            setTaskDone: SetTaskDone(today),
             getAgenda: const GetAgenda(agenda),
             createAppointment: const CreateAppointment(agenda),
             recordAppointmentResult: RecordAppointmentResult(agenda),

@@ -45,6 +45,7 @@ import 'package:sakna_crm/features/staff/domain/usecases/get_employee_profile.da
 import 'package:sakna_crm/features/staff/presentation/employee_profile_screen.dart';
 import 'package:sakna_crm/features/today/data/mock_today_repository.dart';
 import 'package:sakna_crm/features/today/domain/usecases/get_today_work.dart';
+import 'package:sakna_crm/features/today/domain/usecases/set_task_done.dart';
 
 import 'support/load_fonts.dart';
 
@@ -80,6 +81,7 @@ void main() {
           completeOnboarding: CompleteOnboarding(MockOnboardingRepository()),
           getEmployeeProfile: GetEmployeeProfile(MockStaffRepository()),
           getTodayWork: GetTodayWork(MockTodayRepository()),
+          setTaskDone: SetTaskDone(MockTodayRepository()),
           getAgenda: GetAgenda(MockAgendaRepository()),
           createAppointment: CreateAppointment(MockAgendaRepository()),
           recordAppointmentResult: RecordAppointmentResult(MockAgendaRepository()),

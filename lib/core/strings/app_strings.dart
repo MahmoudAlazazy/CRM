@@ -477,6 +477,8 @@ abstract final class AppStrings {
   static const String todayFilterFollowUps = 'متابعات';
   static const String todayFilterViewings = 'معاينات';
   static const String todayEmpty = 'مفيش مهام في الفلتر ده.';
+  static const String todayToggleFailed =
+      'مقدرناش نحفظ التغيير. المهمة زي ما هي، جرّب تاني.';
   static const String todayMonthNumbers = 'أرقامك الشهر ده';
   static const String todayMonthLeads = 'ليد جديد';
   static const String todayMonthDeals = 'تعاقد';
@@ -521,6 +523,7 @@ abstract final class AppStrings {
   static const String agendaWeekRange = '13 إلى 19 ديسمبر';
   static const String agendaAddAppointment = 'إضافة موعد';
   static const String agendaDetailsTitle = 'تفاصيل الميعاد';
+  static const String agendaDetailCustomer = 'العميل';
   static const String agendaConfirmationSent = 'التأكيد اتبعت للعميل';
   static const String agendaConfirmationPending = 'التأكيد لسه ما اتبعتش';
   static const String agendaResultTitle = 'حصل؟ النتيجة إيه؟';

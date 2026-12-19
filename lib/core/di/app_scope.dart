@@ -33,6 +33,7 @@ import '../../features/onboarding/domain/usecases/start_signup.dart';
 import '../../features/onboarding/domain/usecases/verify_signup.dart';
 import '../../features/staff/domain/usecases/get_employee_profile.dart';
 import '../../features/today/domain/usecases/get_today_work.dart';
+import '../../features/today/domain/usecases/set_task_done.dart';
 
 /// Use cases available to the presentation layer.
 ///
@@ -68,6 +69,7 @@ class AppDependencies {
     required this.completeOnboarding,
     required this.getEmployeeProfile,
     required this.getTodayWork,
+    required this.setTaskDone,
     required this.getAgenda,
     required this.createAppointment,
     required this.recordAppointmentResult,
@@ -123,6 +125,7 @@ class AppDependencies {
   final CompleteOnboarding completeOnboarding;
   final GetEmployeeProfile getEmployeeProfile;
   final GetTodayWork getTodayWork;
+  final SetTaskDone setTaskDone;
   final GetAgenda getAgenda;
   final CreateAppointment createAppointment;
   final RecordAppointmentResult recordAppointmentResult;
