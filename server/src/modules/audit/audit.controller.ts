@@ -1,6 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsISO8601, IsOptional, IsString, MaxLength } from 'class-validator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { AuthContext } from '../../common/types/auth-context';
@@ -10,6 +10,8 @@ import { TenantService } from '../../common/tenant/tenant.service';
 class AuditQueryDto extends PageQueryDto {
   @IsOptional() @IsString() @MaxLength(64) entityType?: string;
   @IsOptional() @IsString() @MaxLength(64) action?: string;
+  @IsOptional() @IsISO8601() from?: string;
+  @IsOptional() @IsISO8601() to?: string;
 }
 
 @ApiTags('Audit')
@@ -27,6 +29,14 @@ export class AuditController {
         tenantId: ctx.tenantId,
         ...(query.entityType ? { entityType: query.entityType } : {}),
         ...(query.action ? { action: { contains: query.action } } : {}),
+        ...(query.from || query.to
+          ? {
+              createdAt: {
+                ...(query.from ? { gte: new Date(query.from) } : {}),
+                ...(query.to ? { lte: new Date(query.to) } : {}),
+              },
+            }
+          : {}),
       };
       const rows = await tx.auditEvent.findMany({ where, orderBy: { createdAt: 'desc' }, take: query.limit });
       const total = query.withCount === 'true' ? await tx.auditEvent.count({ where }) : undefined;
