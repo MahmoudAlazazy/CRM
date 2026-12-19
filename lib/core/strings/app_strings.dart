@@ -402,6 +402,8 @@ abstract final class AppStrings {
   static const String accountCompany = 'الشركة';
   static const String accountPhone = 'الموبايل';
   static const String accountLastSeen = 'آخر ظهور';
+  static const String accountPersonal = 'البيانات الشخصية';
+  static const String accountChangePhoto = 'تغيير الصورة الشخصية';
   static const String accountAppearance = 'المظهر';
   static const String accountSignOut = 'تسجيل الخروج';
   static const String accountSections = 'الأقسام';

@@ -10,7 +10,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_page_header.dart';
+import '../../../core/widgets/app_top_bar.dart';
+import '../../../core/widgets/building_pattern.dart';
 import '../../../core/widgets/app_text_prompt.dart';
 import '../domain/my_profile.dart';
 
@@ -155,87 +156,58 @@ class _MyDataScreenState extends State<MyDataScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          AppPageHeader(
-            barTitle: AppStrings.accountBarTitle,
-            eyebrow: AppStrings.accountEyebrow,
-            headline: AppStrings.myData,
-            description: AppStrings.myDataBody,
-            leadingIcon: Icons.chevron_left_rounded,
-            onLeading: () => Navigator.of(context).maybePop(),
-          ),
-          Expanded(
-            child: FutureBuilder<MyProfile>(
-              future: _profile,
-              builder: (
-                BuildContext context,
-                AsyncSnapshot<MyProfile> snapshot,
-              ) {
-                final MyProfile? profile = _current ?? snapshot.data;
-                if (snapshot.hasError && profile == null) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.page),
-                      child: Text(
-                        AppStrings.myDataLoadFailed,
-                        textAlign: TextAlign.center,
-                        style: AppTypography.body,
-                      ),
-                    ),
-                  );
-                }
-                if (profile == null) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                }
-                return SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.page,
-                    AppSpacing.sm,
-                    AppSpacing.page,
-                    AppSpacing.xl,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      AppCard(
-                        child: Column(
-                          children: <Widget>[
-                            _Avatar(
-                              name: profile.fullName,
-                              bytes: _picture,
-                              url: profile.avatarUrl,
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              profile.fullName,
-                              style: AppTypography.cardTitle,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              <String>[
-                                profile.roleName,
-                                profile.companyName,
-                              ].where((String part) => part.isNotEmpty).join(' · '),
-                              style: AppTypography.caption,
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                            TextButton.icon(
-                              onPressed: _saving ? null : _pickPicture,
-                              icon: const Icon(
-                                Icons.photo_camera_outlined,
-                                size: 18,
-                              ),
-                              label: const Text(AppStrings.myDataChangePhoto),
-                            ),
-                          ],
+      body: FutureBuilder<MyProfile>(
+        future: _profile,
+        builder: (
+          BuildContext context,
+          AsyncSnapshot<MyProfile> snapshot,
+        ) {
+          final MyProfile? profile = _current ?? snapshot.data;
+          final bool failed = snapshot.hasError && profile == null;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              AppTopBar(
+                title: AppStrings.accountBarTitle,
+                leadingIcon: Icons.chevron_left_rounded,
+                onLeading: () => Navigator.of(context).maybePop(),
+              ),
+              if (profile != null)
+                _ProfileBand(
+                  name: profile.fullName,
+                  line: <String>[
+                    profile.roleName,
+                    profile.companyName,
+                  ].where((String part) => part.isNotEmpty).join(' · '),
+                  bytes: _picture,
+                  url: profile.avatarUrl,
+                  onChangePhoto: _saving ? null : _pickPicture,
+                ),
+              Expanded(
+                child: failed
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.page),
+                          child: Text(
+                            AppStrings.myDataLoadFailed,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.body,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
+                      )
+                    : profile == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.page,
+                          AppSpacing.md,
+                          AppSpacing.page,
+                          AppSpacing.xl,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
                       AppCard(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,
@@ -304,10 +276,120 @@ class _MyDataScreenState extends State<MyDataScreen> {
                         icon: Icons.lock_outline_rounded,
                         onPressed: _saving ? null : _changePassword,
                       ),
-                    ],
+                          ],
+                        ),
+                      ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The person at the top: the picture, the name, the role with the company
+/// and the button that changes the picture, all inside the coloured header.
+class _ProfileBand extends StatelessWidget {
+  const _ProfileBand({
+    required this.name,
+    required this.line,
+    required this.bytes,
+    required this.url,
+    required this.onChangePhoto,
+  });
+
+  final String name;
+  final String line;
+  final Uint8List? bytes;
+  final String? url;
+  final VoidCallback? onChangePhoto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: AppRadius.headerBottom,
+      ),
+      child: Stack(
+        children: <Widget>[
+          const Positioned(
+            left: 0,
+            bottom: 0,
+            child: BuildingPattern(size: Size(186, 104)),
+          ),
+          SizedBox(
+            width: double.infinity,
+            child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              AppSpacing.sm,
+              AppSpacing.page,
+              26,
+            ),
+            child: Column(
+              children: <Widget>[
+                _Avatar(name: name, bytes: bytes, url: url),
+                const SizedBox(height: 10),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.heroTitle.copyWith(fontSize: 22),
+                ),
+                if (line.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(
+                    line,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodyOnPrimary.copyWith(fontSize: 12),
                   ),
-                );
-              },
+                ],
+                const SizedBox(height: 12),
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: onChangePhoto,
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.textOnPrimary.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        border: Border.all(
+                          color: AppColors.textOnPrimary.withValues(alpha: 0.34),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Icon(
+                            Icons.photo_camera_outlined,
+                            size: 14,
+                            color: AppColors.textOnPrimary,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            AppStrings.myDataChangePhoto,
+                            style: AppTypography.captionStrong.copyWith(
+                              fontSize: 11.5,
+                              color: AppColors.textOnPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             ),
           ),
         ],
@@ -317,34 +399,43 @@ class _MyDataScreenState extends State<MyDataScreen> {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name, required this.bytes, required this.url});
+  const _Avatar({
+    required this.name,
+    required this.bytes,
+    required this.url,
+  });
 
   final String name;
   final Uint8List? bytes;
   final String? url;
 
+  static const double size = 78;
+
   @override
   Widget build(BuildContext context) {
     final String initial = name.trim().isEmpty ? '؟' : name.trim()[0];
     final Widget fallback = Container(
-      height: 72,
-      width: 72,
+      height: size,
+      width: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.mintTint,
+        color: AppColors.textOnPrimary,
         shape: BoxShape.circle,
       ),
       child: Text(
         initial,
-        style: AppTypography.sectionTitle.copyWith(fontSize: 24),
+        style: AppTypography.sectionTitle.copyWith(
+          fontSize: size * 0.38,
+          color: AppColors.primary,
+        ),
       ),
     );
     if (bytes != null) {
       return ClipOval(
         child: Image.memory(
           bytes!,
-          height: 72,
-          width: 72,
+          height: size,
+          width: size,
           fit: BoxFit.cover,
         ),
       );
@@ -363,8 +454,8 @@ class _Avatar extends StatelessWidget {
         return ClipOval(
           child: Image.memory(
             snapshot.data!,
-            height: 72,
-            width: 72,
+            height: size,
+            width: size,
             fit: BoxFit.cover,
           ),
         );

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/app_scope.dart';
@@ -11,6 +12,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../core/widgets/app_text_prompt.dart';
 import '../../../core/widgets/building_pattern.dart';
 import '../../../core/navigation/nav_tab_router.dart';
 import '../../auth/domain/app_role.dart';
@@ -34,6 +36,9 @@ class AccountScreen extends StatefulWidget {
 class _AccountScreenState extends State<AccountScreen> {
   /// The person's own record from the server: name, role and picture.
   Future<MyProfile?>? _profile;
+  MyProfile? _current;
+  Uint8List? _picture;
+  bool _saving = false;
 
   @override
   void didChangeDependencies() {
@@ -46,9 +51,91 @@ class _AccountScreenState extends State<AccountScreen> {
         AppScope.of(context).loadMyProfile;
     if (load == null) return null;
     try {
-      return await load();
+      final MyProfile profile = await load();
+      _current = profile;
+      return profile;
     } catch (_) {
       return null;
+    }
+  }
+
+  void _say(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  /// Edits one field of the person's own record on the server.
+  Future<void> _edit({
+    required String label,
+    required String hint,
+    required String value,
+    required Future<MyProfile> Function(String value) save,
+  }) async {
+    final Map<String, String>? values = await askForValues(
+      context,
+      title: label,
+      labels: <String>[label],
+      hints: <String>[hint],
+      initial: <String>[value],
+    );
+    final String? next = values?[label]?.trim();
+    if (next == null || next.isEmpty || next == value) {
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final MyProfile saved = await save(next);
+      if (!mounted) return;
+      setState(() {
+        _current = saved;
+        _profile = Future<MyProfile?>.value(saved);
+      });
+      _say(AppStrings.myDataSaved);
+    } catch (_) {
+      if (!mounted) return;
+      _say(AppStrings.myDataSaveFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  /// Picks a picture from the device and uploads it as the profile picture.
+  Future<void> _changePhoto() async {
+    final Future<String> Function(Uint8List bytes, String mimeType)? upload =
+        AppScope.of(context).uploadMyAvatar;
+    if (upload == null) {
+      return;
+    }
+    final XFile? picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 640,
+      imageQuality: 88,
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    final Uint8List bytes = await picked.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _saving = true;
+      _picture = bytes;
+    });
+    try {
+      final String url = await upload(bytes, picked.mimeType ?? 'image/jpeg');
+      if (!mounted) return;
+      final MyProfile? next = _current?.copyWith(avatarUrl: url);
+      setState(() {
+        _current = next;
+        _profile = Future<MyProfile?>.value(next);
+      });
+      _say(AppStrings.myDataSaved);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _picture = null);
+      _say(AppStrings.myDataSaveFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -89,7 +176,7 @@ class _AccountScreenState extends State<AccountScreen> {
           future: _profile,
           builder: (BuildContext context, AsyncSnapshot<MyProfile?> snapshot) {
             final DemoAccount? account = session.account;
-            final MyProfile? profile = snapshot.data;
+            final MyProfile? profile = _current ?? snapshot.data;
 
             final String name = profile?.fullName ?? account?.name ?? '';
             final String line = profile != null
@@ -107,6 +194,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     line: line,
                     initial: name.trim().isEmpty ? '؟' : name.trim()[0],
                     avatarUrl: profile?.avatarUrl,
+                    bytes: _picture,
                     onTap: _openMyData,
                   ),
                   Padding(
@@ -119,6 +207,46 @@ class _AccountScreenState extends State<AccountScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
+                        _SectionLabel(AppStrings.accountPersonal),
+                        _NavRow(
+                          icon: Icons.photo_camera_outlined,
+                          label: AppStrings.accountChangePhoto,
+                          tint: AppColors.mintTint,
+                          foreground: AppColors.secondary,
+                          onTap: _saving ? null : _changePhoto,
+                        ),
+                        _NavRow(
+                          icon: Icons.person_outline_rounded,
+                          label: AppStrings.myDataName,
+                          tint: AppColors.mintTint,
+                          foreground: AppColors.secondary,
+                          onTap: _saving || profile == null
+                              ? null
+                              : () => _edit(
+                                  label: AppStrings.myDataName,
+                                  hint: 'الاسم الكامل',
+                                  value: profile.fullName,
+                                  save: (String value) => AppScope.of(
+                                    context,
+                                  ).updateMyProfile!(fullName: value),
+                                ),
+                        ),
+                        _NavRow(
+                          icon: Icons.alternate_email_rounded,
+                          label: AppStrings.myDataEmail,
+                          tint: AppColors.mintTint,
+                          foreground: AppColors.secondary,
+                          onTap: _saving || profile == null
+                              ? null
+                              : () => _edit(
+                                  label: AppStrings.myDataEmail,
+                                  hint: 'name@company.com',
+                                  value: profile.email,
+                                  save: (String value) => AppScope.of(
+                                    context,
+                                  ).updateMyProfile!(email: value),
+                                ),
+                        ),
                         for (final HubGroup group in visibleHubGroups(session))
                           ...<Widget>[
                             _SectionLabel(group.title),
@@ -177,12 +305,14 @@ class _AccountHero extends StatelessWidget {
     required this.initial,
     required this.onTap,
     this.avatarUrl,
+    this.bytes,
   });
 
   final String name;
   final String line;
   final String initial;
   final String? avatarUrl;
+  final Uint8List? bytes;
   final VoidCallback onTap;
 
   @override
@@ -201,7 +331,9 @@ class _AccountHero extends StatelessWidget {
             bottom: 0,
             child: BuildingPattern(size: Size(196, 138)),
           ),
-          Padding(
+          SizedBox(
+            width: double.infinity,
+            child: Padding(
             padding: EdgeInsets.fromLTRB(
               AppSpacing.page,
               topInset + AppSpacing.lg,
@@ -215,7 +347,11 @@ class _AccountHero extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   child: Column(
                     children: <Widget>[
-                      _HeroAvatar(initial: initial, avatarUrl: avatarUrl),
+                      _HeroAvatar(
+                        initial: initial,
+                        avatarUrl: avatarUrl,
+                        bytes: bytes,
+                      ),
                       const SizedBox(height: 10),
                       Text(
                         name,
@@ -237,46 +373,8 @@ class _AccountHero extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: onTap,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.textOnPrimary.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        border: Border.all(
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.34),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(
-                            Icons.person_outline_rounded,
-                            size: 14,
-                            color: AppColors.textOnPrimary,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            AppStrings.myData,
-                            style: AppTypography.captionStrong.copyWith(
-                              fontSize: 11.5,
-                              color: AppColors.textOnPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
               ],
+            ),
             ),
           ),
         ],
@@ -286,10 +384,11 @@ class _AccountHero extends StatelessWidget {
 }
 
 class _HeroAvatar extends StatelessWidget {
-  const _HeroAvatar({required this.initial, this.avatarUrl});
+  const _HeroAvatar({required this.initial, this.avatarUrl, this.bytes});
 
   final String initial;
   final String? avatarUrl;
+  final Uint8List? bytes;
 
   static const double _size = 78;
 
@@ -312,6 +411,12 @@ class _HeroAvatar extends StatelessWidget {
       ),
     );
 
+    final Uint8List? picked = bytes;
+    if (picked != null) {
+      return ClipOval(
+        child: Image.memory(picked, height: _size, width: _size, fit: BoxFit.cover),
+      );
+    }
     final Future<Uint8List> Function(String path)? load =
         AppScope.of(context).loadAvatarBytes;
     final String? url = avatarUrl;
@@ -368,14 +473,14 @@ class _NavRow extends StatelessWidget {
     required this.label,
     required this.tint,
     required this.foreground,
-    required this.onTap,
+    this.onTap,
   });
 
   final IconData icon;
   final String label;
   final Color tint;
   final Color foreground;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
