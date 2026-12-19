@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/domain/app_permission.dart';
 import '../../settings/presentation/settings_audit_screen.dart';
+import '../../settings/presentation/settings_teams_screen.dart';
 import '../../settings/presentation/settings_company_screen.dart';
 import '../../settings/presentation/settings_roles_screen.dart';
 import '../../settings/presentation/settings_staff_screen.dart';
@@ -103,6 +104,13 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
         eyebrow: 'الحساب والفريق',
         permission: AppPermission.staffProfileView,
         builder: SettingsStaffScreen.new,
+      ),
+      HubSection(
+        label: 'فرق البيع',
+        icon: Icons.groups_2_outlined,
+        eyebrow: 'الحساب والفريق',
+        permission: AppPermission.companySettingsManage,
+        builder: SettingsTeamsScreen.new,
       ),
       HubSection(
         label: 'الأدوار والصلاحيات',

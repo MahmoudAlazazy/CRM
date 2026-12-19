@@ -49,6 +49,7 @@ enum AppScreen {
   settingsReplies,
   settingsNotifications,
   settingsAudit,
+  settingsTeams,
   settingsBilling,
   reportFunnel,
   reportSources,
@@ -113,6 +114,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsReplies ||
     AppScreen.settingsNotifications ||
     AppScreen.settingsAudit => AppPermission.companySettingsManage,
+    AppScreen.settingsTeams => AppPermission.companySettingsManage,
     AppScreen.settingsRoles => AppPermission.teamRolesManage,
     AppScreen.settingsBilling => AppPermission.billingView,
     AppScreen.reportFunnel ||
@@ -177,6 +179,7 @@ extension AppScreenPermission on AppScreen {
     AppScreen.settingsReplies => 'الردود الجاهزة والمهام',
     AppScreen.settingsNotifications => 'الإشعارات',
     AppScreen.settingsAudit => 'سجل المراجعة',
+    AppScreen.settingsTeams => 'فرق البيع',
     AppScreen.settingsBilling => 'الاشتراك',
     AppScreen.reportFunnel => 'تقرير المراحل',
     AppScreen.reportSources => 'تقرير الإعلانات والمصادر',

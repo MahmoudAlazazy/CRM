@@ -7,6 +7,7 @@ import '../../features/conversations/data/api_conversation_repository.dart';
 
 import '../../features/agenda/domain/usecases/create_appointment.dart';
 import '../../features/settings/domain/audit_row.dart';
+import '../../features/settings/domain/team_summary.dart';
 import '../../features/settings/domain/staff_row.dart';
 import '../../features/agenda/domain/usecases/record_appointment_result.dart';
 import '../../features/agenda/domain/usecases/get_agenda.dart';
@@ -54,6 +55,12 @@ class AppDependencies {
     this.inviteStaff,
     this.loadStaff,
     this.loadAudit,
+    this.loadTeams,
+    this.createTeam,
+    this.deleteTeam,
+    this.addTeamMember,
+    this.removeTeamMember,
+    this.loadTeamCandidates,
     this.createStage,
     this.addTask,
     this.createReply,
@@ -103,6 +110,16 @@ class AppDependencies {
   final Future<List<StaffRow>> Function()? loadStaff;
   final Future<List<AuditRow>> Function({String? entityType, DateTime? from})?
       loadAudit;
+
+  /// Sales teams and the people who can join them.
+  final Future<List<TeamSummary>> Function()? loadTeams;
+  final Future<void> Function(String name, String? managerMembershipId)?
+      createTeam;
+  final Future<void> Function(String teamId)? deleteTeam;
+  final Future<void> Function(String teamId, String membershipId)? addTeamMember;
+  final Future<void> Function(String teamId, String membershipId)?
+      removeTeamMember;
+  final Future<List<TeamCandidate>> Function()? loadTeamCandidates;
   final Future<void> Function(String name)? createStage;
   final Future<void> Function(String title)? addTask;
   final Future<void> Function(String title, String body)? createReply;

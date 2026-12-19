@@ -830,7 +830,7 @@ abstract final class AppStrings {
   static const String settingsStaffBody =
       'كل المستخدمين: الدور، والفريق، والحالة، وآخر ظهور.';
   static const String settingsInviteStaff = 'دعوة موظف';
-  static const String settingsTeams = 'الفرق';
+  static const String settingsTeamsTitle = 'فرق البيع';
   static const String settingsRolesBody =
       'كل دور يقدر يعمل إيه. اضغط على أي مربع عشان تدّي الصلاحية أو تشيلها.';
   static const String settingsNewRole = 'دور جديد';
@@ -870,6 +870,28 @@ abstract final class AppStrings {
 
   static const String settingsAuditBody =
       'مين غيّر إيه في الإعدادات وإمتى: تغيير قاعدة توزيع، أو دعوة موظف، أو تصدير، أو تغيير صلاحية.';
+  static const String settingsTeams = 'الفرق';
+  static const String settingsTeamsBody =
+      'مين مع مين في نفس الفريق ومين يقوده. الفريق تجميع بس — شيل حد منه مش بيغيّر مكانه في الشركة.';
+  static const String settingsNewTeam = 'فريق جديد';
+  static const String settingsTeamsEmpty = 'مفيش فرق لسه. ابدأ بـ«فريق جديد».';
+  static const String settingsTeamsFailed = 'تعذّر تحميل الفرق.';
+  static const String settingsTeamSaveFailed =
+      'مقدرناش نحفظ التغيير. جرّب تاني.';
+  static const String settingsTeamNoManager = 'من غير مدير';
+  static const String settingsTeamNoMembers = 'مفيش حد في الفريق ده لسه.';
+  static const String settingsTeamNoOneLeft = 'كل الموظفين في فرق بالفعل.';
+  static const String settingsTeamAddMember = 'إضافة عضو';
+  static const String settingsTeamRemove = 'إزالة';
+  static const String settingsTeamDelete = 'حذف الفريق';
+  static const String settingsTeamManagerBadge = 'مدير الفريق';
+  static String settingsTeamMembers(int count) {
+    if (count == 0) return 'مفيش أعضاء';
+    if (count == 1) return 'عضو واحد';
+    if (count == 2) return 'عضوين';
+    if (count <= 10) return '$count أعضاء';
+    return '$count عضو';
+  }
   static const String settingsAuditKind = 'فلترة بالنوع';
   static const String settingsAuditPeriod = 'فلترة بالمدة';
   static const String settingsBillingPlan = 'الباقة الحالية';

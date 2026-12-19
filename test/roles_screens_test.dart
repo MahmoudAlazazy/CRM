@@ -24,6 +24,7 @@ import 'package:sakna_crm/features/agenda/domain/usecases/create_appointment.dar
 import 'package:sakna_crm/features/agenda/domain/usecases/get_agenda.dart';
 import 'package:sakna_crm/features/agenda/domain/usecases/record_appointment_result.dart';
 import 'package:sakna_crm/features/settings/domain/audit_row.dart';
+import 'package:sakna_crm/features/settings/domain/team_summary.dart';
 import 'package:sakna_crm/features/settings/domain/staff_row.dart';
 import 'package:sakna_crm/features/agenda/presentation/add_appointment_screen.dart';
 import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
@@ -60,6 +61,7 @@ import 'package:sakna_crm/features/settings/presentation/settings_stages_screen.
 import 'package:sakna_crm/features/settings/presentation/settings_roles_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_routing_screen.dart';
 import 'package:sakna_crm/features/settings/presentation/settings_staff_screen.dart';
+import 'package:sakna_crm/features/settings/presentation/settings_teams_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/book_appointment_screen.dart';
 import 'package:sakna_crm/features/conversations/presentation/customer_notes_screen.dart';
 import 'package:sakna_crm/features/leads/presentation/excel_import_screen.dart';
@@ -201,6 +203,25 @@ void main() {
             (actor: 'أحمد حسن', what: 'صدّر قائمة العملاء', detail: '412 عميل', when: 'امبارح 5:20 م'),
             (actor: 'محمود محمد', what: 'غيّر صلاحية', detail: 'مدير الفريق بقى يقدر يبعت رسائل جماعية', when: 'امبارح 10:05 ص'),
             (actor: 'سارة علي', what: 'عدّلت مرحلة', detail: 'اسم "معاينة" اتغير لـ"زيارة وحدة"', when: '12 نوفمبر 4:30 م'),
+          ],
+          loadTeams: () async => const <TeamSummary>[
+            TeamSummary(
+              id: 'team-a',
+              name: 'فريق أ',
+              managerName: 'أحمد حسن',
+              members: <TeamMember>[
+                TeamMember(membershipId: 'm1', name: 'أحمد حسن', roleName: 'مدير فريق', isManager: true),
+                TeamMember(membershipId: 'm2', name: 'منى إبراهيم', roleName: 'سيلز'),
+              ],
+            ),
+            TeamSummary(
+              id: 'team-b',
+              name: 'فريق ب',
+              managerName: '',
+              members: <TeamMember>[
+                TeamMember(membershipId: 'm3', name: 'كريم فؤاد', roleName: 'سيلز'),
+              ],
+            ),
           ],
           loadStaff: () async => const <StaffRow>[
             (name: 'محمود محمد', role: 'صاحب الشركة', team: 'الإدارة', status: 'نشط', lastSeen: 'دلوقتي'),
@@ -526,6 +547,14 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/61-settings-audit.png'),
+    );
+  });
+
+  testWidgets('62 sales teams', (WidgetTester tester) async {
+    await pumpRole(tester, AppRole.companyOwner, const SettingsTeamsScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/62-settings-teams.png'),
     );
   });
 
