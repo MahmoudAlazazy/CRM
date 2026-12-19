@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Headers, HttpCode, Ip, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpCode, Ip, Patch, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import {
@@ -16,6 +16,8 @@ import { AuthenticatedOnly } from '../../common/decorators/authenticated-only.de
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthContext } from '../../common/types/auth-context';
+import { IsEmail, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { ALLOWED_IMAGE_TYPES, FilesService } from '../files/files.service';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -130,16 +132,58 @@ export class AuthController {
   }
 }
 
+class UpdateMeDto {
+  @IsOptional() @IsString() @MinLength(2) @MaxLength(120) fullName?: string;
+  @IsOptional() @IsString() @MaxLength(30) phone?: string;
+  @IsOptional() @IsEmail() @MaxLength(180) email?: string;
+}
+
+class ChangePasswordDto {
+  @IsString() @MinLength(6) @MaxLength(72) currentPassword: string;
+  @IsString() @MinLength(8) @MaxLength(72) newPassword: string;
+}
+
+class AvatarDto {
+  @IsString() @MaxLength(200) filename: string;
+  @IsIn(ALLOWED_IMAGE_TYPES) mimeType: string;
+  @IsString() base64: string;
+}
+
 @ApiTags('Auth')
 @ApiBearerAuth()
 @Controller('me')
 export class MeController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly files: FilesService,
+  ) {}
 
   @AuthenticatedOnly()
   @Get()
   @ApiOperation({ summary: 'العضو والشركة والصلاحيات الفعلية' })
   me(@CurrentUser() ctx: AuthContext) {
     return this.auth.me(ctx);
+  }
+
+  @AuthenticatedOnly()
+  @Patch()
+  @ApiOperation({ summary: 'تعديل الاسم أو الموبايل أو الإيميل' })
+  update(@CurrentUser() ctx: AuthContext, @Body() dto: UpdateMeDto) {
+    return this.auth.updateMe(ctx, dto);
+  }
+
+  @AuthenticatedOnly()
+  @Post('password')
+  @ApiOperation({ summary: 'تغيير كلمة المرور بكلمة المرور الحالية' })
+  changePassword(@CurrentUser() ctx: AuthContext, @Body() dto: ChangePasswordDto) {
+    return this.auth.changePassword(ctx, dto);
+  }
+
+  @AuthenticatedOnly()
+  @Post('avatar')
+  @ApiOperation({ summary: 'رفع صورة البروفايل' })
+  async avatar(@CurrentUser() ctx: AuthContext, @Body() dto: AvatarDto) {
+    const file = await this.files.uploadImage(ctx, { ...dto, entityType: 'user_avatar' });
+    return this.auth.setAvatar(ctx, file.id);
   }
 }

@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomInt, randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { env } from '../../config/env';
 import { AppError, ErrorCode } from '../../common/errors/app-error';
+import { normalizePhone } from '../../common/phone';
 import { AuthContext } from '../../common/types/auth-context';
 import { PrismaService } from '../../prisma/prisma.service';
 import { TenantService } from '../../common/tenant/tenant.service';
@@ -24,7 +25,6 @@ import { passwordResetMail, signupCodeMail } from '../../common/mail/templates';
 import { SYSTEM_ROLES } from './permissions';
 import { DEFAULT_PIPELINE_NAME, DEFAULT_STAGES, TRIAL_PLAN_CODE } from '../../common/tenant/tenant-defaults';
 import { periodWindow } from '../goals/goals.service';
-import { normalizePhone } from '../../common/phone';
 
 /** The team step's three roles, mapped onto the seeded system roles. */
 const SIGNUP_TEAM_ROLES: Record<string, string> = {
@@ -779,6 +779,8 @@ export class AuthService {
         phone: user.phoneE164,
         locale: user.locale,
         isPlatformOwner: user.isPlatformOwner,
+        avatarFileId: user.avatarFileId,
+        avatarUrl: user.avatarFileId ? `/api/v1/files/${user.avatarFileId}` : null,
         lastLoginAt: user.lastLoginAt,
       },
       membership: { id: membership.id, roleKey: membership.role.key, roleName: membership.role.name, jobTitle: membership.jobTitle },
@@ -790,6 +792,85 @@ export class AuthService {
         timezone: membership.tenant.timezone,
       },
       permissions: ctx.permissions,
+    };
+  }
+
+  /** The person's own profile: name, phone and email. */
+  async updateMe(
+    ctx: AuthContext,
+    dto: { fullName?: string; phone?: string; email?: string },
+  ) {
+    const data: Record<string, unknown> = {};
+    if (dto.fullName !== undefined) {
+      const fullName = dto.fullName.trim();
+      if (fullName.length < 2) {
+        throw new AppError(400, 'VALIDATION_FAILED', 'الاسم قصير جدًا.');
+      }
+      data.fullName = fullName;
+    }
+    if (dto.phone !== undefined) data.phoneE164 = normalizePhone(dto.phone);
+    if (dto.email !== undefined) {
+      const email = dto.email.trim().toLowerCase();
+      const taken = await this.prisma.user.findFirst({
+        where: { email, id: { not: ctx.userId }, deletedAt: null },
+        select: { id: true },
+      });
+      if (taken) {
+        throw new AppError(409, 'CONFLICT', 'الإيميل ده مستخدم بالفعل.');
+      }
+      // A new address is unverified until it is confirmed again.
+      data.email = email;
+      data.emailVerifiedAt = null;
+    }
+    if (Object.keys(data).length === 0) return this.me(ctx);
+    const user = await this.prisma.user.update({ where: { id: ctx.userId }, data });
+    return {
+      user: {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        phone: user.phoneE164,
+        avatarFileId: user.avatarFileId,
+      },
+    };
+  }
+
+  /** Changing the password needs the current one, and ends other sessions. */
+  async changePassword(
+    ctx: AuthContext,
+    dto: { currentPassword: string; newPassword: string },
+  ) {
+    const user = await this.prisma.user.findUnique({ where: { id: ctx.userId } });
+    if (!user?.passwordHash) {
+      throw AppError.unauthenticated('الجلسة مش مرتبطة بحساب بكلمة مرور.');
+    }
+    const ok = await this.passwords.verify(user.passwordHash, dto.currentPassword);
+    if (!ok) {
+      throw new AppError(400, 'VALIDATION_FAILED', 'كلمة المرور الحالية غلط.');
+    }
+    const passwordHash = await this.passwords.hash(dto.newPassword);
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: user.id },
+        data: { passwordHash, failedLoginCount: 0, lockedUntil: null },
+      }),
+      this.prisma.session.updateMany({
+        where: { userId: user.id, revokedAt: null, id: { not: ctx.sessionId } },
+        data: { revokedAt: new Date(), revokedReason: 'PASSWORD_CHANGED' },
+      }),
+    ]);
+    return { changed: true };
+  }
+
+  /** Records the uploaded picture on the person's row. */
+  async setAvatar(ctx: AuthContext, fileId: string) {
+    const user = await this.prisma.user.update({
+      where: { id: ctx.userId },
+      data: { avatarFileId: fileId },
+    });
+    return {
+      avatarFileId: user.avatarFileId,
+      avatarUrl: `/api/v1/files/${fileId}`,
     };
   }
 
