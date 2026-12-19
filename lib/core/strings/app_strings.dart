@@ -880,7 +880,7 @@ abstract final class AppStrings {
       'مقدرناش نحفظ التغيير. جرّب تاني.';
   static const String settingsTeamNoManager = 'من غير مدير';
   static const String settingsTeamNoMembers = 'مفيش حد في الفريق ده لسه.';
-  static const String settingsTeamNoOneLeft = 'كل الموظفين في فرق بالفعل.';
+  static const String settingsTeamNoOneLeft = 'مفيش موظف متاح ينضم للفريق ده.';
   static const String settingsTeamAddMember = 'إضافة عضو';
   static const String settingsTeamRemove = 'إزالة';
   static const String settingsTeamDelete = 'حذف الفريق';

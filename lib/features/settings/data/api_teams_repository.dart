@@ -43,7 +43,10 @@ class ApiTeamsRepository {
   /// Everyone in the company, so a team can be filled from real people.
   Future<List<TeamCandidate>> fetchCandidates() async {
     final ApiResponse response = await _client.get('/memberships');
-    return response.asList.whereType<Map<String, dynamic>>().map((row) {
+    return response.asList.whereType<Map<String, dynamic>>()
+        // The server only puts active people in a team, so only offer those.
+        .where((Map<String, dynamic> row) => row['status'] == 'active')
+        .map((row) {
       final Map<String, dynamic>? user = row['user'] as Map<String, dynamic>?;
       return (
         membershipId: '${row['id']}',
