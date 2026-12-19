@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../auth/domain/app_permission.dart';
-import '../../automation/presentation/automation_screen.dart';
-import '../../ai/presentation/ai_knowledge_screen.dart';
 import '../../settings/presentation/settings_audit_screen.dart';
 import '../../settings/presentation/settings_company_screen.dart';
 import '../../settings/presentation/settings_roles_screen.dart';
@@ -161,29 +159,6 @@ final List<HubGroup> profileHubGroups = <HubGroup>[
       HubSection(label: 'الحقول المخصصة', icon: Icons.view_week_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsFieldsScreen()),
       HubSection(label: 'مراحل البورد', icon: Icons.view_kanban_outlined, eyebrow: 'الإعدادات', permission: AppPermission.companySettingsManage, builder: () => const SettingsStagesScreen()),
       HubSection(label: 'الفاتورة والباقات', icon: Icons.receipt_long_outlined, eyebrow: 'الإعدادات', permission: AppPermission.billingView, builder: () => const SettingsBillingScreen()),
-    ],
-  ),
-  HubGroup(
-    title: 'الأتمتة والذكاء الاصطناعي',
-    icon: Icons.auto_awesome_outlined,
-    tint: HubTint.purple,
-    sections: <HubSection>[
-      HubSection(
-        label: 'الأتمتة',
-        icon: Icons.bolt_outlined,
-        eyebrow: 'الأتمتة والذكاء الاصطناعي',
-        permission: AppPermission.automationManage,
-        builder: () => const AutomationScreen(),
-      ),
-      HubSection.soon('المساعد', Icons.support_agent_rounded, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
-      HubSection(
-        label: 'قاعدة المعرفة',
-        icon: Icons.menu_book_outlined,
-        eyebrow: 'الأتمتة والذكاء الاصطناعي',
-        permission: AppPermission.aiManage,
-        builder: () => const AiKnowledgeScreen(),
-      ),
-      HubSection.soon('استهلاك الذكاء', Icons.data_usage_rounded, 'الأتمتة والذكاء الاصطناعي', AppPermission.aiManage),
     ],
   ),
 ];

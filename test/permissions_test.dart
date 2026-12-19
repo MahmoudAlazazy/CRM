@@ -34,7 +34,7 @@ void main() {
       expect(role.can(AppPermission.reportsView), isTrue);
       expect(role.can(AppPermission.leadsImport), isTrue);
       expect(role.can(AppPermission.onboardingRun), isFalse);
-      expect(role.permissions.length, 19);
+      expect(role.permissions.length, 17);
     });
 
     test('company owner adds the setup flow', () {
@@ -42,7 +42,7 @@ void main() {
       expect(role.can(AppPermission.onboardingRun), isTrue);
       expect(role.can(AppPermission.billingView), isTrue);
       expect(role.can(AppPermission.teamRolesManage), isTrue);
-      expect(role.permissions.length, 22);
+      expect(role.permissions.length, 20);
     });
 
     test('team manager runs the company settings, not the plan or the roles', () {

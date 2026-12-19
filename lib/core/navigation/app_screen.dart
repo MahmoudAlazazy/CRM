@@ -37,8 +37,6 @@ enum AppScreen {
   bookAppointment,
   broadcast,
   broadcastCompose,
-  aiKnowledge,
-  automation,
   consoleCompanies,
   consolePlans,
   consoleSignups,
@@ -104,8 +102,6 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => AppPermission.agendaManage,
     AppScreen.broadcast ||
     AppScreen.broadcastCompose => AppPermission.broadcastSend,
-    AppScreen.aiKnowledge => AppPermission.aiManage,
-    AppScreen.automation => AppPermission.automationManage,
     AppScreen.consoleCompanies ||
     AppScreen.consolePlans ||
     AppScreen.consoleSignups => AppPermission.systemConsoleView,
@@ -169,8 +165,6 @@ extension AppScreenPermission on AppScreen {
     AppScreen.bookAppointment => 'حجز معاينة',
     AppScreen.broadcast => 'الرسائل الجماعية',
     AppScreen.broadcastCompose => 'رسالة جديدة',
-    AppScreen.aiKnowledge => 'قاعدة المعرفة',
-    AppScreen.automation => 'الأوتوميشن',
     AppScreen.consoleCompanies => 'الشركات المشتركة',
     AppScreen.consolePlans => 'الباقات',
     AppScreen.consoleSignups => 'التسجيلات',

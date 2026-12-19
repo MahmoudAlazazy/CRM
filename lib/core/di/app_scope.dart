@@ -2,8 +2,6 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/ai/data/api_knowledge_repository.dart';
-import '../../features/automation/data/api_workflows_repository.dart';
 import '../../features/console/data/api_console_repository.dart';
 import '../../features/conversations/data/api_conversation_repository.dart';
 
@@ -66,8 +64,6 @@ class AppDependencies {
     this.deleteBranch,
     this.console,
     this.conversations,
-    this.workflows,
-    this.knowledge,
     this.createProject,
     required this.completeOnboarding,
     required this.getEmployeeProfile,
@@ -121,12 +117,6 @@ class AppDependencies {
 
   /// The inbox, when replies go to the server.
   final ApiConversationRepository? conversations;
-
-  /// Automation rules and their run log.
-  final ApiWorkflowsRepository? workflows;
-
-  /// The knowledge base articles.
-  final ApiKnowledgeRepository? knowledge;
 
   /// Creates a project on the server.
   final Future<void> Function(String name, String city)? createProject;

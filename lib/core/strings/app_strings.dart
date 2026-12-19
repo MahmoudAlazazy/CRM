@@ -763,29 +763,6 @@ abstract final class AppStrings {
     return '$out ج';
   }
 
-  // AI screens.
-  static String aiAgentTrialStep(int step) => 'الخطوة $step';
-
-  static const String aiKnowledgeTitle = 'قاعدة المعرفة';
-  static const String aiKnowledgeBody = 'الملفات اللي الرد الآلي بيرد منها.';
-  static const String aiKnowledgeUpload = 'ارفع ملف';
-  static const String aiKnowledgeFiles = 'الملفات';
-  static const String aiKnowledgeQuestions = 'أسئلة شائعة';
-  static const String aiKnowledgeFallback =
-      'لو الرد الآلي ملقاش إجابة في الملفات دي، بيحوّل لسيلز بدل ما يخمّن.';
-
-  static const String automationTitle = 'الأوتوميشن';
-  static const String automationBody =
-      'هنا بتعمل قواعد النظام ينفذها لوحده من غير ما حد يتدخل. كل قاعدة شكلها: لما يحصل كذا ← لو كذا ← اعمل كذا.';
-  static const String automationRules = 'القواعد';
-  static String automationRuns(int count) => 'اشتغلت $count مرة';
-  static String automationSelectedRule(String name) => 'خطوات القاعدة: $name';
-  static const String automationAddStep = 'إضافة خطوة';
-  static const String automationTemplates = 'قوالب جاهزة';
-  static const String automationStarts = 'الحاجات اللي ممكن تبدأ قاعدة';
-  static const String automationConditions = 'الشروط';
-  static const String automationActions = 'الأفعال';
-
   static const String consoleTitle = 'الشركات المشتركة';
   static const String consoleBody =
       'لوحة أصحاب السيستم. الشركات المشتركة نفسها مش بتشوفها.';
@@ -1090,8 +1067,6 @@ abstract final class AppStrings {
   static const String settingsEyebrow = 'ضبط الحساب والفريق';
   static const String consoleBarTitle = 'لوحة صاحب السيستم';
   static const String consoleEyebrow = 'إدارة المنصة';
-  static const String aiBarTitle = 'الذكاء الاصطناعي';
-  static const String aiEyebrow = 'المساعد الذكي';
   static const String conversationsBarTitle = 'الرسائل';
   static const String conversationsEyebrow = 'التواصل مع العملاء';
   static const String broadcastBarTitle = 'الحملات';
@@ -1099,7 +1074,5 @@ abstract final class AppStrings {
   static const String leadsBarTitle = 'العملاء';
   static const String projectsBarTitle = 'المشاريع';
   static const String agendaBarTitle = 'الأجندة';
-  static const String automationBarTitle = 'الشغل التلقائي';
-  static const String automationEyebrow = 'قواعد بتشتغل لوحدها';
   static const String settingsCompanyHeadline = 'بيانات الشركة';
 }

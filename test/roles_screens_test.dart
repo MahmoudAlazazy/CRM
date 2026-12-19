@@ -30,8 +30,6 @@ import 'package:sakna_crm/features/agenda/presentation/agenda_screen.dart';
 import 'package:sakna_crm/features/auth/data/mock_session_repository.dart';
 import 'package:sakna_crm/features/auth/presentation/not_allowed_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_composer_screen.dart';
-import 'package:sakna_crm/features/ai/presentation/ai_knowledge_screen.dart';
-import 'package:sakna_crm/features/automation/presentation/automation_screen.dart';
 import 'package:sakna_crm/features/broadcast/presentation/broadcast_list_screen.dart';
 import 'package:sakna_crm/features/console/presentation/console_companies_screen.dart';
 import 'package:sakna_crm/features/home/presentation/home_screen.dart';
@@ -401,24 +399,8 @@ void main() {
   });
 
   
-  testWidgets('45 ai knowledge', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.teamManager, const AiKnowledgeScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/45-ai-knowledge.png'),
-    );
-  });
-
   
   
-  testWidgets('48 automation', (WidgetTester tester) async {
-    await pumpRole(tester, AppRole.teamManager, const AutomationScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/48-automation.png'),
-    );
-  });
-
   testWidgets('49 console companies', (WidgetTester tester) async {
     await pumpRole(
       tester,

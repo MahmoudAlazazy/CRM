@@ -166,13 +166,14 @@ void main() {
   testWidgets('a section with no route says so instead of inventing data', (
     WidgetTester tester,
   ) async {
-    await pump(tester, await signedIn('owner@company.com'));
-    // «الأتمتة» is the one that still has no server route; the settings and
-    // report sections now open their real screens.
-    await tester.ensureVisible(find.text('المساعد'));
-    await tester.pump();
-    await tester.tap(find.text('المساعد'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    // Every hub section now opens a real screen, so this checks the fallback
+    // screen itself: it must say it is not available instead of inventing data.
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ComingSoonScreen(title: 'قسم لسه مش جاهز', eyebrow: 'الإعدادات'),
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(find.byType(ComingSoonScreen), findsOneWidget);
     expect(find.text('مش متاح دلوقتي'), findsOneWidget);
   });
@@ -212,11 +213,12 @@ void main() {
   });
 
   testWidgets('screenshot: a coming soon section', (WidgetTester tester) async {
-    await pump(tester, await signedIn('owner@company.com'));
-    await tester.ensureVisible(find.text('المساعد'));
-    await tester.pump();
-    await tester.tap(find.text('المساعد'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ComingSoonScreen(title: 'قسم لسه مش جاهز', eyebrow: 'الإعدادات'),
+      ),
+    );
+    await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/hub/04-coming-soon.png'),

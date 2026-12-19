@@ -28,8 +28,6 @@ enum AppPermission {
   staffProfileView,
   reportsView,
   broadcastSend,
-  automationManage,
-  aiManage,
 
   // Company settings. The owner's own company, never the platform.
   companySettingsManage,
@@ -63,8 +61,6 @@ extension AppPermissionLabel on AppPermission {
     AppPermission.staffProfileView => 'بروفايل الموظف',
     AppPermission.reportsView => 'التقارير',
     AppPermission.broadcastSend => 'الرسائل الجماعية',
-    AppPermission.automationManage => 'الأوتوميشن',
-    AppPermission.aiManage => 'الذكاء الاصطناعي',
     AppPermission.companySettingsManage => 'إعدادات الشركة',
     AppPermission.billingView => 'الاشتراك',
     AppPermission.teamRolesManage => 'الأدوار والصلاحيات',
