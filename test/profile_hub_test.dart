@@ -127,8 +127,10 @@ void main() {
     WidgetTester tester,
   ) async {
     await pump(tester, await signedIn('owner@company.com'));
-    expect(find.text('الأقسام'), findsOneWidget);
+    // The groups are thin labels over standalone rows now, no «الأقسام» header.
     expect(find.text('الحساب والفريق'), findsOneWidget);
+    expect(find.text('المظهر'), findsOneWidget);
+    expect(find.text('تسجيل الخروج'), findsOneWidget);
     expect(find.text('بيانات الشركة'), findsOneWidget);
     // the console tiles need system.console.view, which a company owner does not have
     expect(find.text('شركات المنصة'), findsNothing);
